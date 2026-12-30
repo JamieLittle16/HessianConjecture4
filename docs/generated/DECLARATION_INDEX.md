@@ -7,7 +7,7 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1594**.
+Distinct declaration spellings indexed: **1597**.
 
 ## Repeated declaration spellings
 
@@ -1261,7 +1261,9 @@ Distinct declaration spellings indexed: **1594**.
 - `referenceJC2_doubling_with_remainder_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_iff_planarJC2` — `theorem` in `HC4.FinalEquivalence`
 - `referenceJC2_iff_referenceHC4` — `theorem` in `HC4.FinalEquivalence`
+- `referenceJC2_nonnegativeWeight_zeroClock_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_of_referenceHC4_infinite` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_twoZeroWeight_cap_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC_geometric_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJacobian` — `def` in `HC4.StatementAudit`
@@ -1619,5 +1621,6 @@ Distinct declaration spellings indexed: **1594**.
 - `weightedSingularHessian_exists_block_annihilator` — `theorem` in `HC4.Polynomial.WeightedSingularHessianAnnihilator`
 - `weighted_adjugate_annihilator_block` — `theorem` in `HC4.Polynomial.WeightedSingularHessianAnnihilator`
 - `zeroClock_has_complementWeightPermutation` — `theorem` in `HC4.Polynomial.NonnegativeTerminalAssembly`
+- `zeroClock_has_complementWeightPermutation_nonzero` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `zeroGradeFaceExponent_is_yz_of_not_wLinear` — `theorem` in `HC4.Newton.SmithFiniteBalanceClosure`
 - `zero_satisfiesDirectionalRecurrence` — `theorem` in `HC4.Newton.FiniteDirectionalRecurrence`

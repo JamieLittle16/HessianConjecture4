@@ -129,7 +129,7 @@ identification, and the finite-type Nullstellensatz. Mathlib has an
 `RingTheory/Extension/Presentation/Submersive` infrastructure. No
 additional axioms have been added.
 
-## Structure independent of counterexample predicate (candidate)
+## Structure independent of counterexample predicate (verified, run 52845221844)
 
 The original determinant-one proof invokes the conjecture only through
 two terminal shapes. Its six rank-three frontier lemmas are now replayed
@@ -141,7 +141,7 @@ each determinant-one four-variable potential has a determinant-one ground
 field chart in which either a nonnegative weight cap has zero determinant
 clock, or a full Hessian row is supported on one distinct column. This
 theorem does not mention JC2, collision points or polynomial inverses.
-If verified, it lets the polynomial-inverse proof use this classification
+The verified theorem lets the polynomial-inverse proof use this classification
 directly instead of propagating a replacement counterexample predicate
 through the entire rank-three proof.
 
@@ -149,3 +149,20 @@ This does not yet handle arbitrary nonzero Hessian determinant: the core
 structural lemmas need to replace determinant-one with constant nonzero
 determinant. The terminal completeness and fieldwise inverse theorem are
 still separate remaining tasks.
+
+## Complete zero-clock endpoint (candidate)
+
+The new full-cap theorem extracts the ground-field planar doubling and
+base remainder directly from the nonnegative weights in the two-zero
+case. It proves the square of the planar Jacobian determinant equals
+the given nonzero Hessian determinant, hence the planar Jacobian is a
+unit, without taking a fourth root.
+
+The new `referenceJC2_nonnegativeWeight_zeroClock_inverse` assembles
+all three cases. Positive and one-zero weights are handled by geometric
+injectivity independently of JC2 (the latter is normalized only over
+the algebraic closure). Two zero weights are permuted into the standard
+chart using a complementary weight matching proved for any nonzero
+constant determinant, and the ground-field two-zero terminal supplies
+an inverse. All cases return a polynomial inverse via the previously
+verified descent bridge. These three declarations are awaiting CI.

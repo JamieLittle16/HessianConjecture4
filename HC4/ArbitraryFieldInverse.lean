@@ -926,3 +926,249 @@ run_cmd do
     for dep in (← Lean.collectAxioms decl) do
       unless allowed.contains dep do
         throwError "Unexpected logical dependency {dep} in {decl}"
+
+
+namespace HC4.StatementAudit
+
+open MvPolynomial HC4.Newton HC4.Polynomial
+open scoped Matrix BigOperators
+noncomputable section
+
+variable {K : Type*} [Field K] [CharZero K]
+
+/-- The entire standard two-zero weight terminal has a polynomial inverse
+under JC2 over its own coefficient field. This includes arbitrary nonzero
+constant Hessian determinant and a lower planar remainder. -/
+theorem referenceJC2_twoZeroWeight_cap_inverse
+    (hJC : ReferenceJC K 2)
+    (d : ℤ) (hd : 0 < d) (P : MvPolynomial (Fin 4) K)
+    (hcap : HC4.Polynomial.IsWeightLE (standardTwoZeroTerminalWeight d) d P)
+    (δ : K) (hδ : δ ≠ 0)
+    (hdet : HC4.Polynomial.hessianDeterminant P = C δ) :
+    ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
+      (∀ i, bind₁ G (pderiv i P) = X i) ∧
+      (∀ i, bind₁ (fun j => pderiv j P) (G i) = X i) := by
+  classical
+  let w := standardTwoZeroTerminalWeight d
+  let L := HC4.Polynomial.initialForm w d P
+  let R := P - L
+  have hR := HC4.Polynomial.sub_initialForm_isWeightLT hcap
+  have hRdep : DependsOnlyOnStandardZeroPair R :=
+    HC4.Polynomial.twoZero_strictWeight_dependsOnly d hd R hR
+  obtain ⟨R₀,hR₀⟩ := dependsOnlyOnStandardZeroPair_exists_planarisation hRdep
+  have hclock : (Fintype.card (Fin 4) : ℤ) * d - 2 * (∑ i : Fin 4, w i) = 0 := by
+    simp [w, Fin.sum_univ_four] <;> ring
+  have hLdet : HC4.Polynomial.hessianDeterminant L = C δ := by
+    change HC4.Polynomial.hessianDeterminant (HC4.Polynomial.initialForm w d P) = C δ
+    rw [← HC4.Polynomial.initialForm_hessianDeterminant_eq_hessianDeterminant_initialForm w d P hcap,
+      hclock, hdet]
+    exact HC4.Polynomial.initialForm_eq_self_of_isWeightedHomogeneous
+      (MvPolynomial.isWeightedHomogeneous_C w δ)
+  have hLhom : IsIntegralWeightedHomogeneous w d L := by
+    intro u hu
+    have h := HC4.Polynomial.initialForm_isWeightedHomogeneous w d P hu
+    change Finsupp.weight (standardTwoZeroTerminalWeight d) u = d at h
+    have hweight : Finsupp.weight (standardTwoZeroTerminalWeight d) u =
+        ((u 2 : ℤ) + (u 3 : ℤ)) * d := by
+      rw [Finsupp.weight_apply, Finsupp.sum_fintype]
+      · simp [Fin.sum_univ_four, standardTwoZeroTerminalWeight, nsmul_eq_mul] <;> ring
+      · intro i
+        simp
+    rw [hweight] at h
+    change integralWeightedDegree (standardTwoZeroTerminalWeight d) u = d
+    rw [integralWeightedDegree_standardTwoZero]
+    exact h
+  have hform := standardTwoZero_hasDoublingForm hd hLhom
+  obtain ⟨A,B,hA,hB⟩ := standardTwoZeroDoublingForm_hasPlanarPair hform
+  have hL : L = planarDoublingPotential A B := by
+    unfold planarDoublingPotential
+    rw [hA,hB]
+    exact hform.1
+  let J := HC4.planarJacobianDetPolynomial (standardPlanarPairMap A B)
+  have hsquare : (rename standardZeroPairEmbedding J)^2 =
+      (C δ : MvPolynomial (Fin 4) K) := by
+    rw [← planarDoublingPotential_hessianDeterminant A B, ← hL]
+    exact hLdet
+  have hJsquare : J^2 = C δ := by
+    apply MvPolynomial.rename_injective standardZeroPairEmbedding
+      standardZeroPairEmbedding.injective
+    simpa only [map_pow, rename_C] using hsquare
+  have hJunit : IsUnit J := by
+    apply (isUnit_pow_iff (show (2 : ℕ) ≠ 0 by decide)).mp
+    rw [hJsquare]
+    exact (isUnit_iff_ne_zero.mpr hδ).map (C : K →+* MvPolynomial (Fin 2) K)
+  obtain ⟨c,hc,hJ⟩ := MvPolynomial.isUnit_iff_eq_C_of_isReduced.mp hJunit
+  have hk : HC4.HasNonzeroConstantPlanarJacobian (standardPlanarPairMap A B) :=
+    ⟨c,hc.ne_zero,hJ⟩
+  have hP : P = planarDoublingPotential A B + rename standardZeroPairEmbedding R₀ := by
+    rw [← hL,hR₀]
+    dsimp [R]
+    ring
+  rw [hP]
+  exact referenceJC2_doubling_with_remainder_inverse hJC A B R₀ hk
+
+/-- The complementary weight matching argument uses only a nonzero constant
+Hessian determinant, not its normalization to one. -/
+theorem zeroClock_has_complementWeightPermutation_nonzero
+    (w : Fin 4 → ℤ) (m : ℤ) (P : MvPolynomial (Fin 4) K)
+    (hcap : IsWeightLE w m P)
+    (hclock : (Fintype.card (Fin 4) : ℤ) * m - 2 * (∑ i : Fin 4, w i) = 0)
+    (δ : K) (hδ : δ ≠ 0) (hdet : hessianDeterminant P = C δ) :
+    HasTerminalComplementWeightPermutation w m := by
+  classical
+  let L := initialForm w m P
+  have hL : hessianDeterminant L = C δ := by
+    change hessianDeterminant (initialForm w m P) = C δ
+    rw [← initialForm_hessianDeterminant_eq_hessianDeterminant_initialForm w m P hcap,
+      hclock, hdet]
+    exact initialForm_eq_self_of_isWeightedHomogeneous (MvPolynomial.isWeightedHomogeneous_C w δ)
+  let T := (hessian L).map (MvPolynomial.eval (0 : Fin 4 → K))
+  have hT : T.det = δ := by
+    change ((MvPolynomial.eval (0 : Fin 4 → K)).mapMatrix (hessian L)).det = δ
+    rw [← RingHom.map_det, show (hessian L).det = C δ from hL, eval_C]
+  obtain ⟨π, hπ⟩ := matrix4_det_ne_zero_exists_permutation_entries_ne_zero T
+    (by rw [hT]; exact hδ)
+  refine ⟨π, ?_⟩
+  intro i
+  by_contra hn
+  apply hπ i
+  change MvPolynomial.eval (0 : Fin 4 → K) (hessian L (π i) i) = 0
+  have hh := hessian_entry_isWeightedHomogeneous
+    (initialForm_isWeightedHomogeneous w m P) (π i) i
+  rw [MvPolynomial.eval_zero, MvPolynomial.constantCoeff_eq]
+  exact hh.coeff_eq_zero 0 (by rw [map_zero]; omega)
+
+set_option maxHeartbeats 8000000 in
+/-- Every nonnegative zero-clock terminal has a polynomial inverse under
+the ground-field polynomial-inverse JC2, with arbitrary nonzero constant
+Hessian determinant. No ascent of JC2 to algebraic closures is used. -/
+theorem referenceJC2_nonnegativeWeight_zeroClock_inverse
+    (hJC : ReferenceJC K 2)
+    (w : Fin 4 → ℤ) (hw : ∀ i, 0 ≤ w i) (m : ℤ) (hm : 0 < m)
+    (P : MvPolynomial (Fin 4) K) (hcap : IsWeightLE w m P)
+    (hclock : (Fintype.card (Fin 4) : ℤ) * m - 2 * (∑ i : Fin 4, w i) = 0)
+    (δ : K) (hδ : δ ≠ 0) (hdet : hessianDeterminant P = C δ) :
+    ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
+      (∀ i, bind₁ G (pderiv i P) = X i) ∧
+      (∀ i, bind₁ (fun j => pderiv j P) (G i) = X i) := by
+  classical
+  let L := AlgebraicClosure K
+  let e := algebraMap K L
+  let Q := map e P
+  have hδL : e δ ≠ 0 := by
+    intro h
+    exact hδ (e.injective (h.trans (map_zero e).symm))
+  have hdetQ : hessianDeterminant Q = C (e δ) := by
+    calc
+      _ = (referenceJacobian (fun i => pderiv i Q)).det := (reference_gradient_det Q).symm
+      _ = (referenceJacobian (fun i => map e (pderiv i P))).det := by
+        simp only [Q, pderiv_map]
+      _ = map e (referenceJacobian (fun i => pderiv i P)).det :=
+        referenceJacobian_det_map (fun i => pderiv i P)
+      _ = _ := by rw [reference_gradient_det, hdet, map_C]
+  have hcapQ : IsWeightLE w m Q := by
+    intro u hu
+    exact hcap (support_map_subset e P hu)
+  apply polynomial_inverse_of_geometric_injective (L := L) (fun i => pderiv i P)
+  suffices hQ : Function.Injective (mvGradientMap Q) by
+    intro x y hxy
+    apply hQ
+    funext i
+    change eval x (pderiv i Q) = eval y (pderiv i Q)
+    simpa only [Q, pderiv_map] using congrFun hxy i
+  by_cases hz : ∃ a : Fin 4, w a = 0
+  · obtain ⟨a, ha⟩ := hz
+    by_cases hu : ∀ i, w i = 0 → i = a
+    · obtain ⟨b,hb⟩ := IsAlgClosed.exists_pow_nat_eq ((e δ)⁻¹)
+        (show 0 < (4 : ℕ) by decide)
+      have hScaled : hessianDeterminant (C b * Q) = 1 := by
+        rw [hessianDeterminant_C_mul, hdetQ, hb, ← map_mul,
+          inv_mul_cancel₀ hδL, map_one]
+      have hcapScaled : IsWeightLE w m (C b * Q) := by
+        simpa only [zero_add] using
+          (isWeightLE_of_isWeightedHomogeneous (MvPolynomial.isWeightedHomogeneous_C w b)).mul hcapQ
+      have hi := gradient_injective_of_oneZeroWeight_zeroClock w hw m a ha hu
+        (C b * Q) hcapScaled hclock hScaled
+      intro x y hxy
+      apply hi
+      funext i
+      change eval x (pderiv i (C b * Q)) = eval y (pderiv i (C b * Q))
+      simp only [pderiv_C_mul, map_mul, eval_C]
+      exact congrArg (fun t : L => b*t) (congrFun hxy i)
+    · push_neg at hu
+      obtain ⟨b, hb, hba⟩ := hu
+      let s : Equiv.Perm (Fin 4) := Equiv.swap a 0
+      let rho : Equiv.Perm (Fin 4) := s.trans (Equiv.swap (s b) 1)
+      have hs0 : s a = 0 := Equiv.swap_apply_left _ _
+      have hsb : s b ≠ 0 := by
+        intro he
+        exact hba (s.injective (he.trans hs0.symm))
+      have hra : rho a = 0 := by
+        change Equiv.swap (s b) 1 (s a) = 0
+        rw [hs0, Equiv.swap_apply_of_ne_of_ne (Ne.symm hsb) (by decide : (0 : Fin 4) ≠ 1)]
+      have hrb : rho b = 1 := by
+        change Equiv.swap (s b) 1 (s b) = 1
+        exact Equiv.swap_apply_left _ _
+      let w' : Fin 4 → ℤ := fun i => w (rho.symm i)
+      have hw0 : w' 0 = 0 := by
+        change w (rho.symm 0) = 0
+        rw [← hra, rho.symm_apply_apply, ha]
+      have hw1 : w' 1 = 0 := by
+        change w (rho.symm 1) = 0
+        rw [← hrb, rho.symm_apply_apply, hb]
+      let P' := rename rho P
+      have hcap' : IsWeightLE w' m P' := terminal_isWeightLE_rename_perm w m P hcap rho
+      have hclock' : (Fintype.card (Fin 4) : ℤ) * m - 2 * (∑ i : Fin 4, w' i) = 0 := by
+        change (Fintype.card (Fin 4) : ℤ) * m - 2 * (∑ i : Fin 4, w (rho.symm i)) = 0
+        rw [Equiv.sum_comp rho.symm w]
+        exact hclock
+      have hdet' : hessianDeterminant P' = C δ := by
+        change hessianDeterminant (rename rho P) = C δ
+        rw [hessianDeterminant_rename_perm, hdet, rename_C]
+      have hperm := zeroClock_has_complementWeightPermutation_nonzero
+        w' m P' hcap' hclock' δ hδ hdet'
+      have h23 := complementPermutation_two_standard_zeros hm hperm hw0 hw1
+      have he : w' = standardTwoZeroTerminalWeight m := by
+        funext i
+        fin_cases i <;> simp [hw0, hw1, h23.1, h23.2]
+      rw [he] at hcap'
+      obtain ⟨G,_,hleft⟩ := referenceJC2_twoZeroWeight_cap_inverse
+        hJC m hm P' hcap' δ hδ hdet'
+      have hi := injective_of_reference_left_inverse
+        (fun i => map e (pderiv i P')) (fun j => map e (G j))
+        (by
+          intro i
+          have hh := congrArg (map e) (hleft i)
+          rw [map_bind₁,map_X] at hh
+          exact hh)
+      apply mvGradientMap_injective_of_rename_perm rho Q
+      intro x y hxy
+      apply hi
+      funext i
+      have hh := congrFun hxy i
+      change eval x (pderiv i (rename rho Q)) =
+        eval y (pderiv i (rename rho Q)) at hh
+      have hmap : map e P' = rename rho Q := map_rename e rho P
+      rw [← hmap, pderiv_map] at hh
+      exact hh
+  · have hpos (i : Fin 4) : 0 < w i := by
+      have h := hw i
+      by_contra hn
+      exact hz ⟨i, by omega⟩
+    exact gradient_injective_of_positiveWeight_zeroClock w hpos m Q hcapQ hclock hδL hdetQ
+
+end
+end HC4.StatementAudit
+
+#print axioms HC4.StatementAudit.referenceJC2_twoZeroWeight_cap_inverse
+#print axioms HC4.StatementAudit.zeroClock_has_complementWeightPermutation_nonzero
+#print axioms HC4.StatementAudit.referenceJC2_nonnegativeWeight_zeroClock_inverse
+
+run_cmd do
+  let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  for decl in [``HC4.StatementAudit.referenceJC2_twoZeroWeight_cap_inverse,
+      ``HC4.StatementAudit.zeroClock_has_complementWeightPermutation_nonzero,
+      ``HC4.StatementAudit.referenceJC2_nonnegativeWeight_zeroClock_inverse] do
+    for dep in (← Lean.collectAxioms decl) do
+      unless allowed.contains dep do
+        throwError "Unexpected logical dependency {dep} in {decl}"
