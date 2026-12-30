@@ -76,14 +76,14 @@ coefficient extension, descends both inverse-conjecture predicates, and proves
 statements (JC2 over every characteristic-zero field) and (HC4 over every
 characteristic-zero field) are equivalent. This is NOT the pointwise statement
 JC2(K) implies HC4(K) for a fixed, arbitrary field K: the added forward theorem
-uses JC2 over the algebraic closure. These candidate declarations require CI.
+uses JC2 over the algebraic closure. All these declarations passed Lean CI and the axiom audit in run 52844214616.
 
-## Geometric two-zero terminal (new candidate)
+## Geometric two-zero terminal (verified, run 52844703316)
 
 The new theorem `referenceJC_geometric_injective` applies the polynomial
 left inverse of one Keller map over K after any extension; it does not assume
 the conjecture for arbitrary maps over that extension. The explicit doubling
-with base remainder now has a candidate geometric-injectivity proof using the
+with base remainder now has a verified geometric-injectivity proof using the
 abstract triangular doubling map. Over the algebraic closure it applies the
 mapped planar inverse and the invertible evaluated planar Jacobian; the
 verified scalar descent then returns a polynomial inverse over K. To connect
@@ -128,3 +128,24 @@ identification, and the finite-type Nullstellensatz. Mathlib has an
 `AlgebraicGeometry/Morphisms/Etale` API and the
 `RingTheory/Extension/Presentation/Submersive` infrastructure. No
 additional axioms have been added.
+
+## Structure independent of counterexample predicate (candidate)
+
+The original determinant-one proof invokes the conjecture only through
+two terminal shapes. Its six rank-three frontier lemmas are now replayed
+with the hypothesis that no split row exists, extracting the split row
+itself before invoking any planar inverse or injectivity hypothesis.
+
+The proposed endpoint `exists_zeroClock_or_splitRow_chart` asserts that
+each determinant-one four-variable potential has a determinant-one ground
+field chart in which either a nonnegative weight cap has zero determinant
+clock, or a full Hessian row is supported on one distinct column. This
+theorem does not mention JC2, collision points or polynomial inverses.
+If verified, it lets the polynomial-inverse proof use this classification
+directly instead of propagating a replacement counterexample predicate
+through the entire rank-three proof.
+
+This does not yet handle arbitrary nonzero Hessian determinant: the core
+structural lemmas need to replace determinant-one with constant nonzero
+determinant. The terminal completeness and fieldwise inverse theorem are
+still separate remaining tasks.

@@ -7,7 +7,7 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1587**.
+Distinct declaration spellings indexed: **1594**.
 
 ## Repeated declaration spellings
 
@@ -379,6 +379,7 @@ Distinct declaration spellings indexed: **1587**.
 - `exists_transverseCubic_characteristic` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
 - `exists_transverseCubic_characteristic_at` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
 - `exists_weighted_firstWall_or_zeroClock` — `theorem` in `HC4.Polynomial.WeightedFirstWall`
+- `exists_zeroClock_or_splitRow_chart` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `explicit_hessian_det_eq_reference` — `theorem` in `HC4.FinalEquivalence`
 - `exponent_eq_one_of_positiveWeightedTerm_eq_weight` — `theorem` in `HC4.Newton.PositiveWeightTriangularSupport`
 - `exponent_eq_zero_of_pderiv_eq_zero` — `theorem` in `HC4.Newton.CharZeroHessianKernelRigidity`
@@ -457,6 +458,7 @@ Distinct declaration spellings indexed: **1587**.
 - `globalWeightOptimum_rankThree_restricted_no_gain` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `globalWeightOptimum_rankThree_zeroRow_weight_gap` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `globalWeightOptimum_rankThree_zeroWeight_impossible` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_zeroWeight_zeroRow_splitRow` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `globalWeightOptimum_rankThree_zeroWeight_zeroRow_terminal` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `globalWeightOptimum_rankTwo_exists_principalPivot` — `theorem` in `HC4.Polynomial.RankTwoPrincipalPivot`
 - `globalWeightOptimum_rankTwo_no_affineChart` — `theorem` in `HC4.Polynomial.RankTwoAffineClosure`
@@ -1475,6 +1477,11 @@ Distinct declaration spellings indexed: **1587**.
 - `straightenedFibre_firstDifference` — `theorem` in `HC4.Polynomial.RankTwoCubicFibrePencils`
 - `strictRepairChain_measure_bound` — `theorem` in `HC4.Newton.FiniteRepairTermination`
 - `strictRepairChain_step_bound` — `theorem` in `HC4.Newton.FiniteRepairTermination`
+- `structural_rankThree_no_rankTwoVelocity_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_no_rankTwoVelocity_zeroWeight_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_no_regularActive_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_rankOne_frontier_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_zeroWeight_relative_frontier_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `sub_initialForm_isWeightLT` — `theorem` in `HC4.Polynomial.WeightBounds`
 - `support_subset_degreeExponentEnvelope` — `theorem` in `HC4.Polynomial.WeightedLinearOrbit`
 - `survivingSmithFace_separator_positive_of_product_gt_one` — `theorem` in `HC4.Newton.SmithFiniteBalanceClosure`

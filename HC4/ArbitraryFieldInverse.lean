@@ -505,3 +505,424 @@ run_cmd do
     for dep in (← Lean.collectAxioms decl) do
       unless allowed.contains dep do
         throwError "Unexpected logical dependency {dep} in {decl}"
+
+
+namespace HC4.Polynomial
+
+open MvPolynomial HC4.Newton RankThreeCubic
+open RankThreeOneVariableKernel (B E)
+open nonZeroDivisors
+open scoped Matrix BigOperators
+noncomputable section
+
+variable {K : Type*} [Field K] [CharZero K]
+
+set_option maxHeartbeats 8000000 in
+theorem globalWeightOptimum_rankThree_zeroWeight_zeroRow_splitRow
+    (P : B K) (w : Fin 4 → ℤ) (m : ℤ)
+    (hw : ∀ i, 0 ≤ w i) (hm : 0 < m)
+    (hcap : IsWeightLE w m P)
+    (hclock : 0 < (Fintype.card (Fin 4) : ℤ)*m - 2*(∑ i, w i))
+    (hopt : IsGlobalWeightOptimum P w m) (hdet : hessianDeterminant P = 1)
+    (s i : Fin 4) (his : i ≠ s) (hws : w s = 0)
+    (hmin : let L := initialForm w m P
+      ∀ i j p q : Fin 4, i ≠ s → j ≠ s → p ≠ s → q ≠ s →
+        hessian L i p * hessian L j q = hessian L i q * hessian L j p)
+    (hii : hessian (initialForm w m P) i i = 0) :
+    ∀ j : Fin 4, j ≠ s → hessian P i j = 0 := by
+  classical
+  let L := initialForm w m P
+  let G := pderiv i L
+  have hG (j : Fin 4) (hj : j ≠ s) : pderiv j G = 0 :=
+    rankThree_restricted_row_zero L s i his hmin hii j hj
+  have hG0 : G ≠ 0 := by
+    intro hz
+    apply globalWeightOptimum_no_constant_partial P w m hw hm hcap hclock hopt hdet i 0
+    simpa only [map_zero] using hz
+  have hex : ∃ u : Fin 4 →₀ ℕ, coeff u G ≠ 0 := by
+    by_contra hn
+    push_neg at hn
+    apply hG0
+    apply MvPolynomial.ext
+    intro u
+    exact hn u
+  obtain ⟨u,hu⟩ := hex
+  have hu' := rankOne_single_support_of_partialConstants G s hG u hu
+  have hwt : Finsupp.weight w u = m - w i :=
+    pderiv_isWeightedHomogeneous (initialForm_isWeightedHomogeneous w m P) i hu
+  rw [hu',Finsupp.weight_single,hws,smul_zero] at hwt
+  have hshift : m - w i = 0 := hwt.symm
+  have hrem := sub_initialForm_isWeightLT (hcap.pderiv i)
+  rw [← pderiv_initialForm,hshift] at hrem
+  have hneg : IsWeightLE w (-1) (pderiv i P - G) := by
+    intro u hu
+    have hh := hrem hu
+    omega
+  have hfull : pderiv i P = G := sub_eq_zero.mp
+    (eq_zero_of_nonnegativeWeight_negative_cap w hw (-1) (by decide) _ hneg)
+  intro j hj
+  change pderiv j (pderiv i P) = 0
+  rw [hfull]
+  exact hG j hj
+
+set_option maxHeartbeats 8000000 in
+theorem structural_rankThree_no_rankTwoVelocity_zeroWeight_of_noSplit
+    (P : B K) (w : Fin 4 → ℤ) (m : ℤ)
+    (hw : ∀ i, 0 ≤ w i) (hm : 0 < m)
+    (hcap : IsWeightLE w m P)
+    (hclock : 0 < (Fintype.card (Fin 4) : ℤ)*m - 2*(∑ i, w i))
+    (hopt : IsGlobalWeightOptimum P w m) (hdet : hessianDeterminant P = 1)
+    (hNoSplit : ∀ i s : Fin 4, i ≠ s →
+      ¬ (∀ j : Fin 4, j ≠ s → hessian P i j = 0))
+    (l : Fin 4) (a : Fin 3) (V : Fin 4 → E K)
+    (hVl : V l = 1) (hVk : V (l.succAbove a) = 0)
+    (hreg : (hessian (initialForm w m P)).adjugate l l ≠ 0)
+    (hV : (hessian (initialForm w m P)).map (algebraMap (B K) (E K)) *ᵥ V = 0)
+    (hminor : let J := rankThreeComplementJacobian l V
+      ∃ i j p q : Fin 3, J i p * J j q ≠ J i q * J j p)
+    (hws : w (l.succAbove a) = 0) :
+    False := by
+  classical
+  let s := l.succAbove a
+  let L := initialForm w m P
+  have hmin := rankThree_rankTwoVelocity_restrictedMinors_zero L l a V hVl hVk
+    hreg hV hminor
+  have hnon (i : Fin 4) (his : i ≠ s) : hessian L i i ≠ 0 := by
+    intro hz
+    exact hNoSplit i s his (globalWeightOptimum_rankThree_zeroWeight_zeroRow_splitRow
+      P w m hw hm hcap hclock hopt hdet s i his hws hmin hz)
+  let p := s.succAbove 0
+  have hps : p ≠ s := Fin.succAbove_ne _ _
+  obtain ⟨r,hrs,hrp,hrows,hgrad,hconst⟩ :=
+    rankThree_zeroWeight_gradient_ratios L w m hw hm
+      (initialForm_isWeightedHomogeneous w m P) s p hps hws hnon hmin
+  have hrel := rankThree_kernel_relative_of_gradient_ratios L s p l hps
+    (hnon p hps) hreg V hVk hVl hV r hrs hrows hgrad hconst
+  let J := rankThreeComplementJacobian l V
+  have hcol (b c : Fin 3) (hc : c ≠ a) : J b c = 0 := by
+    have hcs : l.succAbove c ≠ s := by
+      intro he
+      exact hc (Fin.succAbove_right_injective he)
+    exact hrel (l.succAbove c) hcs (l.succAbove b)
+  obtain ⟨i,j,b,c,hbad⟩ := hminor
+  apply hbad
+  change J i b * J j c = J i c * J j b
+  by_cases hb : b = a
+  · by_cases hc : c = a
+    · rw [hb,hc]
+    · rw [hcol j c hc,hcol i c hc,mul_zero,zero_mul]
+  · rw [hcol i b hb,hcol j b hb,zero_mul,mul_zero]
+
+set_option maxHeartbeats 8000000 in
+theorem structural_rankThree_no_rankTwoVelocity_of_noSplit
+    (P : B K) (w : Fin 4 → ℤ) (m : ℤ)
+    (hw : ∀ i, 0 ≤ w i) (hm : 0 < m)
+    (hcap : IsWeightLE w m P)
+    (hclock : 0 < (Fintype.card (Fin 4) : ℤ)*m - 2*(∑ i, w i))
+    (hopt : IsGlobalWeightOptimum P w m) (hdet : hessianDeterminant P = 1)
+    (hNoSplit : ∀ i s : Fin 4, i ≠ s →
+      ¬ (∀ j : Fin 4, j ≠ s → hessian P i j = 0))
+    (l : Fin 4) (a : Fin 3) (V : Fin 4 → E K)
+    (hVl : V l = 1) (hVk : V (l.succAbove a) = 0)
+    (hreg : (hessian (initialForm w m P)).adjugate l l ≠ 0)
+    (hV : (hessian (initialForm w m P)).map (algebraMap (B K) (E K)) *ᵥ V = 0)
+    (hminor : let J := rankThreeComplementJacobian l V
+      ∃ i j p q : Fin 3, J i p * J j q ≠ J i q * J j p) :
+    False := by
+  by_cases hz : w (l.succAbove a) = 0
+  · exact structural_rankThree_no_rankTwoVelocity_zeroWeight_of_noSplit P w m hw hm
+      hcap hclock hopt hdet hNoSplit l a V hVl hVk hreg hV hminor hz
+  · exact globalWeightOptimum_rankThree_no_rankTwoVelocity_positiveWeight P w m hw hm
+      hcap hclock hopt hdet l a V hVl hVk hreg hV hminor
+      (lt_of_le_of_ne (hw _) (Ne.symm hz))
+
+set_option maxHeartbeats 8000000 in
+theorem structural_rankThree_rankOne_frontier_of_noSplit
+    (P : B K) (w : Fin 4 → ℤ) (m : ℤ)
+    (hw : ∀ i, 0 ≤ w i) (hm : 0 < m)
+    (hcap : IsWeightLE w m P)
+    (hclock : 0 < (Fintype.card (Fin 4) : ℤ)*m - 2*(∑ i, w i))
+    (hopt : IsGlobalWeightOptimum P w m) (hdet : hessianDeterminant P = 1)
+    (hNoSplit : ∀ i s : Fin 4, i ≠ s →
+      ¬ (∀ j : Fin 4, j ≠ s → hessian P i j = 0))
+    (l : Fin 4) (a : Fin 3) (V : Fin 4 → E K)
+    (hVl : V l = 1) (hVk : V (l.succAbove a) = 0)
+    (hreg : (hessian (initialForm w m P)).adjugate l l ≠ 0)
+    (hV : (hessian (initialForm w m P)).map (algebraMap (B K) (E K)) *ᵥ V = 0) :
+    let J := rankThreeComplementJacobian l V
+    let H := ((hessian (initialForm w m P)).submatrix l.succAbove l.succAbove).map
+      (algebraMap (B K) (E K))
+    J ≠ 0 ∧ H * J = J.transpose * H ∧
+      ∃ u v : Fin 3 → E K, u ≠ 0 ∧ v ≠ 0 ∧ u a = 0 ∧
+        (∀ i j, J i j = u i * v j) ∧ v ⬝ᵥ u = 0 ∧ J * J = 0 := by
+  classical
+  let L := initialForm w m P
+  let J := rankThreeComplementJacobian l V
+  let H := ((hessian L).submatrix l.succAbove l.succAbove).map (algebraMap (B K) (E K))
+  have hJ : J ≠ 0 :=
+    globalWeightOptimum_rankThree_complementJacobian_ne_zero P w m hw hm hcap
+      hclock hopt hdet l hreg V hVl hV
+  have h3 : J ^ 3 = 0 := rankThree_complement_cube_zero L l V hVl hreg hV
+  have hmin (i j p q : Fin 3) : J i p * J j q = J i q * J j p := by
+    by_contra hn
+    exact structural_rankThree_no_rankTwoVelocity_of_noSplit P w m hw hm hcap
+      hclock hopt hdet hNoSplit l a V hVl hVk hreg hV ⟨i,j,p,q,hn⟩
+  obtain ⟨u,v,hu,hv,hfac,hdot,hsq⟩ :=
+    rankThree_rankOne_factor_square_zero J hJ h3 hmin
+  have hua : u a = 0 := by
+    by_contra hn
+    apply hv
+    funext j
+    have he := rankThree_complement_zeroRow l V a hVk j
+    change J a j = 0 at he
+    rw [hfac] at he
+    exact (mul_eq_zero.mp he).resolve_left hn
+  exact ⟨hJ,rankThree_complement_selfAdjoint L l V hVl hV,
+    u,v,hu,hv,hua,hfac,hdot,hsq⟩
+
+set_option maxHeartbeats 8000000 in
+theorem structural_rankThree_no_regularActive_of_noSplit
+    (P : B K) (w : Fin 4 → ℤ) (m : ℤ)
+    (hw : ∀ i, 0 ≤ w i) (hm : 0 < m)
+    (hcap : IsWeightLE w m P)
+    (hclock : 0 < (Fintype.card (Fin 4) : ℤ)*m - 2*(∑ i, w i))
+    (hopt : IsGlobalWeightOptimum P w m) (hdet : hessianDeterminant P = 1)
+    (hNoSplit : ∀ i s : Fin 4, i ≠ s →
+      ¬ (∀ j : Fin 4, j ≠ s → hessian P i j = 0))
+    (l : Fin 4) (a : Fin 3) (V : Fin 4 → E K)
+    (hVl : V l = 1) (hVk : V (l.succAbove a) = 0)
+    (hreg : (hessian (initialForm w m P)).adjugate l l ≠ 0)
+    (hV : (hessian (initialForm w m P)).map (algebraMap (B K) (E K)) *ᵥ V = 0) :
+    rankTwoPrincipalPivot (hessian (initialForm w m P))
+      (l.succAbove (a.succAbove 0)) (l.succAbove (a.succAbove 1)) = 0 := by
+  classical
+  let L := initialForm w m P
+  let b := a.succAbove 0
+  let c := a.succAbove 1
+  have hba : b ≠ a := Fin.succAbove_ne _ _
+  have hca : c ≠ a := Fin.succAbove_ne _ _
+  have hbc : b ≠ c := by
+    intro he
+    exact (by decide : (0 : Fin 2) ≠ 1) (Fin.succAbove_right_injective he)
+  have hcover (j : Fin 3) : j = a ∨ j = b ∨ j = c := by
+    by_cases hj : j = a
+    · exact Or.inl hj
+    obtain ⟨q,hq⟩ := Fin.exists_succAbove_eq hj
+    have h : q = 0 ∨ q = 1 := by fin_cases q <;> simp
+    rcases h with h | h
+    · exact Or.inr (Or.inl (by rw [← hq,h]))
+    · exact Or.inr (Or.inr (by rw [← hq,h]))
+  obtain ⟨_,hself,u,v,hu,hv,hua,hfac,hdot,hsq⟩ :=
+    structural_rankThree_rankOne_frontier_of_noSplit P w m hw hm hcap hclock hopt hdet
+      hNoSplit l a V hVl hVk hreg hV
+  by_contra hactive
+  have hclose (d e : Fin 3) (hda : d ≠ a) (hea : e ≠ a) (hde : d ≠ e)
+      (hcov : ∀ j : Fin 3, j = a ∨ j = d ∨ j = e)
+      (hud : u d ≠ 0)
+      (hp : rankTwoPrincipalPivot (hessian L) (l.succAbove d) (l.succAbove e) ≠ 0) :
+      False := by
+    let s := l.succAbove a
+    let i := l.succAbove d
+    let k := l.succAbove e
+    have his : i ≠ s := fun h => hda (Fin.succAbove_right_injective h)
+    have hks : k ≠ s := fun h => hea (Fin.succAbove_right_injective h)
+    have hik : i ≠ k := fun h => hde (Fin.succAbove_right_injective h)
+    have hcov4 (j : Fin 4) : j = s ∨ j = l ∨ j = i ∨ j = k := by
+      by_cases hj : j = l
+      · exact Or.inr (Or.inl hj)
+      obtain ⟨q,hq⟩ := Fin.exists_succAbove_eq hj
+      rcases hcov q with h | h | h
+      · exact Or.inl (by rw [← hq,h])
+      · exact Or.inr (Or.inr (Or.inl (by rw [← hq,h])))
+      · exact Or.inr (Or.inr (Or.inr (by rw [← hq,h])))
+    obtain ⟨r,hrel,htrace,hiso⟩ := rankThree_rankOne_orientedSlope_data L l a d e
+      (Ne.symm hda) (Ne.symm hea) hde hcov V u v hud hua hv hfac hdot hsq hself
+    exact globalWeightOptimum_rankThree_rankOne_regularActive_oriented P w m hw hm hcap
+      hclock hopt hdet l s i k (Fin.succAbove_ne _ _) (Fin.succAbove_ne _ _)
+      (Fin.succAbove_ne _ _) his hks hik hcov4 V hVl hVk hreg hV hp hsq r hrel htrace hiso
+  by_cases hub : u b = 0
+  · have huc : u c ≠ 0 := by
+      intro hz
+      apply hu
+      funext j
+      rcases hcover j with h | h | h
+      · rw [h,hua]; rfl
+      · rw [h,hub]; rfl
+      · rw [h,hz]; rfl
+    refine hclose c b hca hba (Ne.symm hbc) ?_ huc ?_
+    · intro j
+      rcases hcover j with h | h | h
+      · exact Or.inl h
+      · exact Or.inr (Or.inr h)
+      · exact Or.inr (Or.inl h)
+    · intro hz
+      apply hactive
+      unfold rankTwoPrincipalPivot at hz ⊢
+      change hessian L (l.succAbove b) (l.succAbove b) *
+        hessian L (l.succAbove c) (l.succAbove c) -
+        hessian L (l.succAbove b) (l.succAbove c) *
+          hessian L (l.succAbove c) (l.succAbove b) = 0
+      linear_combination hz
+  · exact hclose b c hba hca hbc hcover hub hactive
+
+set_option maxHeartbeats 8000000 in
+theorem structural_rankThree_zeroWeight_relative_frontier_of_noSplit
+    (P : B K) (w : Fin 4 → ℤ) (m : ℤ)
+    (hw : ∀ i, 0 ≤ w i) (hm : 0 < m)
+    (hcap : IsWeightLE w m P)
+    (hclock : 0 < (Fintype.card (Fin 4) : ℤ)*m - 2*(∑ i, w i))
+    (hopt : IsGlobalWeightOptimum P w m) (hdet : hessianDeterminant P = 1)
+    (hNoSplit : ∀ i s : Fin 4, i ≠ s →
+      ¬ (∀ j : Fin 4, j ≠ s → hessian P i j = 0))
+    (l : Fin 4) (a : Fin 3) (V : Fin 4 → E K)
+    (hVl : V l = 1) (hVk : V (l.succAbove a) = 0)
+    (hreg : (hessian (initialForm w m P)).adjugate l l ≠ 0)
+    (hV : (hessian (initialForm w m P)).map (algebraMap (B K) (E K)) *ᵥ V = 0) :
+    let s := l.succAbove a
+    let L := initialForm w m P
+    w s = 0 ∧
+      (∀ i, i ≠ s → hessian L i i ≠ 0 ∧ w i = w l) ∧
+      (∀ i j p q : Fin 4, i ≠ s → j ≠ s → p ≠ s → q ≠ s →
+        hessian L i p * hessian L j q = hessian L i q * hessian L j p) ∧
+      ∀ j, j ≠ s → ∀ i, rankThreePartial j (V i) = 0 := by
+  classical
+  let L := initialForm w m P
+  let s := l.succAbove a
+  have hs := structural_rankThree_no_regularActive_of_noSplit P w m hw hm hcap
+    hclock hopt hdet hNoSplit l a V hVl hVk hreg hV
+  have hmin := rankThree_activePivot_zero_restrictedMinors L l a V hVl hVk hV hs
+  have hws : w s = 0 := by
+    by_contra hz
+    exact globalWeightOptimum_rankThree_no_restrictedRankOne_positiveWeight P w m
+      hw hm hcap hclock hopt hdet s hmin (lt_of_le_of_ne (hw s) (Ne.symm hz))
+  have hnon (i : Fin 4) (his : i ≠ s) : hessian L i i ≠ 0 := by
+    intro hz
+    exact hNoSplit i s his (globalWeightOptimum_rankThree_zeroWeight_zeroRow_splitRow
+      P w m hw hm hcap hclock hopt hdet s i his hws hmin hz)
+  have hls : l ≠ s := Ne.symm (Fin.succAbove_ne l a)
+  have hweights (i : Fin 4) (his : i ≠ s) : w i = w l := by
+    by_cases hil : i = l
+    · rw [hil]
+    have hmix : hessian L i l ≠ 0 := by
+      intro hz
+      have he := hmin l i l i hls his hls his
+      rw [hz,mul_zero] at he
+      exact (mul_ne_zero (hnon l hls) (hnon i his)) he
+    rcases rankThree_restricted_weightedRatio L w m hw
+      (initialForm_isWeightedHomogeneous w m P) s hmin l i hls his hil
+      (hnon l hls) hmix with ⟨_,he⟩ | ⟨he,_⟩
+    · exact he
+    · omega
+  obtain ⟨r,hrs,hrp,hrows,hgrad,hconst⟩ :=
+    rankThree_zeroWeight_gradient_ratios L w m hw hm
+      (initialForm_isWeightedHomogeneous w m P) s l hls hws hnon hmin
+  exact ⟨hws,fun i hi => ⟨hnon i hi,hweights i hi⟩,hmin,
+    rankThree_kernel_relative_of_gradient_ratios L s l l hls
+      (hnon l hls) hreg V hVk hVl hV r hrs hrows hgrad hconst⟩
+
+
+set_option maxHeartbeats 8000000 in
+/-- Structural reduction independent of either conjecture. Every
+determinant-one potential admits a determinant-one linear chart with
+either a zero-clock nonnegative weight cap or a genuine split Hessian row.
+In particular one need not use a point collision during the rank-three
+argument. -/
+theorem exists_zeroClock_or_splitRow_chart
+    (P : B K) (hdet : hessianDeterminant P = 1) :
+    ∃ M : Matrix (Fin 4) (Fin 4) K, M.det = 1 ∧
+      let Q := weightedLinearSubstitution M P
+      (∃ (w : Fin 4 → ℤ) (m : ℤ), (∀ i, 0 ≤ w i) ∧ 0 < m ∧
+        IsWeightLE w m Q ∧
+        (Fintype.card (Fin 4) : ℤ)*m - 2*(∑ i, w i) = 0) ∨
+      (∃ i s : Fin 4, i ≠ s ∧ ∀ j : Fin 4, j ≠ s → hessian Q i j = 0) := by
+  classical
+  obtain ⟨M,w,m,hM,hw,hm,hcap,hclock,hopt⟩ := exists_global_integralWeightOptimum P
+  let Q := weightedLinearSubstitution M P
+  have hdetQ : hessianDeterminant Q = 1 := by
+    change hessianDeterminant (weightedLinearSubstitution M P) = 1
+    rw [weightedLinearSubstitution_det M hM, hdet, map_one]
+  have hoptQ : IsGlobalWeightOptimum Q w m := IsGlobalWeightOptimum.substitution hopt M hM
+  by_cases hz : (Fintype.card (Fin 4) : ℤ)*m - 2*(∑ i, w i) = 0
+  · exact ⟨M,hM,Or.inl ⟨w,m,hw,hm,hcap,hz⟩⟩
+  have hpos : 0 < (Fintype.card (Fin 4) : ℤ)*m - 2*(∑ i, w i) := by omega
+  let L := initialForm w m Q
+  have hRank := globalWeightOptimum_rankThree Q w m hw hm hcap hpos hoptQ hdetQ
+  obtain ⟨d,hd,ha⟩ := singularHessian_fin4_exists_constant_adjugate_annihilator L hRank.1
+  obtain ⟨k,hk,_⟩ := extremal_exists_topWeight_pivot w d hd
+  let b : Fin 4 → K := fun i => if w i = w k then d i else 0
+  have hbk : b k ≠ 0 := by simpa [b] using hk
+  have hb : ∀ i, w i ≠ w k → b i = 0 := by intro i hi; simp [b,hi]
+  have hba : (hessian L).adjugate *ᵥ (fun i => MvPolynomial.C (b i)) = 0 :=
+    weighted_adjugate_annihilator_block w m L
+      (initialForm_isWeightedHomogeneous w m Q) d ha (w k)
+  let N := annihilatorShear b k
+  have hN : N.det = 1 := annihilatorShear_det b k
+  have hblock : ∀ i j, w i ≠ w j → N i j = 0 :=
+    annihilatorShear_respects_weight w b k hb
+  let Q' := weightedLinearSubstitution N Q
+  have hcap' : IsWeightLE w m Q' :=
+    weightedLinearSubstitution_isWeightLE w N hblock m Q hcap
+  have hdet' : hessianDeterminant Q' = 1 := by
+    change hessianDeterminant (weightedLinearSubstitution N Q) = 1
+    rw [weightedLinearSubstitution_det N hN,hdetQ,map_one]
+  have hopt' : IsGlobalWeightOptimum Q' w m := hoptQ.substitution N hN
+  let L' := initialForm w m Q'
+  let H := hessian L'
+  have hcol : ∀ i, H.adjugate i k = 0 := by
+    intro i
+    change (hessian (initialForm w m (weightedLinearSubstitution N Q))).adjugate i k = 0
+    rw [weightedLinearSubstitution_initialForm w N hblock]
+    exact weightedLinearSubstitution_zero_adjugate_column L b k hbk hba i
+  have hRank' := globalWeightOptimum_rankThree Q' w m hw hm hcap' hpos hopt' hdet'
+  have hs : H.IsSymm := by
+    apply Matrix.IsSymm.ext
+    intro i j
+    exact pderiv_comm_backport _ _ _
+  obtain ⟨l,hl⟩ := RankThreeCubic.singular_symmetric_exists_principalCofactor H hs hRank'.1 hRank'.2
+  have hkl : k ≠ l := by
+    intro he
+    subst l
+    exact hl (hcol k)
+  have hsplit : ∃ i s : Fin 4, i ≠ s ∧
+      ∀ j : Fin 4, j ≠ s → hessian Q' i j = 0 := by
+    by_contra hn
+    have hNoSplit (i s : Fin 4) (his : i ≠ s) :
+        ¬ (∀ j : Fin 4, j ≠ s → hessian Q' i j = 0) := by
+      intro hr
+      exact hn ⟨i,s,his,hr⟩
+    obtain ⟨V,hVk,hVl,hV⟩ := rankThree_normalizedKernel_exists L' k l hRank'.1 hcol hl
+    obtain ⟨a,ha⟩ := Fin.exists_succAbove_eq hkl
+    have hVk' : V (l.succAbove a) = 0 := by rw [ha]; exact hVk
+    obtain ⟨hws,hnon,hmin,_⟩ :=
+      structural_rankThree_zeroWeight_relative_frontier_of_noSplit
+        Q' w m hw hm hcap' hpos hopt' hdet' hNoSplit l a V hVl hVk' hl hV
+    exact globalWeightOptimum_rankThree_zeroWeight_impossible Q' w m hw hm hcap'
+      hpos hopt' hdet' (l.succAbove a) l (Ne.symm (Fin.succAbove_ne l a))
+      hws (fun j hj => (hnon j hj).1) (fun j hj => (hnon j hj).2) hmin
+  refine ⟨M*N,by rw [Matrix.det_mul,hM,hN,mul_one],?_⟩
+  rw [← weightedLinearSubstitution_comp]
+  exact Or.inr hsplit
+
+end
+end HC4.Polynomial
+
+#print axioms HC4.Polynomial.globalWeightOptimum_rankThree_zeroWeight_zeroRow_splitRow
+#print axioms HC4.Polynomial.structural_rankThree_no_rankTwoVelocity_zeroWeight_of_noSplit
+#print axioms HC4.Polynomial.structural_rankThree_no_rankTwoVelocity_of_noSplit
+#print axioms HC4.Polynomial.structural_rankThree_rankOne_frontier_of_noSplit
+#print axioms HC4.Polynomial.structural_rankThree_no_regularActive_of_noSplit
+#print axioms HC4.Polynomial.structural_rankThree_zeroWeight_relative_frontier_of_noSplit
+#print axioms HC4.Polynomial.exists_zeroClock_or_splitRow_chart
+
+run_cmd do
+  let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  for decl in [``HC4.Polynomial.globalWeightOptimum_rankThree_zeroWeight_zeroRow_splitRow,
+      ``HC4.Polynomial.structural_rankThree_no_rankTwoVelocity_zeroWeight_of_noSplit,
+      ``HC4.Polynomial.structural_rankThree_no_rankTwoVelocity_of_noSplit,
+      ``HC4.Polynomial.structural_rankThree_rankOne_frontier_of_noSplit,
+      ``HC4.Polynomial.structural_rankThree_no_regularActive_of_noSplit,
+      ``HC4.Polynomial.structural_rankThree_zeroWeight_relative_frontier_of_noSplit,
+      ``HC4.Polynomial.exists_zeroClock_or_splitRow_chart] do
+    for dep in (← Lean.collectAxioms decl) do
+      unless allowed.contains dep do
+        throwError "Unexpected logical dependency {dep} in {decl}"
