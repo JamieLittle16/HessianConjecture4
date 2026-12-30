@@ -150,7 +150,7 @@ structural lemmas need to replace determinant-one with constant nonzero
 determinant. The terminal completeness and fieldwise inverse theorem are
 still separate remaining tasks.
 
-## Complete zero-clock endpoint (candidate)
+## Complete zero-clock endpoint (verified, run 52845885681)
 
 The new full-cap theorem extracts the ground-field planar doubling and
 base remainder directly from the nonnegative weights in the two-zero
@@ -165,4 +165,8 @@ the algebraic closure). Two zero weights are permuted into the standard
 chart using a complementary weight matching proved for any nonzero
 constant determinant, and the ground-field two-zero terminal supplies
 an inverse. All cases return a polynomial inverse via the previously
-verified descent bridge. These three declarations are awaiting CI.
+verified descent bridge. These three declarations passed Lean CI and the axiom audit.
+
+## Differential collision-algebra specialization (candidate)
+
+For a polynomial Keller family in one parameter, form the collision algebra by imposing the equal-output equations and inverting one coordinate difference. Differentiate the parameter with velocity one, hold the first point fixed, and choose the second point's velocity by the inverse fibre Jacobian to preserve equal outputs. The inverse-difference coordinate has velocity equal to its square times the second point's selected velocity. These polynomial velocities preserve the entire relation ideal. The descended derivation proves the parameter is transcendental in any nonzero collision algebra in characteristic zero. Chevalley's theorem then supplies a prime over some ground-field parameter; the residue field may extend the ground field but the inverse of that specialized Keller map extends to it. This reduces the remaining split-row argument to elementary derivations, finite presentation and constructibility, rather than the full relative étale criterion. Initial helper lemmas are awaiting CI; the family theorem is not yet formalized.

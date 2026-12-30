@@ -3,6 +3,8 @@ module
 public import HC4.FinalEquivalence
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.Spectrum.Prime.Chevalley
+public import Mathlib.Algebra.MvPolynomial.Derivation
 meta import Lean.Util.CollectAxioms
 
 /-!
@@ -1169,6 +1171,173 @@ run_cmd do
   for decl in [``HC4.StatementAudit.referenceJC2_twoZeroWeight_cap_inverse,
       ``HC4.StatementAudit.zeroClock_has_complementWeightPermutation_nonzero,
       ``HC4.StatementAudit.referenceJC2_nonnegativeWeight_zeroClock_inverse] do
+    for dep in (← Lean.collectAxioms decl) do
+      unless allowed.contains dep do
+        throwError "Unexpected logical dependency {dep} in {decl}"
+
+namespace HC4.StatementAudit
+
+open MvPolynomial
+noncomputable section
+
+/-- A differential coordinate with derivative one is transcendental over a
+characteristic-zero coefficient field, even in a non-domain algebra. -/
+theorem polynomial_aeval_injective_of_derivation_one
+    {K R : Type*} [Field K] [CharZero K] [CommRing R] [Nontrivial R] [Algebra K R]
+    (D : Derivation K R R) (t : R) (ht : D t = 1) :
+    Function.Injective (Polynomial.aeval (R := K) t) := by
+  classical
+  have hzero : ∀ n : ℕ, ∀ p : Polynomial K, p.natDegree = n →
+      Polynomial.aeval t p = 0 → p = 0 := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro p hn hp
+      by_cases hz : p.natDegree = 0
+      · have he : p = Polynomial.C (p.coeff 0) :=
+          Polynomial.eq_C_of_natDegree_eq_zero hz
+        rw [he, Polynomial.aeval_C] at hp
+        have hc : p.coeff 0 = 0 :=
+          (algebraMap K R).injective (hp.trans (map_zero _).symm)
+        rw [he, hc, Polynomial.C_0]
+      · have hd : Polynomial.aeval t p.derivative = 0 := by
+          have hh := congrArg D hp
+          simpa only [D.map_aeval, ht, smul_eq_mul, mul_one, map_zero] using hh
+        have hlt : p.derivative.natDegree < n := by
+          rw [← hn]
+          exact Polynomial.natDegree_derivative_lt hz
+        have hd0 := ih p.derivative.natDegree hlt p.derivative rfl hd
+        exact (hz (Polynomial.derivative_eq_zero.mp hd0)).elim
+  intro p q hpq
+  apply sub_eq_zero.mp
+  apply hzero (p-q).natDegree (p-q) rfl
+  rw [map_sub, hpq, sub_self]
+
+/-- An injective finitely presented algebra over the parameter line has
+a prime over some ground-field point of the line. This is the specialization
+step; the residue field need not be algebraically closed. -/
+theorem exists_ground_parameter_prime_of_injective
+    {K R : Type*} [Field K] [Infinite K] [CommRing R]
+    (f : Polynomial K →+* R) (hf : Function.Injective f)
+    (hfp : f.FinitePresentation) :
+    ∃ (c : K) (p : PrimeSpectrum R),
+      f (Polynomial.X - Polynomial.C c) ∈ p.asIdeal := by
+  classical
+  have hd : DenseRange (PrimeSpectrum.comap f) := by
+    apply (PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical f).mpr
+    rw [RingHom.ker_eq_bot.mpr hf]
+    exact bot_le
+  have hmin : (⊥ : Ideal (Polynomial K)) ∈ minimalPrimes (Polynomial K) := by
+    rw [IsDomain.minimalPrimes_eq_singleton_bot]
+    simp
+  have hg : (⊥ : PrimeSpectrum (Polynomial K)) ∈ Set.range (PrimeSpectrum.comap f) :=
+    (PrimeSpectrum.denseRange_comap_iff_minimalPrimes f).mp hd _ hmin
+  obtain ⟨S,hS⟩ := PrimeSpectrum.exists_constructibleSetData_iff.mpr
+    (PrimeSpectrum.isConstructible_range_comap hfp)
+  have hg' : (⊥ : PrimeSpectrum (Polynomial K)) ∈ S.toSet := by
+    rw [hS]
+    exact hg
+  obtain ⟨T,hTm,hTg⟩ : ∃ T ∈ S,
+      (⊥ : PrimeSpectrum (Polynomial K)) ∈ T.toSet := by
+    simpa only [PrimeSpectrum.ConstructibleSetData.toSet, Set.mem_iUnion] using hg'
+  change (⊥ : PrimeSpectrum (Polynomial K)) ∈
+    PrimeSpectrum.zeroLocus (Set.range T.g) \ PrimeSpectrum.zeroLocus {T.f} at hTg
+  have hzero (j : Fin T.n) : T.g j = 0 := by
+    have hh := (PrimeSpectrum.mem_zeroLocus _ _).mp hTg.1
+      (show T.g j ∈ Set.range T.g from ⟨j,rfl⟩)
+    change T.g j ∈ (⊥ : Ideal (Polynomial K)) at hh
+    simpa using hh
+  have hfn : T.f ≠ 0 := by
+    intro he
+    apply hTg.2
+    rw [he]
+    exact (PrimeSpectrum.mem_zeroLocus _ _).mpr (by simp)
+  obtain ⟨c,hc⟩ : ∃ c : K, T.f.eval c ≠ 0 := by
+    by_contra! hn
+    apply hfn
+    apply Polynomial.funext
+    intro x
+    simpa using hn x
+  let p₀ : PrimeSpectrum (Polynomial K) :=
+    PrimeSpectrum.comap (Polynomial.evalRingHom c) (⊥ : PrimeSpectrum K)
+  have hp₀ : p₀ ∈ T.toSet := by
+    change p₀ ∈ PrimeSpectrum.zeroLocus (Set.range T.g) \
+      PrimeSpectrum.zeroLocus {T.f}
+    refine ⟨(PrimeSpectrum.mem_zeroLocus _ _).mpr ?_, ?_⟩
+    · rintro _ ⟨j,rfl⟩
+      rw [hzero]
+      exact Ideal.zero_mem _
+    · intro hh
+      have hm := (PrimeSpectrum.mem_zeroLocus _ _).mp hh
+        (show T.f ∈ ({T.f} : Set (Polynomial K)) from by simp)
+      change Polynomial.evalRingHom c T.f ∈ (⊥ : Ideal K) at hm
+      exact hc (by simpa using hm)
+  have hp₀S : p₀ ∈ S.toSet := by
+    unfold PrimeSpectrum.ConstructibleSetData.toSet
+    exact Set.mem_iUnion.2 ⟨T, Set.mem_iUnion.2 ⟨hTm,hp₀⟩⟩
+  rw [hS] at hp₀S
+  obtain ⟨p,hp⟩ := hp₀S
+  refine ⟨c,p,?_⟩
+  change Polynomial.X - Polynomial.C c ∈ (PrimeSpectrum.comap f p).asIdeal
+  rw [hp]
+  change Polynomial.evalRingHom c (Polynomial.X - Polynomial.C c) ∈ (⊥ : Ideal K)
+  simp
+
+/-- A derivation preserving the generators of an ideal preserves the
+entire ideal. -/
+theorem derivation_mem_span_of_generators
+    {K R : Type*} [Field K] [CommRing R] [Algebra K R]
+    (D : Derivation K R R) (s : Set R)
+    (hgen : ∀ r ∈ s, D r ∈ Ideal.span s) {r : R} (hr : r ∈ Ideal.span s) :
+    D r ∈ Ideal.span s := by
+  induction hr using Submodule.span_induction with
+  | mem x hx => exact hgen x hx
+  | zero => simpa only [map_zero] using (Ideal.span s).zero_mem
+  | add x y hx hy ihx ihy =>
+    rw [map_add]
+    exact (Ideal.span s).add_mem ihx ihy
+  | smul a x hx ih =>
+    change D (a*x) ∈ Ideal.span s
+    rw [D.leibniz]
+    simp only [smul_eq_mul]
+    exact (Ideal.span s).add_mem ((Ideal.span s).mul_mem_left a ih)
+      (by rw [mul_comm]; exact (Ideal.span s).mul_mem_left _ hx)
+
+/-- Descend a derivation to a polynomial-relation quotient when it
+preserves the generating relations. -/
+theorem exists_quotient_derivation_of_span_stable
+    {K R : Type*} [Field K] [CommRing R] [Algebra K R]
+    (D : Derivation K R R) (s : Set R)
+    (hgen : ∀ r ∈ s, D r ∈ Ideal.span s) :
+    ∃ D' : Derivation K (R ⧸ Ideal.span s) (R ⧸ Ideal.span s),
+      ∀ r : R, D' (Ideal.Quotient.mk (Ideal.span s) r) =
+        Ideal.Quotient.mk (Ideal.span s) (D r) := by
+  let f := Ideal.Quotient.mkₐ K (Ideal.span s)
+  have hf : Function.Surjective f := Ideal.Quotient.mk_surjective
+  have hstable : ∀ x, f x = 0 → f (D x) = 0 := by
+    intro x hx
+    change Ideal.Quotient.mk (Ideal.span s) x = 0 at hx
+    change Ideal.Quotient.mk (Ideal.span s) (D x) = 0
+    rw [Ideal.Quotient.eq_zero_iff_mem] at hx ⊢
+    exact derivation_mem_span_of_generators D s hgen hx
+  refine ⟨Derivation.liftOfSurjective hf (d := D) hstable, ?_⟩
+  intro r
+  exact Derivation.liftOfSurjective_apply hf hstable r
+
+end
+end HC4.StatementAudit
+
+#print axioms HC4.StatementAudit.polynomial_aeval_injective_of_derivation_one
+#print axioms HC4.StatementAudit.exists_ground_parameter_prime_of_injective
+#print axioms HC4.StatementAudit.derivation_mem_span_of_generators
+#print axioms HC4.StatementAudit.exists_quotient_derivation_of_span_stable
+
+run_cmd do
+  let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  for decl in [``HC4.StatementAudit.polynomial_aeval_injective_of_derivation_one,
+      ``HC4.StatementAudit.exists_ground_parameter_prime_of_injective,
+      ``HC4.StatementAudit.derivation_mem_span_of_generators,
+      ``HC4.StatementAudit.exists_quotient_derivation_of_span_stable] do
     for dep in (← Lean.collectAxioms decl) do
       unless allowed.contains dep do
         throwError "Unexpected logical dependency {dep} in {decl}"

@@ -7,7 +7,7 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1597**.
+Distinct declaration spellings indexed: **1601**.
 
 ## Repeated declaration spellings
 
@@ -258,6 +258,7 @@ Distinct declaration spellings indexed: **1597**.
 - `dependsOnlyOnStandardZeroPair_exists_planarisation` — `theorem` in `HC4.Newton.TerminalTwoZeroPlanarisation`
 - `dependsOnlyOnStandardZeroPair_vars_subset_range` — `theorem` in `HC4.Newton.TerminalTwoZeroPlanarisation`
 - `derivation_aeval` — `theorem` in `HC4.Polynomial.RankThreeCubicLinearTransport`
+- `derivation_mem_span_of_generators` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `derivative_eq_zero_of_reciprocalSecondIdentity` — `theorem` in `HC4.Polynomial.RankTwoCubicFibrePencils`
 - `det_affineFibrePencil` — `theorem` in `HC4.Polynomial.RankTwoCubicFibrePencils`
 - `det_linearCharacteristic_eq_one` — `theorem` in `HC4.Polynomial.RankThreeCubicLinearTransport`
@@ -323,6 +324,7 @@ Distinct declaration spellings indexed: **1597**.
 - `exists_genuinePolePrime_of_nonPolynomial_fractionKernel` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleReducedDenominator`
 - `exists_global_integralWeightOptimum` — `theorem` in `HC4.Polynomial.WeightedGlobalOptimum`
 - `exists_global_normalizedWeight` — `theorem` in `HC4.Polynomial.WeightedGlobalOptimum`
+- `exists_ground_parameter_prime_of_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `exists_integral_normalizedWeight` — `theorem` in `HC4.Polynomial.WeightedGlobalOptimum`
 - `exists_irreducible_reduced_denominator_factor` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleReducedDenominator`
 - `exists_lineEval_gradient_eq` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
@@ -340,6 +342,7 @@ Distinct declaration spellings indexed: **1597**.
 - `exists_normalizedKernel` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
 - `exists_pderiv_not_dvd_of_irreducible` — `theorem` in `HC4.Polynomial.RankThreeCubicSquarefreePoleFinal`
 - `exists_principal_cofactor_not_dvd` — `theorem` in `HC4.Polynomial.RankThreeCubicPolePrincipalCofactor`
+- `exists_quotient_derivation_of_span_stable` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `exists_regular_transverseGenericPoint` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
 - `exists_residueKernel_and_cofactor_of_squarefree_fractionKernel` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleCofactor`
 - `exists_scalar_directionalRecurrence_eq_linearPowerProfile` — `theorem` in `HC4.Newton.LinearPowerRecurrenceClassification`
@@ -721,6 +724,7 @@ Distinct declaration spellings indexed: **1597**.
 - `poleMinimal_survivingSmithFace_zero_or_product_le_one` — `theorem` in `HC4.Newton.SmithFiniteBalanceClosure`
 - `poleMinimal_survivingSmithFace_zero_or_target_extremes` — `theorem` in `HC4.Newton.SmithFiniteBalanceClosure`
 - `polynomialDualJet` — `def` in `HC4.Polynomial.RankThreeCubicCharacteristics`
+- `polynomial_aeval_injective_of_derivation_one` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `polynomial_factor_eq_one` — `theorem` in `HC4.Polynomial.RankThreeCubicFibrePencils`
 - `polynomial_inverse_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `polynomial_inverse_of_geometric_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
