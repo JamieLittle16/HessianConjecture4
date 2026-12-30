@@ -260,7 +260,8 @@ theorem referenceJacobian_det_map
       map (algebraMap K L) (referenceJacobian F).det := by
   have h : referenceJacobian (fun j => map (algebraMap K L) (F j)) =
       (map (algebraMap K L)).mapMatrix (referenceJacobian F) := by
-    ext i j
+    apply Matrix.ext
+    intro i j
     change pderiv i (map (algebraMap K L) (F j)) =
       map (algebraMap K L) (pderiv i (F j))
     exact pderiv_map
