@@ -174,3 +174,5 @@ For a polynomial Keller family in one parameter, form the collision algebra by i
 A candidate `parameter_family_geometric_injective` now builds the collision algebra explicitly for arbitrary finite dimension and uses the ground-field JC hypothesis only at the specialized parameter. It is awaiting Lean CI.
 
 The standard split-row terminal is now expressed as a candidate theorem using arbitrary unit Hessian determinant. Its middle two-dimensional family has unit relative Jacobian, with the parameter and split-off coordinate separated before applying the geometric family theorem. This remains awaiting CI.
+
+The candidate `referenceJC2_detOne_HC4_inverse` assembles the zero-clock and split-row cases using the conjecture-free structural classification. The permutation and linear-chart transports use geometric injectivity and coefficient descent, not ascent of JC2 to an algebraic closure. CI is required before this endpoint is verified.

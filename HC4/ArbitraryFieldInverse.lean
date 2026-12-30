@@ -1422,14 +1422,21 @@ theorem parameter_family_geometric_injective
     | some (some (.inl i)) => u i
     | some (some (.inr i)) => v i
   let E : R →ₐ[K] L := aeval e
+  have hEX (i : V) : E (X i) = e i := MvPolynomial.aeval_X e i
   have hEU : E.comp (aeval U) = aeval (fun | none => t | some i => u i) := by
     apply MvPolynomial.algHom_ext
     intro i
-    cases i <;> simp only [AlgHom.comp_apply, aeval_X, E, U, uv, e]
+    rw [AlgHom.comp_apply, aeval_X, aeval_X]
+    cases i with
+    | none => exact hEX none
+    | some i => exact hEX (uv i)
   have hEW : E.comp (aeval W) = aeval (fun | none => t | some i => v i) := by
     apply MvPolynomial.algHom_ext
     intro i
-    cases i <;> simp only [AlgHom.comp_apply, aeval_X, E, W, vv, e]
+    rw [AlgHom.comp_apply, aeval_X, aeval_X]
+    cases i with
+    | none => exact hEX none
+    | some i => exact hEX (vv i)
   have hI : I ≤ RingHom.ker E.toRingHom := by
     apply Ideal.span_le.mpr
     intro r hr
@@ -1440,9 +1447,10 @@ theorem parameter_family_geometric_injective
       exact sub_eq_zero.mpr (congrFun huv i)
     · have he : r = sep := hr
       subst r
-      change E sep = 0
-      simp only [E, sep, z, uv, vv, e, map_sub, map_mul, map_one, aeval_X,
-        inv_mul_cancel₀ (sub_ne_zero.mpr hk), sub_self]
+      change E (X z * (X (uv k) - X (vv k)) - 1) = 0
+      rw [map_sub, map_mul, map_sub, map_one, hEX, hEX, hEX]
+      change (u k - v k)⁻¹ * (u k - v k) - 1 = 0
+      exact sub_eq_zero.mpr (inv_mul_cancel₀ (sub_ne_zero.mpr hk))
   have hItop : I ≠ ⊤ := by
     intro he
     have h := hI (show (1 : R) ∈ I by simp [he])
@@ -1491,7 +1499,7 @@ theorem parameter_family_geometric_injective
     ring
   have hDsep : D sep = (X z * vel k) * sep := by
     dsimp only [sep]
-    simp only [map_sub, Derivation.leibniz, smul_eq_mul, Derivation.map_one,
+    simp only [map_sub, Derivation.leibniz, smul_eq_mul, Derivation.map_one_eq_zero,
       sub_zero, hDX, z, uv, vv, dir]
     ring
   have hgen : ∀ r ∈ s, D r ∈ Ideal.span s := by
@@ -1513,7 +1521,7 @@ theorem parameter_family_geometric_injective
   have hf : Function.Injective f := polynomial_aeval_injective_of_derivation_one D' tB htB
   have hcomp : f.comp Polynomial.C = algebraMap K B := by
     ext a
-    exact Polynomial.aeval_C a
+    exact Polynomial.aeval_C tB a
   have hft : f.FiniteType := by
     apply RingHom.FiniteType.of_comp_finiteType (f := Polynomial.C)
     rw [hcomp]
@@ -1573,6 +1581,8 @@ theorem parameter_family_geometric_injective
   apply hxy
   apply hi
   funext i
+  change eval x (map (algebraMap K M) (S (F i))) =
+    eval y (map (algebraMap K M) (S (F i)))
   rw [eval_map, eval_map]
   exact hEq i
 
@@ -1815,10 +1825,10 @@ theorem referenceJC2_splitRow_standard_inverse
     funext i
     fin_cases i
     · change aeval _ (E (pderiv 1 P)) = aeval _ (E (pderiv 1 P))
-      rw [heval,heval]
+      rw [heval c x (pderiv 1 P), heval c y (pderiv 1 P)]
       simpa only [Q, pderiv_map] using congrFun hxy 0
     · change aeval _ (E (pderiv 2 P)) = aeval _ (E (pderiv 2 P))
-      rw [heval,heval]
+      rw [heval c x (pderiv 2 P), heval c y (pderiv 2 P)]
       simpa only [Q, pderiv_map] using congrFun hxy 1
   apply polynomial_inverse_of_geometric_injective (L := L) (fun i => pderiv i P)
   intro x y hxy
@@ -1839,6 +1849,190 @@ run_cmd do
   for decl in [``HC4.StatementAudit.splitRow_standard_cross_unit,
       ``HC4.StatementAudit.gradient_injective_of_splitRow_standard_of_fibres,
       ``HC4.StatementAudit.referenceJC2_splitRow_standard_inverse] do
+    for dep in (← Lean.collectAxioms decl) do
+      unless allowed.contains dep do
+        throwError "Unexpected logical dependency {dep} in {decl}"
+
+namespace HC4.StatementAudit
+
+open MvPolynomial HC4.Newton HC4.Polynomial
+open scoped Matrix BigOperators
+noncomputable section
+
+/-- Permutation transport for the arbitrary-determinant split-row
+polynomial inverse theorem. -/
+theorem referenceJC2_splitRow_inverse
+    {K : Type*} [Field K] [CharZero K]
+    (hJC : ReferenceJC K 2)
+    (P : MvPolynomial (Fin 4) K) (hdet : IsUnit (hessianDeterminant P))
+    (j k : Fin 4) (hjk : j ≠ k)
+    (hrow : ∀ i : Fin 4, i ≠ k → hessian P j i = 0) :
+    ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
+      (∀ i, bind₁ G (pderiv i P) = X i) ∧
+      (∀ i, bind₁ (fun j => pderiv j P) (G i) = X i) := by
+  classical
+  let s : Equiv.Perm (Fin 4) := Equiv.swap k 0
+  let rho : Equiv.Perm (Fin 4) := s.trans (Equiv.swap (s j) 3)
+  have hs0 : s k = 0 := Equiv.swap_apply_left _ _
+  have hsj : s j ≠ 0 := by
+    intro h
+    exact hjk (s.injective (h.trans hs0.symm))
+  have hk : rho k = 0 := by
+    change Equiv.swap (s j) 3 (s k) = 0
+    rw [hs0, Equiv.swap_apply_of_ne_of_ne (Ne.symm hsj) (by decide : (0 : Fin 4) ≠ 3)]
+  have hj : rho j = 3 := by
+    change Equiv.swap (s j) 3 (s j) = 3
+    exact Equiv.swap_apply_left _ _
+  have hk' : rho.symm 0 = k := by rw [← hk, rho.symm_apply_apply]
+  have hj' : rho.symm 3 = j := by rw [← hj, rho.symm_apply_apply]
+
+  let P' := rename rho P
+  have hd' : IsUnit (hessianDeterminant P') := by
+    change IsUnit (hessianDeterminant (rename rho P))
+    rw [hessianDeterminant_rename_perm]
+    exact hdet.map (rename rho)
+  have hr' : ∀ i : Fin 4, i ≠ 0 → hessian P' 3 i = 0 := by
+    intro i hi
+    change hessian (rename rho P) 3 i = 0
+    rw [hessian_rename_perm]
+    change rename rho (hessian P (rho.symm 3) (rho.symm i)) = 0
+    rw [hj']
+    have hne : rho.symm i ≠ k := by
+      intro he
+      exact hi (rho.symm.injective (he.trans hk'.symm))
+    rw [hrow _ hne, map_zero]
+  obtain ⟨G,_,hleft⟩ := referenceJC2_splitRow_standard_inverse hJC P' hd' hr'
+  let L := AlgebraicClosure K
+  let e := algebraMap K L
+  let Q := map e P
+  have hi := injective_of_reference_left_inverse
+    (fun i => map e (pderiv i P')) (fun j => map e (G j))
+    (by
+      intro i
+      have hh := congrArg (map e) (hleft i)
+      rw [map_bind₁,map_X] at hh
+      exact hh)
+  apply polynomial_inverse_of_geometric_injective (L := L) (fun i => pderiv i P)
+  suffices hQ : Function.Injective (mvGradientMap Q) by
+    intro x y hxy
+    apply hQ
+    funext i
+    change eval x (pderiv i Q) = eval y (pderiv i Q)
+    simpa only [Q,pderiv_map] using congrFun hxy i
+  apply mvGradientMap_injective_of_rename_perm rho Q
+  intro x y hxy
+  apply hi
+  funext i
+  have hh := congrFun hxy i
+  change eval x (pderiv i (rename rho Q)) =
+    eval y (pderiv i (rename rho Q)) at hh
+  have hmap : map e P' = rename rho Q := map_rename e rho P
+  rw [← hmap,pderiv_map] at hh
+  exact hh
+
+/-- Coefficient extension commutes with a ground-field linear chart. -/
+theorem map_weightedLinearSubstitution_ground
+    {K L : Type*} [Field K] [Field L] [Algebra K L]
+    (M : Matrix (Fin 4) (Fin 4) K) (P : MvPolynomial (Fin 4) K) :
+    map (algebraMap K L) (weightedLinearSubstitution M P) =
+      weightedLinearSubstitution (M.map (algebraMap K L)) (map (algebraMap K L) P) := by
+  classical
+  unfold weightedLinearSubstitution
+  rw [aeval_eq_bind₁, aeval_eq_bind₁, map_bind₁]
+  congr 1
+  funext i
+  simp [map_sum, map_mul, map_C, map_X]
+
+/-- A polynomial inverse in an invertible determinant-one linear chart
+gives a polynomial inverse in the original coordinates. -/
+theorem polynomial_gradient_inverse_of_detOne_chart
+    {K : Type*} [Field K] [CharZero K]
+    (M : Matrix (Fin 4) (Fin 4) K) (hM : M.det = 1)
+    (P : MvPolynomial (Fin 4) K)
+    (G : Fin 4 → MvPolynomial (Fin 4) K)
+    (hleft : ∀ i, bind₁ (fun j => pderiv j (weightedLinearSubstitution M P)) (G i) = X i) :
+    ∃ H : Fin 4 → MvPolynomial (Fin 4) K,
+      (∀ i, bind₁ H (pderiv i P) = X i) ∧
+      (∀ i, bind₁ (fun j => pderiv j P) (H i) = X i) := by
+  classical
+  let L := AlgebraicClosure K
+  let e := algebraMap K L
+  let N := M.map e
+  let Q := map e P
+  have hN : N.det = 1 := by
+    change (e.mapMatrix M).det = 1
+    rw [← e.map_det,hM,map_one]
+  have hi := injective_of_reference_left_inverse
+    (fun i => map e (pderiv i (weightedLinearSubstitution M P)))
+    (fun j => map e (G j))
+    (by
+      intro i
+      have hh := congrArg (map e) (hleft i)
+      rw [map_bind₁,map_X] at hh
+      exact hh)
+  have hMap : map e (weightedLinearSubstitution M P) =
+      weightedLinearSubstitution N Q := map_weightedLinearSubstitution_ground M P
+  have hNQ : Function.Injective (mvGradientMap (weightedLinearSubstitution N Q)) := by
+    intro x y hxy
+    apply hi
+    funext i
+    have hh := congrFun hxy i
+    change eval x (pderiv i (weightedLinearSubstitution N Q)) =
+      eval y (pderiv i (weightedLinearSubstitution N Q)) at hh
+    rw [← hMap,pderiv_map] at hh
+    exact hh
+  have hQ := (weightedLinearSubstitution_gradient_injective_iff N hN Q).mp hNQ
+  apply polynomial_inverse_of_geometric_injective (L := L) (fun i => pderiv i P)
+  intro x y hxy
+  apply hQ
+  funext i
+  change eval x (pderiv i Q) = eval y (pderiv i Q)
+  simpa only [Q,pderiv_map] using congrFun hxy i
+
+set_option maxHeartbeats 4000000 in
+/-- The forward determinant-one polynomial-inverse implication over an
+arbitrary characteristic-zero field, assuming JC2 only over that field.
+The remaining determinant-normalization issue belongs exclusively to
+the structural chart classification for general constant determinant. -/
+theorem referenceJC2_detOne_HC4_inverse
+    {K : Type*} [Field K] [CharZero K]
+    (hJC : ReferenceJC K 2)
+    (P : MvPolynomial (Fin 4) K) (hdet : hessianDeterminant P = 1) :
+    ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
+      (∀ i, bind₁ G (pderiv i P) = X i) ∧
+      (∀ i, bind₁ (fun j => pderiv j P) (G i) = X i) := by
+  classical
+  obtain ⟨M,hM,hshape⟩ := exists_zeroClock_or_splitRow_chart P hdet
+  let Q := weightedLinearSubstitution M P
+  have hdetQ : hessianDeterminant Q = 1 := by
+    change hessianDeterminant (weightedLinearSubstitution M P) = 1
+    rw [weightedLinearSubstitution_det M hM,hdet,map_one]
+  have hI : ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
+      (∀ i, bind₁ G (pderiv i Q) = X i) ∧
+      (∀ i, bind₁ (fun j => pderiv j Q) (G i) = X i) := by
+    rcases hshape with ⟨w,m,hw,hm,hcap,hclock⟩ | ⟨i,s,his,hrow⟩
+    · apply referenceJC2_nonnegativeWeight_zeroClock_inverse hJC w hw m hm Q hcap hclock 1 one_ne_zero
+      rw [hdetQ,map_one]
+    · apply referenceJC2_splitRow_inverse hJC Q _ i s his hrow
+      rw [hdetQ]
+      exact isUnit_one
+  obtain ⟨G,_,hleft⟩ := hI
+  exact polynomial_gradient_inverse_of_detOne_chart M hM P G hleft
+
+end
+end HC4.StatementAudit
+
+#print axioms HC4.StatementAudit.referenceJC2_splitRow_inverse
+#print axioms HC4.StatementAudit.map_weightedLinearSubstitution_ground
+#print axioms HC4.StatementAudit.polynomial_gradient_inverse_of_detOne_chart
+#print axioms HC4.StatementAudit.referenceJC2_detOne_HC4_inverse
+
+run_cmd do
+  let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  for decl in [``HC4.StatementAudit.referenceJC2_splitRow_inverse,
+      ``HC4.StatementAudit.map_weightedLinearSubstitution_ground,
+      ``HC4.StatementAudit.polynomial_gradient_inverse_of_detOne_chart,
+      ``HC4.StatementAudit.referenceJC2_detOne_HC4_inverse] do
     for dep in (← Lean.collectAxioms decl) do
       unless allowed.contains dep do
         throwError "Unexpected logical dependency {dep} in {decl}"

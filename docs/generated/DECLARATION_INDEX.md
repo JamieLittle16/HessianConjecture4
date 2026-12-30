@@ -7,7 +7,7 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1606**.
+Distinct declaration spellings indexed: **1610**.
 
 ## Repeated declaration spellings
 
@@ -610,6 +610,7 @@ Distinct declaration spellings indexed: **1606**.
 - `longitudinalBorder_det` — `theorem` in `HC4.Polynomial.RankTwoCubicFibrePencils`
 - `longitudinalPolynomial_eval_map` — `theorem` in `HC4.Polynomial.RankThreeCubicLongitudinalPolynomialMap`
 - `longitudinal_principalCofactor_eq_transverseDet` — `theorem` in `HC4.Polynomial.RationalCharacteristicAdjugate`
+- `map_weightedLinearSubstitution_ground` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `mathlibWeightedHomogeneous_to_integral` — `theorem` in `HC4.Newton.TerminalPermutedGradient`
 - `matrix4_det_ne_zero_exists_entry_ne_zero` — `theorem` in `HC4.Newton.TerminalQuadraticHessian`
 - `matrix4_det_ne_zero_exists_permutation_entries_ne_zero` — `theorem` in `HC4.Newton.TerminalWeightPermutation`
@@ -729,6 +730,7 @@ Distinct declaration spellings indexed: **1606**.
 - `polynomialDualJet` — `def` in `HC4.Polynomial.RankThreeCubicCharacteristics`
 - `polynomial_aeval_injective_of_derivation_one` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `polynomial_factor_eq_one` — `theorem` in `HC4.Polynomial.RankThreeCubicFibrePencils`
+- `polynomial_gradient_inverse_of_detOne_chart` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `polynomial_inverse_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `polynomial_inverse_of_geometric_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `polynomial_inverse_of_injective_eval` — `theorem` in `HC4.RationalInverseAudit`
@@ -1265,11 +1267,13 @@ Distinct declaration spellings indexed: **1606**.
 - `referenceHC4_iff_hessianFour_injective` — `theorem` in `HC4.FinalEquivalence`
 - `referenceHC4_of_algebraicClosure_referenceJC2` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceHC4_of_extension_referenceJC2` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_detOne_HC4_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_doubling_with_remainder_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_iff_planarJC2` — `theorem` in `HC4.FinalEquivalence`
 - `referenceJC2_iff_referenceHC4` — `theorem` in `HC4.FinalEquivalence`
 - `referenceJC2_nonnegativeWeight_zeroClock_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_of_referenceHC4_infinite` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_splitRow_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_splitRow_standard_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_twoZeroWeight_cap_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
