@@ -332,6 +332,144 @@ theorem universally_referenceJC2_iff_referenceHC4 :
     exact referenceJC2_of_referenceHC4_infinite (h k)
 
 
+/-- Individual Keller automorphisms over K remain injective after every
+field extension, without asserting JC over the larger coefficient field. -/
+theorem referenceJC_geometric_injective
+    {L : Type*} [Field L] [Algebra K L] {n : ℕ}
+    (hJC : ReferenceJC K n) (F : Fin n → MvPolynomial (Fin n) K)
+    (hu : IsUnit (referenceJacobian F).det) :
+    Function.Injective (fun x : Fin n → L => fun i =>
+      eval x (map (algebraMap K L) (F i))) := by
+  obtain ⟨G, _, hleft⟩ := hJC F hu
+  apply injective_of_reference_left_inverse
+    (fun j => map (algebraMap K L) (F j))
+    (fun j => map (algebraMap K L) (G j))
+  intro i
+  have hh := congrArg (map (algebraMap K L)) (hleft i)
+  rw [map_bind₁, map_X] at hh
+  exact hh
+
+/-- Exact doubling with an arbitrary base-supported remainder. Only the
+specific planar base map must be injective, rather than all planar maps. -/
+theorem gradient_injective_of_doubling_with_remainder
+    (A B R : MvPolynomial (Fin 2) K)
+    (hk : HC4.HasNonzeroConstantPlanarJacobian (standardPlanarPairMap A B))
+    (hi : Function.Injective
+      (HC4.planarPolynomialMapEval (standardPlanarPairMap A B))) :
+    Function.Injective (mvGradientMap
+      (planarDoublingPotential A B + rename standardZeroPairEmbedding R)) := by
+  classical
+  let D := planarDoublingPotential A B
+  let P := D + rename standardZeroPairEmbedding R
+  let F := standardPlanarPairMap A B
+  let J := HC4.planarJacobianMatrixAt F
+  let dR : HC4.Point2 K → HC4.Point2 K :=
+    fun u i => eval u (pderiv i R)
+  have hD (i : Fin 2) : pderiv (standardZeroPairEmbedding i) D =
+      X 2 * rename standardZeroPairEmbedding (pderiv i A) +
+      X 3 * rename standardZeroPairEmbedding (pderiv i B) := by
+    have h2 : pderiv (standardZeroPairEmbedding i)
+        (X (2 : Fin 4) : MvPolynomial (Fin 4) K) = 0 := by
+      apply pderiv_X_of_ne
+      fin_cases i <;> decide
+    have h3 : pderiv (standardZeroPairEmbedding i)
+        (X (3 : Fin 4) : MvPolynomial (Fin 4) K) = 0 := by
+      apply pderiv_X_of_ne
+      fin_cases i <;> decide
+    change pderiv (standardZeroPairEmbedding i)
+      (X 2 * rename standardZeroPairEmbedding A +
+       X 3 * rename standardZeroPairEmbedding B) = _
+    simp only [map_add, pderiv_mul, h2, h3, zero_mul, zero_add,
+      pderiv_rename standardZeroPairEmbedding.injective]
+  have hpos (x : Fin 4 → K) :
+      standardFibrePoint (mvGradientMap P x) =
+        HC4.planarPolynomialMapEval F (standardBasePoint x) := by
+    have hs := standardTwoZero_gradient_positive_eq_planar
+      (standardTwoZeroA_planarDoublingPotential A B).symm
+      (standardTwoZeroC_planarDoublingPotential A B).symm x
+    have hsame : standardFibrePoint (mvGradientMap P x) =
+        standardFibrePoint (mvGradientMap D x) := by
+      funext i
+      fin_cases i
+      · change eval x (pderiv 2 (D + rename standardZeroPairEmbedding R)) =
+          eval x (pderiv 2 D)
+        rw [map_add, pderiv_two_rename_standardZeroPair_eq_zero, add_zero]
+      · change eval x (pderiv 3 (D + rename standardZeroPairEmbedding R)) =
+          eval x (pderiv 3 D)
+        rw [map_add, pderiv_three_rename_standardZeroPair_eq_zero, add_zero]
+    exact hsame.trans hs
+  have he (x : Fin 4 → K) :
+      standardSplitPoint (mvGradientMap P x) =
+        HC4.doublingGradientMap (HC4.planarPolynomialMapEval F) J dR
+          (standardSplitPoint x) := by
+    apply Prod.ext
+    · funext i
+      change eval x (pderiv (standardZeroPairEmbedding i)
+        (D + rename standardZeroPairEmbedding R)) =
+        Matrix.vecMul (standardFibrePoint x) (J (standardBasePoint x)) i +
+          eval (standardBasePoint x) (pderiv i R)
+      rw [map_add, hD, pderiv_rename standardZeroPairEmbedding.injective]
+      simp only [map_add, map_mul, eval_X, eval_rename_standardZeroPair_at]
+      simp [J, F, Matrix.vecMul, dotProduct, Fin.sum_univ_two,
+        HC4.planarJacobianMatrixAt, standardFibrePoint, standardPlanarPairMap]
+    · exact hpos x
+  have hinj := HC4.doublingGradientMap_injective_of_det_ne_zero
+    (HC4.planarPolynomialMapEval F) J dR hi
+      (fun u => HC4.planarJacobianMatrixAt_det_ne_zero F hk u)
+  intro x y hxy
+  apply standardSplitPoint_injective
+  apply hinj
+  rw [← he x, ← he y, hxy]
+
+/-- Under JC2 over the ground field, every exact doubling plus a planar
+remainder has a polynomial inverse, with no fourth-root or determinant-one
+constraint. The planar inverse persists at geometric points. -/
+theorem referenceJC2_doubling_with_remainder_inverse [CharZero K]
+    (hJC : ReferenceJC K 2) (A B R : MvPolynomial (Fin 2) K)
+    (hk : HC4.HasNonzeroConstantPlanarJacobian (standardPlanarPairMap A B)) :
+    let P := planarDoublingPotential A B + rename standardZeroPairEmbedding R
+    ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
+      (∀ i, bind₁ G (pderiv i P) = X i) ∧
+      (∀ i, bind₁ (fun j => pderiv j P) (G i) = X i) := by
+  dsimp only
+  let P := planarDoublingPotential A B + rename standardZeroPairEmbedding R
+  let L := AlgebraicClosure K
+  let e := algebraMap K L
+  let F := standardPlanarPairMap A B
+  let A' := map e A
+  let B' := map e B
+  let R' := map e R
+  let P' := planarDoublingPotential A' B' + rename standardZeroPairEmbedding R'
+  let F' := standardPlanarPairMap A' B'
+  have hF : F' = fun j => map e (F j) := by
+    funext j
+    fin_cases j <;> rfl
+  have hu : IsUnit (referenceJacobian F).det := by
+    obtain ⟨c, hc, hc'⟩ := hk
+    exact (reference_unit_iff F).mpr ⟨c, hc, (reference_planar_det F).trans hc'⟩
+  have hu' : IsUnit (referenceJacobian F').det := by
+    rw [hF, referenceJacobian_det_map]
+    exact hu.map (map e)
+  have hk' : HC4.HasNonzeroConstantPlanarJacobian F' := by
+    obtain ⟨c, hc, hc'⟩ := (reference_unit_iff F').mp hu'
+    exact ⟨c, hc, (reference_planar_det F').symm.trans hc'⟩
+  have hi' : Function.Injective (HC4.planarPolynomialMapEval F') := by
+    rw [hF]
+    exact referenceJC_geometric_injective hJC F hu
+  have hgrad := gradient_injective_of_doubling_with_remainder A' B' R' hk' hi'
+  have hmap : map e P = P' := by
+    simp only [P, P', A', B', R', planarDoublingPotential,
+      map_add, map_mul, map_X, map_rename]
+  have hi : Function.Injective (fun x : Fin 4 → L => fun i =>
+      eval x (map e (pderiv i P))) := by
+    intro x y hxy
+    apply hgrad
+    funext i
+    change eval x (pderiv i P') = eval y (pderiv i P')
+    rw [← hmap, pderiv_map]
+    exact congrFun hxy i
+  exact polynomial_inverse_of_geometric_injective (fun i => pderiv i P) hi
+
 end
 end HC4.StatementAudit
 
@@ -346,6 +484,10 @@ end HC4.StatementAudit
 #print axioms HC4.StatementAudit.referenceHC4_of_algebraicClosure_referenceJC2
 #print axioms HC4.StatementAudit.universally_referenceJC2_iff_referenceHC4
 
+#print axioms HC4.StatementAudit.referenceJC_geometric_injective
+#print axioms HC4.StatementAudit.gradient_injective_of_doubling_with_remainder
+#print axioms HC4.StatementAudit.referenceJC2_doubling_with_remainder_inverse
+
 run_cmd do
   let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
   for decl in [``HC4.StatementAudit.referenceJC2_of_referenceHC4_infinite,
@@ -356,7 +498,10 @@ run_cmd do
       ``HC4.StatementAudit.referenceHC4_descends,
       ``HC4.StatementAudit.referenceHC4_of_extension_referenceJC2,
       ``HC4.StatementAudit.referenceHC4_of_algebraicClosure_referenceJC2,
-      ``HC4.StatementAudit.universally_referenceJC2_iff_referenceHC4] do
+      ``HC4.StatementAudit.universally_referenceJC2_iff_referenceHC4,
+      ``HC4.StatementAudit.referenceJC_geometric_injective,
+      ``HC4.StatementAudit.gradient_injective_of_doubling_with_remainder,
+      ``HC4.StatementAudit.referenceJC2_doubling_with_remainder_inverse] do
     for dep in (← Lean.collectAxioms decl) do
       unless allowed.contains dep do
         throwError "Unexpected logical dependency {dep} in {decl}"

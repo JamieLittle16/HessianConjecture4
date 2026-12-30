@@ -1,7 +1,7 @@
 # Experimental removal of algebraic closure
 
 Status: research branch only. The existing registered theorem and its proof
-are unchanged. The new Lean reverse implication passed CI (run 52839875298), including its transitive axiom audit. The new coefficient-descent lemmas are pending CI;
+are unchanged. The new Lean reverse implication passed CI (run 52839875298), including its transitive axiom audit. The coefficient-descent lemmas passed CI (run 52843437916);
 the forward implication is not yet formalized here.
 
 ## Reverse implication
@@ -64,7 +64,7 @@ implication alone is not a verification of the proposed full theorem.
 
 ## Scalar descent and possible simplification of the split-row terminal
 
-The additional Lean candidate `polynomial_inverse_descends` projects extension-field inverse coefficients through a K-linear retraction of the coefficient embedding, obtains a polynomial left inverse by evaluation on K-points, and proves the right identity using the original extension inverse. `polynomial_inverse_of_geometric_injective` combines this with the existing algebraically closed inverse theorem. Neither candidate assumes that JC2 over K holds over its algebraic closure.
+The additional Lean candidate `polynomial_inverse_descends` projects extension-field inverse coefficients through a K-linear retraction of the coefficient embedding, obtains a polynomial left inverse by evaluation on K-points, and proves the right identity using the original extension inverse. `polynomial_inverse_of_geometric_injective` combines this with the existing algebraically closed inverse theorem. The verified descent lemmas do not assume that JC2 over K holds over its algebraic closure.
 
 The split-row planar slices are gradients of a two-variable polynomial, not arbitrary Keller maps. The unconditional low-dimensional Hessian theorem (Dillen for dimension two; de Bondt, *Polynomials with constant Hessian determinants in dimension three*, arXiv:1203.6605, JPAA 219 (2015)) gives a second route: prove geometric injectivity of every split-row gradient by applying HC2 to each slice over an algebraic closure, then descend its polynomial inverse. This avoids the general parametric inverse-degree lemma if HC2 is independently formalized. It does not resolve the two-zero doubling case, which still genuinely uses planar JC2. No external theorem has been introduced as an axiom.
 
@@ -77,3 +77,54 @@ statements (JC2 over every characteristic-zero field) and (HC4 over every
 characteristic-zero field) are equivalent. This is NOT the pointwise statement
 JC2(K) implies HC4(K) for a fixed, arbitrary field K: the added forward theorem
 uses JC2 over the algebraic closure. These candidate declarations require CI.
+
+## Geometric two-zero terminal (new candidate)
+
+The new theorem `referenceJC_geometric_injective` applies the polynomial
+left inverse of one Keller map over K after any extension; it does not assume
+the conjecture for arbitrary maps over that extension. The explicit doubling
+with base remainder now has a candidate geometric-injectivity proof using the
+abstract triangular doubling map. Over the algebraic closure it applies the
+mapped planar inverse and the invertible evaluated planar Jacobian; the
+verified scalar descent then returns a polynomial inverse over K. To connect
+this to the full extremal proof, extract A, B and R from the cap over K and
+replace the point-injectivity terminal with this inverse terminal.
+
+## Parametric inverse without the inverse-degree theorem
+
+There is a simpler geometric argument for the split row than formal
+power-series recursion. Work over E = algebraic closure of K and let
+T(t,x) = (t,F_t(x)), with determinant of the x-Jacobian a unit in K[t].
+The full Jacobian determinant of T is also a unit, so T is étale by
+the Jacobian criterion. Let X = A^(n+1)_E and Y = A^(n+1)_E be the source and
+target, and let Z = (X ×_Y X) minus its diagonal. The diagonal is closed
+because T is separated. Projection X ×_Y X → X is étale (base change of T),
+hence open, and the restriction to Z is open. Composing with the smooth,
+open parameter projection X → A^1_E shows that the parameter image of Z
+is open. If Z is nonempty, its image is nonempty open in the affine line,
+so contains a point t0 in K, since K is infinite. The nonempty finite-type
+fibre over t0 has an E-rational point by the Nullstellensatz. This would
+be a distinct collision for F_t0 over E. But JC_n(K) gives a polynomial
+inverse of F_t0 over K, hence over E as well. Contradiction.
+
+Thus T is injective on E-points. The existing polynomial inverse theorem
+over E and verified scalar descent give a polynomial inverse over K of
+T. Its first component is t (T preserves t), hence the other components
+constitute the joint polynomial inverse of the family. There is no degree
+bound and no independent HC2 theorem in this argument.
+
+The same proof works on a nonempty open parameter subset D(q) containing
+all coefficient denominators and the Jacobian determinant denominators and
+numerator. Thus JC_n(K) implies JC_n(K(t)): every specialization at K-points
+of D(q) has polynomial inverse, so the family has no geometric collision.
+In the generic fibre, existing inversion over an algebraic closure and
+scalar descent give the inverse over K(t). This is ascent to a purely
+transcendental extension, NOT arbitrary algebraic extension.
+
+This is a mathematical argument, not yet Lean-verified. The formalization
+needs the relative Jacobian criterion (submersive presentation), openness
+of flat finite-presentation or smooth morphisms, product/diagonal point
+identification, and the finite-type Nullstellensatz. Mathlib has an
+`AlgebraicGeometry/Morphisms/Etale` API and the
+`RingTheory/Extension/Presentation/Submersive` infrastructure. No
+additional axioms have been added.

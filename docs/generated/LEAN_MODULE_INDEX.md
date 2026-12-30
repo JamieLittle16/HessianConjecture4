@@ -42,7 +42,7 @@ Lean itself remains authoritative for elaborated names and dependencies.
 - Local imports: `HC4.FinalEquivalence`
 - External imports: `Mathlib.LinearAlgebra.Basis.VectorSpace`, `Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure`, `Lean.Util.CollectAxioms`
 - Imported by local modules: `HC4`
-- Declarations: `theorem eval_aeval_cross`, `theorem referenceJC2_of_referenceHC4_infinite`, `def projectInverseCoefficients`, `theorem eval_projectInverseCoefficients`, `theorem eval_map_groundField`, `theorem polynomial_inverse_descends`, `theorem polynomial_inverse_of_geometric_injective`, `theorem referenceJacobian_det_map`, `theorem referenceJC_descends`, `theorem referenceHC4_descends`, `theorem referenceHC4_of_extension_referenceJC2`, `theorem referenceHC4_of_algebraicClosure_referenceJC2`, `theorem universally_referenceJC2_iff_referenceHC4`
+- Declarations: `theorem eval_aeval_cross`, `theorem referenceJC2_of_referenceHC4_infinite`, `def projectInverseCoefficients`, `theorem eval_projectInverseCoefficients`, `theorem eval_map_groundField`, `theorem polynomial_inverse_descends`, `theorem polynomial_inverse_of_geometric_injective`, `theorem referenceJacobian_det_map`, `theorem referenceJC_descends`, `theorem referenceHC4_descends`, `theorem referenceHC4_of_extension_referenceJC2`, `theorem referenceHC4_of_algebraicClosure_referenceJC2`, `theorem universally_referenceJC2_iff_referenceHC4`, `theorem referenceJC_geometric_injective`, `theorem gradient_injective_of_doubling_with_remainder`, `theorem referenceJC2_doubling_with_remainder_inverse`
 
 ### `HC4.Audit`
 

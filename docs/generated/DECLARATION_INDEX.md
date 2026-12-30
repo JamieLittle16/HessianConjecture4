@@ -7,7 +7,7 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1584**.
+Distinct declaration spellings indexed: **1587**.
 
 ## Repeated declaration spellings
 
@@ -469,6 +469,7 @@ Distinct declaration spellings indexed: **1584**.
 - `gradientMonomialContributionAt` — `def` in `HC4.Newton.ExactCollisionFirstWall`
 - `gradientMonomialContributionAt_eq` — `theorem` in `HC4.Newton.ExactCollisionFirstWall`
 - `gradient_eq_imp_eq_of_nonnegativeWeight_zeroClock` — `theorem` in `HC4.Polynomial.NonnegativeWeightZeroClock`
+- `gradient_injective_of_doubling_with_remainder` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `gradient_injective_of_nonnegativeWeight_zeroClock_of_JC2` — `theorem` in `HC4.Polynomial.NonnegativeTerminalAssembly`
 - `gradient_injective_of_oneZeroWeight_zeroClock` — `theorem` in `HC4.Polynomial.OneZeroWeightTerminal`
 - `gradient_injective_of_oneZero_capCoordinate_standard` — `theorem` in `HC4.Polynomial.WeightedExtremalSplitRow`
@@ -1255,10 +1256,12 @@ Distinct declaration spellings indexed: **1584**.
 - `referenceHC4_iff_hessianFour_injective` — `theorem` in `HC4.FinalEquivalence`
 - `referenceHC4_of_algebraicClosure_referenceJC2` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceHC4_of_extension_referenceJC2` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_doubling_with_remainder_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_iff_planarJC2` — `theorem` in `HC4.FinalEquivalence`
 - `referenceJC2_iff_referenceHC4` — `theorem` in `HC4.FinalEquivalence`
 - `referenceJC2_of_referenceHC4_infinite` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC_geometric_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJacobian` — `def` in `HC4.StatementAudit`
 - `referenceJacobian_det_map` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceSlice` — `def` in `HC4.Polynomial.RankThreeCubicLinearTransport`
