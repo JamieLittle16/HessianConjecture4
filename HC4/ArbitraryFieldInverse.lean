@@ -1455,7 +1455,8 @@ theorem parameter_family_geometric_injective
     intro he
     have h := hI (show (1 : R) ∈ I by simp [he])
     change E 1 = 0 at h
-    exact one_ne_zero (by simpa using h)
+    rw [map_one] at h
+    exact (one_ne_zero (α := L)) h
   letI : Nontrivial B := Ideal.Quotient.nontrivial_iff.mpr hItop
   -- Assign velocities preserving both the collision equations and the inverse difference.
   let J : Matrix (Fin n) (Fin n) R :=
@@ -1825,11 +1826,15 @@ theorem referenceJC2_splitRow_standard_inverse
     funext i
     fin_cases i
     · change aeval _ (E (pderiv 1 P)) = aeval _ (E (pderiv 1 P))
-      rw [heval c x (pderiv 1 P), heval c y (pderiv 1 P)]
-      simpa only [Q, pderiv_map] using congrFun hxy 0
+      have hh : eval x (splitRowSlice c (map e (pderiv 1 P))) =
+          eval y (splitRowSlice c (map e (pderiv 1 P))) := by
+        simpa only [Q, pderiv_map] using congrFun hxy 0
+      exact (heval c x (pderiv 1 P)).trans (hh.trans (heval c y (pderiv 1 P)).symm)
     · change aeval _ (E (pderiv 2 P)) = aeval _ (E (pderiv 2 P))
-      rw [heval c x (pderiv 2 P), heval c y (pderiv 2 P)]
-      simpa only [Q, pderiv_map] using congrFun hxy 1
+      have hh : eval x (splitRowSlice c (map e (pderiv 2 P))) =
+          eval y (splitRowSlice c (map e (pderiv 2 P))) := by
+        simpa only [Q, pderiv_map] using congrFun hxy 1
+      exact (heval c x (pderiv 2 P)).trans (hh.trans (heval c y (pderiv 2 P)).symm)
   apply polynomial_inverse_of_geometric_injective (L := L) (fun i => pderiv i P)
   intro x y hxy
   apply hQ
@@ -1940,7 +1945,8 @@ theorem map_weightedLinearSubstitution_ground
   unfold weightedLinearSubstitution
   rw [aeval_eq_bind₁, aeval_eq_bind₁, map_bind₁]
   congr 1
-  funext i
+  apply MvPolynomial.algHom_ext
+  intro i
   simp [map_sum, map_mul, map_C, map_X]
 
 /-- A polynomial inverse in an invertible determinant-one linear chart
