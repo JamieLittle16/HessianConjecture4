@@ -226,7 +226,7 @@ theorem polynomial_inverse_descends [Infinite K]
     have hh' := congrArg (fun p : MvPolynomial (Fin n) L => bind₁ H p) hh
     rw [bind₁_bind₁, bind₁_bind₁,
       show (fun j => bind₁ H (map e (F j))) = X from funext hright,
-      bind₁_X_left, bind₁_X_left] at hh'
+      bind₁_X_left] at hh'
     exact hh'
   refine ⟨G, ?_, hG⟩
   intro i
