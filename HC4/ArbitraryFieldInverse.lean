@@ -1796,8 +1796,7 @@ theorem referenceJC2_splitRow_standard_inverse
       pderiv (some 1) (E (pderiv 1 P)) * pderiv (some 0) (E (pderiv 2 P)))
     rw [hD0,hD1,hD1,hD0,← map_mul,← map_mul,← map_sub]
     exact hcross.map E
-  let L := AlgebraicClosure K
-  let e := algebraMap K L
+  let e := algebraMap K (AlgebraicClosure K)
   let Q := map e P
   have haL : e a ≠ 0 := by
     intro h
@@ -1808,34 +1807,37 @@ theorem referenceJC2_splitRow_standard_inverse
   have hAL : hessian Q 3 0 = C (e a) := by
     change pderiv 0 (pderiv 3 (map e P)) = _
     rw [pderiv_map,pderiv_map,← hessian_apply,hA,map_C]
-  have heval (c : L) (x : Fin 2 → L) (f : MvPolynomial (Fin 4) K) :
+  have heval (c : AlgebraicClosure K) (x : Fin 2 → AlgebraicClosure K) (f : MvPolynomial (Fin 4) K) :
       aeval (fun | none => c | some j => x j) (E f) =
         eval x (splitRowSlice c (map e f)) := by
     rw [splitRowSlice_eval, eval_map]
-    let l : MvPolynomial (Option (Fin 2)) K →ₐ[K] L :=
+    let l : MvPolynomial (Option (Fin 2)) K →ₐ[K] AlgebraicClosure K :=
       aeval (fun | none => c | some j => x j)
-    have he : l.comp E = aeval (![c,x 0,x 1,0] : Fin 4 → L) := by
+    have he : l.comp E = aeval (![c,x 0,x 1,0] : Fin 4 → AlgebraicClosure K) := by
       apply MvPolynomial.algHom_ext
       intro i
       fin_cases i <;> simp [l, E]
     exact AlgHom.congr_fun he f
+  have hevalF (c : AlgebraicClosure K) (x : Fin 2 → AlgebraicClosure K) :
+      (fun i => aeval (fun | none => c | some j => x j) (F i)) =
+        HC4.planarPolynomialMapEval
+          (![splitRowSlice c (pderiv 1 Q), splitRowSlice c (pderiv 2 Q)] :
+            HC4.PlanarPolynomialMap (AlgebraicClosure K)) x := by
+    funext i
+    fin_cases i
+    · change aeval (fun | none => c | some j => x j) (E (pderiv 1 P)) =
+        eval x (splitRowSlice c (pderiv 1 Q))
+      simpa only [Q, pderiv_map] using heval c x (pderiv 1 P)
+    · change aeval (fun | none => c | some j => x j) (E (pderiv 2 P)) =
+        eval x (splitRowSlice c (pderiv 2 Q))
+      simpa only [Q, pderiv_map] using heval c x (pderiv 2 P)
   have hQ : Function.Injective (mvGradientMap Q) := by
     apply gradient_injective_of_splitRow_standard_of_fibres Q (e a) haL hrowL hAL
     intro c x y hxy
-    apply parameter_family_geometric_injective hJC F hJ c
-    funext i
-    fin_cases i
-    · change aeval _ (E (pderiv 1 P)) = aeval _ (E (pderiv 1 P))
-      have hh : eval x (splitRowSlice c (map e (pderiv 1 P))) =
-          eval y (splitRowSlice c (map e (pderiv 1 P))) := by
-        simpa only [Q, pderiv_map] using congrFun hxy 0
-      exact (heval c x (pderiv 1 P)).trans (hh.trans (heval c y (pderiv 1 P)).symm)
-    · change aeval _ (E (pderiv 2 P)) = aeval _ (E (pderiv 2 P))
-      have hh : eval x (splitRowSlice c (map e (pderiv 2 P))) =
-          eval y (splitRowSlice c (map e (pderiv 2 P))) := by
-        simpa only [Q, pderiv_map] using congrFun hxy 1
-      exact (heval c x (pderiv 2 P)).trans (hh.trans (heval c y (pderiv 2 P)).symm)
-  apply polynomial_inverse_of_geometric_injective (L := L) (fun i => pderiv i P)
+    have hfam := parameter_family_geometric_injective (K := K) (L := AlgebraicClosure K) hJC F hJ c
+    apply hfam
+    exact (hevalF c x).trans (hxy.trans (hevalF c y).symm)
+  apply polynomial_inverse_of_geometric_injective (L := AlgebraicClosure K) (fun i => pderiv i P)
   intro x y hxy
   apply hQ
   funext i
