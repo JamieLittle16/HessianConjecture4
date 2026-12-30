@@ -31,7 +31,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.'-]+)\s*$", re.MULTILINE)
+IMPORT_RE = re.compile(r"^\s*(?:(?:public|meta)\s+)*import\s+([A-Za-z0-9_.'-]+)\s*$", re.MULTILINE)
 LABEL_RE = re.compile(r"\bA(?:18|19)(?:\.\d+)+(?:[A-Za-z]+)?\b")
 DECL_RE = re.compile(
     r"^\s*"
