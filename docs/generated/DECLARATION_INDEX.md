@@ -7,7 +7,7 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1601**.
+Distinct declaration spellings indexed: **1603**.
 
 ## Repeated declaration spellings
 
@@ -684,6 +684,8 @@ Distinct declaration spellings indexed: **1601**.
 - `oneZero_support` — `theorem` in `HC4.Polynomial.OneZeroWeightTerminal`
 - `oneZero_weight_nonneg` — `theorem` in `HC4.Polynomial.OneZeroWeightTerminal`
 - `outerProduct_of_square_zero` — `theorem` in `HC4.Polynomial.RankThreeCubicNilpotentSquare`
+- `parameter_family_geometric_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `parameter_slice_jacobian_isUnit` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `partialLegendrePencil` — `def` in `HC4.Polynomial.RankTwoCubicFibrePencils`
 - `partialLegendre_secondDifference` — `theorem` in `HC4.Polynomial.RankTwoCubicFibrePencils`
 - `pderiv_binaryDirectionalDeriv_first` — `theorem` in `HC4.Newton.CharZeroHessianKernelRigidity`

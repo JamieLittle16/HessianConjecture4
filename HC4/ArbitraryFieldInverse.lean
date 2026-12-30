@@ -1225,8 +1225,11 @@ theorem exists_ground_parameter_prime_of_injective
   classical
   have hd : DenseRange (PrimeSpectrum.comap f) := by
     apply (PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical f).mpr
-    rw [RingHom.ker_eq_bot.mpr hf]
-    exact bot_le
+    intro x hx
+    have hx0 : f x = 0 := hx
+    have he : x = 0 := hf (hx0.trans (map_zero f).symm)
+    rw [he]
+    exact Ideal.zero_mem _
   have hmin : (⊥ : Ideal (Polynomial K)) ∈ minimalPrimes (Polynomial K) := by
     rw [IsDomain.minimalPrimes_eq_singleton_bot]
     simp
@@ -1237,9 +1240,9 @@ theorem exists_ground_parameter_prime_of_injective
   have hg' : (⊥ : PrimeSpectrum (Polynomial K)) ∈ S.toSet := by
     rw [hS]
     exact hg
-  obtain ⟨T,hTm,hTg⟩ : ∃ T ∈ S,
-      (⊥ : PrimeSpectrum (Polynomial K)) ∈ T.toSet := by
-    simpa only [PrimeSpectrum.ConstructibleSetData.toSet, Set.mem_iUnion] using hg'
+  unfold PrimeSpectrum.ConstructibleSetData.toSet at hg'
+  obtain ⟨T,hT⟩ := Set.mem_iUnion.mp hg'
+  obtain ⟨hTm,hTg⟩ := Set.mem_iUnion.mp hT
   change (⊥ : PrimeSpectrum (Polynomial K)) ∈
     PrimeSpectrum.zeroLocus (Set.range T.g) \ PrimeSpectrum.zeroLocus {T.f} at hTg
   have hzero (j : Fin T.n) : T.g j = 0 := by
@@ -1271,7 +1274,7 @@ theorem exists_ground_parameter_prime_of_injective
       have hm := (PrimeSpectrum.mem_zeroLocus _ _).mp hh
         (show T.f ∈ ({T.f} : Set (Polynomial K)) from by simp)
       change Polynomial.evalRingHom c T.f ∈ (⊥ : Ideal K) at hm
-      exact hc (by simpa using hm)
+      exact hc (Ideal.mem_bot.mp hm)
   have hp₀S : p₀ ∈ S.toSet := by
     unfold PrimeSpectrum.ConstructibleSetData.toSet
     exact Set.mem_iUnion.2 ⟨T, Set.mem_iUnion.2 ⟨hTm,hp₀⟩⟩
@@ -1281,6 +1284,7 @@ theorem exists_ground_parameter_prime_of_injective
   change Polynomial.X - Polynomial.C c ∈ (PrimeSpectrum.comap f p).asIdeal
   rw [hp]
   change Polynomial.evalRingHom c (Polynomial.X - Polynomial.C c) ∈ (⊥ : Ideal K)
+  apply Ideal.mem_bot.mpr
   simp
 
 /-- A derivation preserving the generators of an ideal preserves the
@@ -1338,6 +1342,247 @@ run_cmd do
       ``HC4.StatementAudit.exists_ground_parameter_prime_of_injective,
       ``HC4.StatementAudit.derivation_mem_span_of_generators,
       ``HC4.StatementAudit.exists_quotient_derivation_of_span_stable] do
+    for dep in (← Lean.collectAxioms decl) do
+      unless allowed.contains dep do
+        throwError "Unexpected logical dependency {dep} in {decl}"
+
+namespace HC4.StatementAudit
+
+open MvPolynomial
+open scoped Matrix
+noncomputable section
+
+/-- Specializing the parameter in a polynomial family preserves the
+relative Jacobian, including the unit condition. -/
+theorem parameter_slice_jacobian_isUnit
+    {K : Type*} [Field K] {n : ℕ}
+    (F : Fin n → MvPolynomial (Option (Fin n)) K)
+    (hJ : IsUnit (Matrix.of (fun i j : Fin n => pderiv (some j) (F i))).det)
+    (c : K) :
+    IsUnit (referenceJacobian (fun i =>
+      aeval (fun | none => C c | some j => X j) (F i))).det := by
+  classical
+  let E : MvPolynomial (Option (Fin n)) K →ₐ[K] MvPolynomial (Fin n) K :=
+    aeval (fun | none => C c | some j => X j)
+  let J : Matrix (Fin n) (Fin n) (MvPolynomial (Option (Fin n)) K) :=
+    Matrix.of fun i j => pderiv (some j) (F i)
+  have hD (j : Fin n) (f : MvPolynomial (Option (Fin n)) K) :
+      pderiv j (E f) = E (pderiv (some j) f) := by
+    dsimp only [E]
+    rw [HC4.Polynomial.RankThreeCubic.derivation_aeval, Fintype.sum_option]
+    simp [pderiv_X]
+  have hm : referenceJacobian (fun i => E (F i)) =
+      (E.toRingHom.mapMatrix J).transpose := by
+    ext i j
+    change pderiv i (E (F j)) = E (pderiv (some i) (F j))
+    exact hD i (F j)
+  change IsUnit (referenceJacobian (fun i => E (F i))).det
+  rw [hm, Matrix.det_transpose, ← E.toRingHom.map_det]
+  exact hJ.map E.toRingHom
+
+set_option maxHeartbeats 8000000 in
+/-- Ground-field JC implies that every fibre, including at a parameter
+in an arbitrary extension field, of a polynomial family with unit
+relative Jacobian is injective. The proof uses differential stability
+of the collision ideal and Chevalley specialization, not algebraic
+ascent of the conjecture. -/
+theorem parameter_family_geometric_injective
+    {K L : Type*} [Field K] [CharZero K] [Field L] [Algebra K L]
+    {n : ℕ} (hJC : ReferenceJC K n)
+    (F : Fin n → MvPolynomial (Option (Fin n)) K)
+    (hJ : IsUnit (Matrix.of (fun i j : Fin n => pderiv (some j) (F i))).det)
+    (t : L) :
+    Function.Injective (fun x : Fin n → L => fun i =>
+      aeval (fun | none => t | some j => x j) (F i)) := by
+  classical
+  intro u v huv
+  by_contra hne
+  have hk : ∃ k : Fin n, u k ≠ v k := by
+    by_contra! h
+    exact hne (funext h)
+  obtain ⟨k,hk⟩ := hk
+  let V := Option (Option (Fin n ⊕ Fin n))
+  let R := MvPolynomial V K
+  let uv : Fin n → V := fun i => some (some (.inl i))
+  let vv : Fin n → V := fun i => some (some (.inr i))
+  let z : V := some none
+  let U : Option (Fin n) → R := fun | none => X none | some i => X (uv i)
+  let W : Option (Fin n) → R := fun | none => X none | some i => X (vv i)
+  let rel : Fin n → R := fun i => aeval U (F i) - aeval W (F i)
+  let sep : R := X z * (X (uv k) - X (vv k)) - 1
+  let s : Set R := Set.range rel ∪ {sep}
+  let I : Ideal R := Ideal.span s
+  let B := R ⧸ I
+  let q : R →ₐ[K] B := Ideal.Quotient.mkₐ K I
+  -- The given geometric collision witnesses that the collision algebra is nonzero.
+  let e : V → L := fun
+    | none => t
+    | some none => (u k - v k)⁻¹
+    | some (some (.inl i)) => u i
+    | some (some (.inr i)) => v i
+  let E : R →ₐ[K] L := aeval e
+  have hEU : E.comp (aeval U) = aeval (fun | none => t | some i => u i) := by
+    apply MvPolynomial.algHom_ext
+    intro i
+    cases i <;> simp [E, U, uv, e]
+  have hEW : E.comp (aeval W) = aeval (fun | none => t | some i => v i) := by
+    apply MvPolynomial.algHom_ext
+    intro i
+    cases i <;> simp [E, W, vv, e]
+  have hI : I ≤ RingHom.ker E.toRingHom := by
+    apply Ideal.span_le.mpr
+    intro r hr
+    rcases hr with ⟨i,rfl⟩ | hr
+    · change E (rel i) = 0
+      change E (aeval U (F i) - aeval W (F i)) = 0
+      rw [map_sub, ← AlgHom.comp_apply, hEU, ← AlgHom.comp_apply, hEW,
+        congrFun huv i, sub_self]
+    · have he : r = sep := hr
+      subst r
+      change E sep = 0
+      simp [E, sep, z, uv, vv, e, sub_ne_zero.mpr hk]
+  have hItop : I ≠ ⊤ := by
+    intro he
+    have h := hI (show (1 : R) ∈ I by rw [he]; exact Ideal.mem_top)
+    change E 1 = 0 at h
+    exact one_ne_zero (by simpa using h)
+  letI : Nontrivial B := Ideal.Quotient.nontrivial_iff.mpr hItop
+  -- Assign velocities preserving both the collision equations and the inverse difference.
+  let J : Matrix (Fin n) (Fin n) R :=
+    Matrix.of fun i j => aeval W (pderiv (some j) (F i))
+  have hJu : IsUnit J.det := by
+    let J₀ : Matrix (Fin n) (Fin n) (MvPolynomial (Option (Fin n)) K) :=
+      Matrix.of fun i j => pderiv (some j) (F i)
+    have hm : J = (aeval W).toRingHom.mapMatrix J₀ := by ext i j; rfl
+    rw [hm, ← (aeval W).toRingHom.map_det]
+    exact hJ.map (aeval W).toRingHom
+  let b : Fin n → R := fun i =>
+    aeval U (pderiv none (F i)) - aeval W (pderiv none (F i))
+  let vel : Fin n → R := J⁻¹ *ᵥ b
+  have hv : J *ᵥ vel = b := by
+    dsimp only [vel]
+    rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv J hJu, Matrix.one_mulVec]
+  let dir : V → R := fun
+    | none => 1
+    | some none => X z ^ 2 * vel k
+    | some (some (.inl _)) => 0
+    | some (some (.inr j)) => vel j
+  let D : Derivation K R R := MvPolynomial.mkDerivation K dir
+  have hDX (i : V) : D (X i) = dir i := MvPolynomial.mkDerivation_X _ _ _
+  have hDU (f : MvPolynomial (Option (Fin n)) K) :
+      D (aeval U f) = aeval U (pderiv none f) := by
+    rw [HC4.Polynomial.RankThreeCubic.derivation_aeval, Fintype.sum_option]
+    simp [U, uv, hDX, dir]
+  have hDW (f : MvPolynomial (Option (Fin n)) K) :
+      D (aeval W f) = aeval W (pderiv none f) +
+        ∑ j, aeval W (pderiv (some j) f) * vel j := by
+    rw [HC4.Polynomial.RankThreeCubic.derivation_aeval, Fintype.sum_option]
+    simp [W, vv, hDX, dir]
+  have hDrel (i : Fin n) : D (rel i) = 0 := by
+    dsimp only [rel]
+    rw [map_sub, hDU, hDW]
+    have hi := congrFun hv i
+    change (∑ j, aeval W (pderiv (some j) (F i)) * vel j) =
+      aeval U (pderiv none (F i)) - aeval W (pderiv none (F i)) at hi
+    rw [hi]
+    ring
+  have hDsep : D sep = (X z * vel k) * sep := by
+    dsimp only [sep]
+    simp only [map_sub, Derivation.leibniz, smul_eq_mul, Derivation.map_one,
+      sub_zero, hDX, z, uv, vv, dir]
+    ring
+  have hgen : ∀ r ∈ s, D r ∈ Ideal.span s := by
+    intro r hr
+    rcases hr with ⟨i,rfl⟩ | hr
+    · rw [hDrel]
+      exact Ideal.zero_mem _
+    · have he : r = sep := hr
+      subst r
+      rw [hDsep]
+      exact Ideal.mul_mem_left _ _ (Ideal.subset_span (Or.inr rfl))
+  obtain ⟨D',hD'⟩ := exists_quotient_derivation_of_span_stable D s hgen
+  let tB : B := q (X none)
+  have htB : D' tB = 1 := by
+    change D' (Ideal.Quotient.mk I (X none)) = 1
+    rw [hD' (X none), hDX]
+    exact map_one _
+  let f : Polynomial K →+* B := (Polynomial.aeval tB).toRingHom
+  have hf : Function.Injective f := polynomial_aeval_injective_of_derivation_one D' tB htB
+  have hcomp : f.comp Polynomial.C = algebraMap K B := by
+    ext a
+    exact Polynomial.aeval_C a
+  have hft : f.FiniteType := by
+    apply RingHom.FiniteType.of_comp_finiteType (f := Polynomial.C)
+    rw [hcomp]
+    exact RingHom.finiteType_algebraMap.mpr inferInstance
+  have hfp : f.FinitePresentation := RingHom.FinitePresentation.of_finiteType.mp hft
+  obtain ⟨c,p,hp⟩ := exists_ground_parameter_prime_of_injective f hf hfp
+  -- Specialize in the fraction field of the prime quotient, not necessarily K itself.
+  letI : p.asIdeal.IsPrime := p.isPrime
+  let A := B ⧸ p.asIdeal
+  let M := FractionRing A
+  let g : B →ₐ[K] M :=
+    (IsScalarTower.toAlgHom K A M).comp (Ideal.Quotient.mkₐ K p.asIdeal)
+  let h : R →ₐ[K] M := g.comp q
+  have hgt : g tB = algebraMap K M c := by
+    have hzero : g (f (Polynomial.X - Polynomial.C c)) = 0 := by
+      change algebraMap A M (Ideal.Quotient.mk p.asIdeal
+        (f (Polynomial.X - Polynomial.C c))) = 0
+      rw [Ideal.Quotient.eq_zero_iff_mem.mpr hp, map_zero]
+    change g (Polynomial.aeval tB (Polynomial.X - Polynomial.C c)) = 0 at hzero
+    rw [map_sub, Polynomial.aeval_X, Polynomial.aeval_C, map_sub, g.commutes] at hzero
+    exact sub_eq_zero.mp hzero
+  have hkill (r : R) (hr : r ∈ s) : h r = 0 := by
+    change g (Ideal.Quotient.mk I r) = 0
+    rw [Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span hr), map_zero]
+  let x : Fin n → M := fun i => h (X (uv i))
+  let y : Fin n → M := fun i => h (X (vv i))
+  have hxy : x ≠ y := by
+    intro he
+    have hh := hkill sep (Or.inr rfl)
+    change h (X z * (X (uv k) - X (vv k)) - 1) = 0 at hh
+    rw [map_sub, map_mul, map_sub, map_one] at hh
+    change h (X z) * (x k - y k) - 1 = 0 at hh
+    rw [he, sub_self, mul_zero, zero_sub, neg_eq_zero] at hh
+    exact one_ne_zero hh
+  let S : MvPolynomial (Option (Fin n)) K →ₐ[K] MvPolynomial (Fin n) K :=
+    aeval (fun | none => C c | some i => X i)
+  have hU' : h.comp (aeval U) = (aeval x).comp S := by
+    apply MvPolynomial.algHom_ext
+    intro i
+    cases i with
+    | none => simpa [U, S, h, tB] using hgt
+    | some i => simp [U, S, x]
+  have hW' : h.comp (aeval W) = (aeval y).comp S := by
+    apply MvPolynomial.algHom_ext
+    intro i
+    cases i with
+    | none => simpa [W, S, h, tB] using hgt
+    | some i => simp [W, S, y]
+  have hEq (i : Fin n) : aeval x (S (F i)) = aeval y (S (F i)) := by
+    have hh := hkill (rel i) (Or.inl ⟨i,rfl⟩)
+    change h (aeval U (F i) - aeval W (F i)) = 0 at hh
+    rw [map_sub, ← AlgHom.comp_apply, hU', ← AlgHom.comp_apply, hW',
+      AlgHom.comp_apply, AlgHom.comp_apply] at hh
+    exact sub_eq_zero.mp hh
+  have hi := referenceJC_geometric_injective (L := M) hJC
+    (fun i => S (F i)) (parameter_slice_jacobian_isUnit F hJ c)
+  apply hxy
+  apply hi
+  funext i
+  rw [eval_map, eval_map]
+  exact hEq i
+
+end
+end HC4.StatementAudit
+
+#print axioms HC4.StatementAudit.parameter_slice_jacobian_isUnit
+#print axioms HC4.StatementAudit.parameter_family_geometric_injective
+
+run_cmd do
+  let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  for decl in [``HC4.StatementAudit.parameter_slice_jacobian_isUnit,
+      ``HC4.StatementAudit.parameter_family_geometric_injective] do
     for dep in (← Lean.collectAxioms decl) do
       unless allowed.contains dep do
         throwError "Unexpected logical dependency {dep} in {decl}"
