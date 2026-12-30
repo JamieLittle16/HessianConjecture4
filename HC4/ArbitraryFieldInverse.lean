@@ -1761,19 +1761,15 @@ theorem gradient_injective_of_splitRow_standard_of_fibres
   fin_cases i <;> assumption
 
 
-set_option pp.all true in
-set_option maxHeartbeats 4000000 in
-/-- A standard full-source split row yields a polynomial inverse under
-JC2 over the coefficient field itself, for every nonzero constant
-Hessian determinant. -/
-theorem referenceJC2_splitRow_standard_inverse
-    {K : Type*} [Field K] [CharZero K]
+set_option maxHeartbeats 8000000 in
+/-- Geometric injectivity of a standard split row in an abstract field
+extension, assuming JC2 only over the coefficient field. -/
+theorem gradient_geometric_injective_of_splitRow_standard
+    {K L : Type*} [Field K] [CharZero K] [Field L] [CharZero L] [Algebra K L]
     (hJC : ReferenceJC K 2)
     (P : MvPolynomial (Fin 4) K) (hdet : IsUnit (hessianDeterminant P))
     (hrow : ∀ i : Fin 4, i ≠ 0 → hessian P 3 i = 0) :
-    ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
-      (∀ i, bind₁ G (pderiv i P) = X i) ∧
-      (∀ i, bind₁ (fun j => pderiv j P) (G i) = X i) := by
+    Function.Injective (mvGradientMap (map (algebraMap K L) P)) := by
   classical
   obtain ⟨a,ha,hA,hcross⟩ := splitRow_standard_cross_unit P hdet hrow
   let E : MvPolynomial (Fin 4) K →ₐ[K] MvPolynomial (Option (Fin 2)) K :=
@@ -1797,7 +1793,7 @@ theorem referenceJC2_splitRow_standard_inverse
       pderiv (some 1) (E (pderiv 1 P)) * pderiv (some 0) (E (pderiv 2 P)))
     rw [hD0,hD1,hD1,hD0,← map_mul,← map_mul,← map_sub]
     exact hcross.map E
-  let e := algebraMap K (AlgebraicClosure K)
+  let e := algebraMap K (L)
   let Q := map e P
   have haL : e a ≠ 0 := by
     intro h
@@ -1808,22 +1804,22 @@ theorem referenceJC2_splitRow_standard_inverse
   have hAL : hessian Q 3 0 = C (e a) := by
     change pderiv 0 (pderiv 3 (map e P)) = _
     rw [pderiv_map,pderiv_map,← hessian_apply,hA,map_C]
-  have heval (c : AlgebraicClosure K) (x : Fin 2 → AlgebraicClosure K) (f : MvPolynomial (Fin 4) K) :
+  have heval (c : L) (x : Fin 2 → L) (f : MvPolynomial (Fin 4) K) :
       aeval (fun | none => c | some j => x j) (E f) =
         eval x (splitRowSlice c (map e f)) := by
     rw [splitRowSlice_eval, eval_map]
-    let l : MvPolynomial (Option (Fin 2)) K →ₐ[K] AlgebraicClosure K :=
+    let l : MvPolynomial (Option (Fin 2)) K →ₐ[K] L :=
       aeval (fun | none => c | some j => x j)
-    have he : l.comp E = aeval (![c,x 0,x 1,0] : Fin 4 → AlgebraicClosure K) := by
+    have he : l.comp E = aeval (![c,x 0,x 1,0] : Fin 4 → L) := by
       apply MvPolynomial.algHom_ext
       intro i
       fin_cases i <;> simp [l, E]
     exact AlgHom.congr_fun he f
-  have hevalF (c : AlgebraicClosure K) (x : Fin 2 → AlgebraicClosure K) :
+  have hevalF (c : L) (x : Fin 2 → L) :
       (fun i => aeval (fun | none => c | some j => x j) (F i)) =
         HC4.planarPolynomialMapEval
           (![splitRowSlice c (pderiv 1 Q), splitRowSlice c (pderiv 2 Q)] :
-            HC4.PlanarPolynomialMap (AlgebraicClosure K)) x := by
+            HC4.PlanarPolynomialMap (L)) x := by
     funext i
     fin_cases i
     · change aeval (fun | none => c | some j => x j) (E (pderiv 1 P)) =
@@ -1835,34 +1831,44 @@ theorem referenceJC2_splitRow_standard_inverse
   have hQ : Function.Injective (mvGradientMap Q) := by
     apply gradient_injective_of_splitRow_standard_of_fibres Q (e a) haL hrowL hAL
     intro c x y hxy
-    have hfam : Function.Injective (fun z : Fin 2 → AlgebraicClosure K => fun i =>
-        MvPolynomial.eval₂ e (fun | none => c | some j => z j) (F i)) := by
-      intro u v huv
-      apply @parameter_family_geometric_injective K (AlgebraicClosure K)
-        ‹Field K› ‹CharZero K› (inferInstance : Field (AlgebraicClosure K))
-        (inferInstance : Algebra K (AlgebraicClosure K)) 2 hJC F hJ c
-      simpa only [MvPolynomial.aeval_def, e] using huv
-    apply hfam
-    have hh := (hevalF c x).trans (hxy.trans (hevalF c y).symm)
-    simpa only [MvPolynomial.aeval_def, e] using hh
+    have hfam : Function.Injective (fun z : Fin 2 → L => fun i =>
+        aeval (fun | none => c | some j => z j) (F i)) :=
+      parameter_family_geometric_injective (K := K) (L := L) hJC F hJ c
+    exact hfam ((hevalF c x).trans (hxy.trans (hevalF c y).symm))
+  exact hQ
+
+/-- A standard full-source split row yields a polynomial inverse under
+JC2 over the coefficient field itself, for every nonzero constant
+Hessian determinant. -/
+theorem referenceJC2_splitRow_standard_inverse
+    {K : Type*} [Field K] [CharZero K]
+    (hJC : ReferenceJC K 2)
+    (P : MvPolynomial (Fin 4) K) (hdet : IsUnit (hessianDeterminant P))
+    (hrow : ∀ i : Fin 4, i ≠ 0 → hessian P 3 i = 0) :
+    ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
+      (∀ i, bind₁ G (pderiv i P) = X i) ∧
+      (∀ i, bind₁ (fun j => pderiv j P) (G i) = X i) := by
   apply polynomial_inverse_of_geometric_injective (L := AlgebraicClosure K) (fun i => pderiv i P)
   intro x y hxy
-  apply hQ
+  apply gradient_geometric_injective_of_splitRow_standard (L := AlgebraicClosure K) hJC P hdet hrow
   funext i
-  change eval x (pderiv i Q) = eval y (pderiv i Q)
-  simpa only [Q,pderiv_map] using congrFun hxy i
+  change eval x (pderiv i (map (algebraMap K (AlgebraicClosure K)) P)) =
+    eval y (pderiv i (map (algebraMap K (AlgebraicClosure K)) P))
+  simpa only [pderiv_map] using congrFun hxy i
 
 end
 end HC4.StatementAudit
 
 #print axioms HC4.StatementAudit.splitRow_standard_cross_unit
 #print axioms HC4.StatementAudit.gradient_injective_of_splitRow_standard_of_fibres
+#print axioms HC4.StatementAudit.gradient_geometric_injective_of_splitRow_standard
 #print axioms HC4.StatementAudit.referenceJC2_splitRow_standard_inverse
 
 run_cmd do
   let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
   for decl in [``HC4.StatementAudit.splitRow_standard_cross_unit,
       ``HC4.StatementAudit.gradient_injective_of_splitRow_standard_of_fibres,
+      ``HC4.StatementAudit.gradient_geometric_injective_of_splitRow_standard,
       ``HC4.StatementAudit.referenceJC2_splitRow_standard_inverse] do
     for dep in (← Lean.collectAxioms decl) do
       unless allowed.contains dep do

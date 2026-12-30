@@ -7,7 +7,7 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1610**.
+Distinct declaration spellings indexed: **1611**.
 
 ## Repeated declaration spellings
 
@@ -474,6 +474,7 @@ Distinct declaration spellings indexed: **1610**.
 - `gradientMonomialContributionAt` — `def` in `HC4.Newton.ExactCollisionFirstWall`
 - `gradientMonomialContributionAt_eq` — `theorem` in `HC4.Newton.ExactCollisionFirstWall`
 - `gradient_eq_imp_eq_of_nonnegativeWeight_zeroClock` — `theorem` in `HC4.Polynomial.NonnegativeWeightZeroClock`
+- `gradient_geometric_injective_of_splitRow_standard` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `gradient_injective_of_doubling_with_remainder` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `gradient_injective_of_nonnegativeWeight_zeroClock_of_JC2` — `theorem` in `HC4.Polynomial.NonnegativeTerminalAssembly`
 - `gradient_injective_of_oneZeroWeight_zeroClock` — `theorem` in `HC4.Polynomial.OneZeroWeightTerminal`
