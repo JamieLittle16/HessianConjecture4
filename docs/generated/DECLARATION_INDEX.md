@@ -7,7 +7,7 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1603**.
+Distinct declaration spellings indexed: **1606**.
 
 ## Repeated declaration spellings
 
@@ -481,6 +481,7 @@ Distinct declaration spellings indexed: **1603**.
 - `gradient_injective_of_positiveWeight_zeroClock` — `theorem` in `HC4.Polynomial.PositiveWeightZeroClock`
 - `gradient_injective_of_splitRow` — `theorem` in `HC4.Polynomial.WeightedExtremalPartner`
 - `gradient_injective_of_splitRow_standard` — `theorem` in `HC4.Polynomial.WeightedExtremalSplitRow`
+- `gradient_injective_of_splitRow_standard_of_fibres` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `gradient_injective_of_twoZeroWeight_cap` — `theorem` in `HC4.Polynomial.TwoZeroWeightFullSource`
 - `gradient_linearCoeff_eq_hessian_origin` — `theorem` in `HC4.Polynomial.PositiveWeightZeroClock`
 - `graphNormal` — `def` in `HC4.Polynomial.RankTwoGraphDichotomy`
@@ -1269,6 +1270,7 @@ Distinct declaration spellings indexed: **1603**.
 - `referenceJC2_iff_referenceHC4` — `theorem` in `HC4.FinalEquivalence`
 - `referenceJC2_nonnegativeWeight_zeroClock_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_of_referenceHC4_infinite` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_splitRow_standard_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_twoZeroWeight_cap_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC_geometric_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
@@ -1387,6 +1389,7 @@ Distinct declaration spellings indexed: **1603**.
 - `splitRowSlice_eval` — `theorem` in `HC4.Polynomial.WeightedExtremalSplitRow`
 - `splitRowSlice_pderiv_one` — `theorem` in `HC4.Polynomial.WeightedExtremalSplitRow`
 - `splitRowSlice_pderiv_zero` — `theorem` in `HC4.Polynomial.WeightedExtremalSplitRow`
+- `splitRow_standard_cross_unit` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `squareFibreAffinePencil` — `def` in `HC4.Polynomial.RankThreeCubicFibrePencils`
 - `squareFibreAffine_firstDifference_zeroOther` — `theorem` in `HC4.Polynomial.RankThreeCubicFibrePencils`
 - `squareFibreAffine_secondDifference` — `theorem` in `HC4.Polynomial.RankThreeCubicFibrePencils`

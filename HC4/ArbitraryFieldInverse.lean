@@ -1370,10 +1370,11 @@ theorem parameter_slice_jacobian_isUnit
       pderiv j (E f) = E (pderiv (some j) f) := by
     dsimp only [E]
     rw [HC4.Polynomial.RankThreeCubic.derivation_aeval, Fintype.sum_option]
-    simp [pderiv_X]
+    simp [pderiv_X, Pi.single_apply, mul_ite]
   have hm : referenceJacobian (fun i => E (F i)) =
       (E.toRingHom.mapMatrix J).transpose := by
-    ext i j
+    apply Matrix.ext
+    intro i j
     change pderiv i (E (F j)) = E (pderiv (some i) (F j))
     exact hD i (F j)
   change IsUnit (referenceJacobian (fun i => E (F i))).det
@@ -1424,26 +1425,27 @@ theorem parameter_family_geometric_injective
   have hEU : E.comp (aeval U) = aeval (fun | none => t | some i => u i) := by
     apply MvPolynomial.algHom_ext
     intro i
-    cases i <;> simp [E, U, uv, e]
+    cases i <;> simp only [AlgHom.comp_apply, aeval_X, E, U, uv, e]
   have hEW : E.comp (aeval W) = aeval (fun | none => t | some i => v i) := by
     apply MvPolynomial.algHom_ext
     intro i
-    cases i <;> simp [E, W, vv, e]
+    cases i <;> simp only [AlgHom.comp_apply, aeval_X, E, W, vv, e]
   have hI : I ≤ RingHom.ker E.toRingHom := by
     apply Ideal.span_le.mpr
     intro r hr
     rcases hr with ⟨i,rfl⟩ | hr
     · change E (rel i) = 0
       change E (aeval U (F i) - aeval W (F i)) = 0
-      rw [map_sub, ← AlgHom.comp_apply, hEU, ← AlgHom.comp_apply, hEW,
-        congrFun huv i, sub_self]
+      rw [map_sub, ← AlgHom.comp_apply, hEU, ← AlgHom.comp_apply, hEW]
+      exact sub_eq_zero.mpr (congrFun huv i)
     · have he : r = sep := hr
       subst r
       change E sep = 0
-      simp [E, sep, z, uv, vv, e, sub_ne_zero.mpr hk]
+      simp only [E, sep, z, uv, vv, e, map_sub, map_mul, map_one, aeval_X,
+        inv_mul_cancel₀ (sub_ne_zero.mpr hk), sub_self]
   have hItop : I ≠ ⊤ := by
     intro he
-    have h := hI (show (1 : R) ∈ I by rw [he]; exact Ideal.mem_top)
+    have h := hI (show (1 : R) ∈ I by simp [he])
     change E 1 = 0 at h
     exact one_ne_zero (by simpa using h)
   letI : Nontrivial B := Ideal.Quotient.nontrivial_iff.mpr hItop
@@ -1453,9 +1455,10 @@ theorem parameter_family_geometric_injective
   have hJu : IsUnit J.det := by
     let J₀ : Matrix (Fin n) (Fin n) (MvPolynomial (Option (Fin n)) K) :=
       Matrix.of fun i j => pderiv (some j) (F i)
-    have hm : J = (aeval W).toRingHom.mapMatrix J₀ := by ext i j; rfl
-    rw [hm, ← (aeval W).toRingHom.map_det]
-    exact hJ.map (aeval W).toRingHom
+    let Wa : MvPolynomial (Option (Fin n)) K →ₐ[K] R := aeval W
+    have hm : J = Wa.toRingHom.mapMatrix J₀ := by apply Matrix.ext; intro i j; rfl
+    rw [hm, ← Wa.toRingHom.map_det]
+    exact hJ.map Wa.toRingHom
   let b : Fin n → R := fun i =>
     aeval U (pderiv none (F i)) - aeval W (pderiv none (F i))
   let vel : Fin n → R := J⁻¹ *ᵥ b
@@ -1583,6 +1586,259 @@ run_cmd do
   let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
   for decl in [``HC4.StatementAudit.parameter_slice_jacobian_isUnit,
       ``HC4.StatementAudit.parameter_family_geometric_injective] do
+    for dep in (← Lean.collectAxioms decl) do
+      unless allowed.contains dep do
+        throwError "Unexpected logical dependency {dep} in {decl}"
+
+namespace HC4.StatementAudit
+
+open MvPolynomial HC4.Newton HC4.Polynomial
+open scoped Matrix BigOperators
+noncomputable section
+
+/-- A standard split row and unit Hessian determinant force both the
+partner entry and the middle two-by-two determinant to be units.
+No determinant normalization is needed. -/
+theorem splitRow_standard_cross_unit
+    {K : Type*} [Field K] [CharZero K]
+    (P : MvPolynomial (Fin 4) K) (hdet : IsUnit (hessianDeterminant P))
+    (hrow : ∀ i : Fin 4, i ≠ 0 → hessian P 3 i = 0) :
+    ∃ a : K, a ≠ 0 ∧ hessian P 3 0 = C a ∧
+      IsUnit (hessian P 1 1 * hessian P 2 2 - hessian P 1 2 * hessian P 2 1) := by
+  classical
+  let H := hessian P
+  have hs (i j : Fin 4) : H i j = H j i := pderiv_comm_backport j i P
+  have hr1 : H 3 1 = 0 := hrow 1 (by decide)
+  have hr2 : H 3 2 = 0 := hrow 2 (by decide)
+  have hr3 : H 3 3 = 0 := hrow 3 (by decide)
+  have hc1 : H 1 3 = 0 := (hs 1 3).trans hr1
+  have hc2 : H 2 3 = 0 := (hs 2 3).trans hr2
+  have h03 : H 0 3 = H 3 0 := hs 0 3
+  have hmatrix : H = !![H 0 0, H 0 1, H 0 2, H 3 0;
+      H 1 0, H 1 1, H 1 2, 0;
+      H 2 0, H 2 1, H 2 2, 0;
+      H 3 0, 0, 0, 0] := by
+    apply Matrix.ext
+    intro i j
+    fin_cases i <;> fin_cases j <;> simp [h03,hr1,hr2,hr3,hc1,hc2]
+  have hD : H.det = -(H 3 0)^2 * (H 1 1 * H 2 2 - H 1 2 * H 2 1) := by
+    calc
+      H.det = (!![H 0 0, H 0 1, H 0 2, H 3 0;
+        H 1 0, H 1 1, H 1 2, 0;
+        H 2 0, H 2 1, H 2 2, 0;
+        H 3 0, 0, 0, 0]).det := congrArg Matrix.det hmatrix
+      _ = _ := by
+        rw [Matrix.det_succ_row_zero]
+        simp only [Fin.sum_univ_four]
+        simp [Matrix.det_fin_three, Fin.succAbove]
+        ring
+
+  obtain ⟨r,hr⟩ := isUnit_iff_dvd_one.mp hdet
+  change 1 = H.det * r at hr
+  rw [hD] at hr
+  have hu : IsUnit (H 3 0) := isUnit_iff_dvd_one.mpr
+    ⟨-(H 3 0) * (H 1 1 * H 2 2 - H 1 2 * H 2 1) * r,
+      by rw [hr]; ring⟩
+  obtain ⟨a,ha,hA⟩ := MvPolynomial.isUnit_iff_eq_C_of_isReduced.mp hu
+  refine ⟨a,ha.ne_zero,hA,?_⟩
+  apply isUnit_iff_dvd_one.mpr
+  refine ⟨-(H 3 0)^2 * r,?_⟩
+  change 1 = (H 1 1 * H 2 2 - H 1 2 * H 2 1) * (-(H 3 0)^2 * r)
+  rw [hr]
+  ring
+
+/-- Once the two-dimensional fibres are injective, a standard split row
+with a nonzero constant partner gives injectivity of the whole gradient. -/
+theorem gradient_injective_of_splitRow_standard_of_fibres
+    {K : Type*} [Field K] [CharZero K]
+    (P : MvPolynomial (Fin 4) K) (a : K) (ha0 : a ≠ 0)
+    (hrow : ∀ i : Fin 4, i ≠ 0 → hessian P 3 i = 0)
+    (hA : hessian P 3 0 = C a)
+    (hF : ∀ c : K, Function.Injective (HC4.planarPolynomialMapEval
+      (![splitRowSlice c (pderiv 1 P), splitRowSlice c (pderiv 2 P)] :
+        HC4.PlanarPolynomialMap K))) :
+    Function.Injective (mvGradientMap P) := by
+  classical
+  let H := hessian P
+  have hs (i j : Fin 4) : H i j = H j i := pderiv_comm_backport j i P
+  have hc1 : H 1 3 = 0 := (hs 1 3).trans (hrow 1 (by decide))
+  have hc2 : H 2 3 = 0 := (hs 2 3).trans (hrow 2 (by decide))
+  have h03 : H 0 3 = C a := (hs 0 3).trans hA
+  have hlin (j k : Fin 4) (h : ∀ i, hessian P j i = if i = k then MvPolynomial.C a else 0) :
+      ∃ b : K, pderiv j P = MvPolynomial.C a * X k + MvPolynomial.C b := by
+    let r := pderiv j P - MvPolynomial.C a * X k
+    have hr (i : Fin 4) : pderiv i r = 0 := by
+      change pderiv i (pderiv j P - MvPolynomial.C a * X k) = 0
+      rw [map_sub, MvPolynomial.pderiv_C_mul, ← hessian_apply, h i]
+      by_cases hi : i = k
+      · subst i
+        simp
+      · rw [if_neg hi, pderiv_X_of_ne (Ne.symm hi), mul_zero, sub_zero]
+    have he := extremal_eq_C_of_all_pderiv_zero r hr
+    refine ⟨coeff 0 r, ?_⟩
+    change pderiv j P - MvPolynomial.C a * X k = _ at he
+    linear_combination he
+  obtain ⟨b,hb⟩ := hlin 3 0 (by
+    intro i
+    by_cases hi : i = 0
+    · subst i
+      rw [if_pos rfl]
+      exact hA
+    · rw [if_neg hi]
+      exact hrow i hi)
+  intro x y hxy
+  have hbase : x 0 = y 0 := by
+    have he := congrFun hxy 3
+    change MvPolynomial.eval x (pderiv 3 P) = MvPolynomial.eval y (pderiv 3 P) at he
+    rw [hb] at he
+    simp only [map_add, map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X] at he
+    exact mul_left_cancel₀ ha0 (add_right_cancel he)
+  let E := splitRowSlice (x 0)
+  let G : HC4.PlanarPolynomialMap K := ![E (pderiv 1 P), E (pderiv 2 P)]
+  let px : Fin 2 → K := ![x 1,x 2]
+  let py : Fin 2 → K := ![y 1,y 2]
+  have heval (z : Fin 4 → K) (hz : z 0 = x 0) (i : Fin 4)
+      (hi : pderiv 3 (pderiv i P) = 0) :
+      MvPolynomial.eval (![z 1,z 2] : Fin 2 → K) (E (pderiv i P)) =
+        MvPolynomial.eval z (pderiv i P) := by
+    change MvPolynomial.eval _ (splitRowSlice (x 0) (pderiv i P)) = _
+    rw [splitRowSlice_eval]
+    apply extremal_eval_eq_of_pderiv_zero _ 3 hi
+    intro j hj
+    fin_cases j
+    · change x 0 = z 0
+      exact hz.symm
+    · rfl
+    · rfl
+    · exact (hj rfl).elim
+  have hpair : px = py := by
+    apply hF (x 0)
+    funext i
+    fin_cases i
+    · change MvPolynomial.eval px (E (pderiv 1 P)) =
+        MvPolynomial.eval py (E (pderiv 1 P))
+      rw [heval x rfl 1 hc1, heval y hbase.symm 1 hc1]
+      exact congrFun hxy 1
+    · change MvPolynomial.eval px (E (pderiv 2 P)) =
+        MvPolynomial.eval py (E (pderiv 2 P))
+      rw [heval x rfl 2 hc2, heval y hbase.symm 2 hc2]
+      exact congrFun hxy 2
+  have hx1 : x 1 = y 1 := congrFun hpair 0
+  have hx2 : x 2 = y 2 := congrFun hpair 1
+  let R := pderiv 0 P - MvPolynomial.C a * X 3
+  have hR : pderiv 3 R = 0 := by
+    change pderiv 3 (pderiv 0 P - MvPolynomial.C a * X 3) = 0
+    rw [map_sub, MvPolynomial.pderiv_C_mul, pderiv_X_self, mul_one]
+    change H 0 3 - MvPolynomial.C a = 0
+    rw [h03, sub_self]
+  have hReq := extremal_eval_eq_of_pderiv_zero R 3 hR x y (by
+    intro i hi
+    fin_cases i
+    · exact hbase
+    · exact hx1
+    · exact hx2
+    · exact (hi rfl).elim)
+  have he := congrFun hxy 0
+  change MvPolynomial.eval x (pderiv 0 P) = MvPolynomial.eval y (pderiv 0 P) at he
+  change MvPolynomial.eval x (pderiv 0 P - MvPolynomial.C a * X 3) =
+    MvPolynomial.eval y (pderiv 0 P - MvPolynomial.C a * X 3) at hReq
+  simp only [map_sub, map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X] at hReq
+  rw [he] at hReq
+  have hprod : a * x 3 = a * y 3 := by linear_combination -hReq
+  have hx3 : x 3 = y 3 := mul_left_cancel₀ ha0 hprod
+  funext i
+  fin_cases i <;> assumption
+
+
+set_option maxHeartbeats 4000000 in
+/-- A standard full-source split row yields a polynomial inverse under
+JC2 over the coefficient field itself, for every nonzero constant
+Hessian determinant. -/
+theorem referenceJC2_splitRow_standard_inverse
+    {K : Type*} [Field K] [CharZero K]
+    (hJC : ReferenceJC K 2)
+    (P : MvPolynomial (Fin 4) K) (hdet : IsUnit (hessianDeterminant P))
+    (hrow : ∀ i : Fin 4, i ≠ 0 → hessian P 3 i = 0) :
+    ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
+      (∀ i, bind₁ G (pderiv i P) = X i) ∧
+      (∀ i, bind₁ (fun j => pderiv j P) (G i) = X i) := by
+  classical
+  obtain ⟨a,ha,hA,hcross⟩ := splitRow_standard_cross_unit P hdet hrow
+  let E : MvPolynomial (Fin 4) K →ₐ[K] MvPolynomial (Option (Fin 2)) K :=
+    aeval ![X none, X (some 0), X (some 1), 0]
+  let F : Fin 2 → MvPolynomial (Option (Fin 2)) K :=
+    ![E (pderiv 1 P), E (pderiv 2 P)]
+  have hD0 (f : MvPolynomial (Fin 4) K) :
+      pderiv (some 0) (E f) = E (pderiv 1 f) := by
+    dsimp only [E]
+    rw [RankThreeCubic.derivation_aeval, Fin.sum_univ_four]
+    simp [pderiv_X_of_ne]
+  have hD1 (f : MvPolynomial (Fin 4) K) :
+      pderiv (some 1) (E f) = E (pderiv 2 f) := by
+    dsimp only [E]
+    rw [RankThreeCubic.derivation_aeval, Fin.sum_univ_four]
+    simp [pderiv_X_of_ne]
+  have hJ : IsUnit (Matrix.of (fun i j : Fin 2 => pderiv (some j) (F i))).det := by
+    rw [Matrix.det_fin_two]
+    change IsUnit (pderiv (some 0) (E (pderiv 1 P)) *
+      pderiv (some 1) (E (pderiv 2 P)) -
+      pderiv (some 1) (E (pderiv 1 P)) * pderiv (some 0) (E (pderiv 2 P)))
+    rw [hD0,hD1,hD1,hD0,← map_mul,← map_mul,← map_sub]
+    exact hcross.map E
+  let L := AlgebraicClosure K
+  let e := algebraMap K L
+  let Q := map e P
+  have haL : e a ≠ 0 := by
+    intro h
+    exact ha (e.injective (h.trans (map_zero e).symm))
+  have hrowL (i : Fin 4) (hi : i ≠ 0) : hessian Q 3 i = 0 := by
+    change pderiv i (pderiv 3 (map e P)) = 0
+    rw [pderiv_map,pderiv_map,← hessian_apply,hrow i hi,map_zero]
+  have hAL : hessian Q 3 0 = C (e a) := by
+    change pderiv 0 (pderiv 3 (map e P)) = _
+    rw [pderiv_map,pderiv_map,← hessian_apply,hA,map_C]
+  have heval (c : L) (x : Fin 2 → L) (f : MvPolynomial (Fin 4) K) :
+      aeval (fun | none => c | some j => x j) (E f) =
+        eval x (splitRowSlice c (map e f)) := by
+    rw [splitRowSlice_eval, eval_map]
+    let l : MvPolynomial (Option (Fin 2)) K →ₐ[K] L :=
+      aeval (fun | none => c | some j => x j)
+    have he : l.comp E = aeval (![c,x 0,x 1,0] : Fin 4 → L) := by
+      apply MvPolynomial.algHom_ext
+      intro i
+      fin_cases i <;> simp [l, E]
+    exact AlgHom.congr_fun he f
+  have hQ : Function.Injective (mvGradientMap Q) := by
+    apply gradient_injective_of_splitRow_standard_of_fibres Q (e a) haL hrowL hAL
+    intro c x y hxy
+    apply parameter_family_geometric_injective hJC F hJ c
+    funext i
+    fin_cases i
+    · change aeval _ (E (pderiv 1 P)) = aeval _ (E (pderiv 1 P))
+      rw [heval,heval]
+      simpa only [Q, pderiv_map] using congrFun hxy 0
+    · change aeval _ (E (pderiv 2 P)) = aeval _ (E (pderiv 2 P))
+      rw [heval,heval]
+      simpa only [Q, pderiv_map] using congrFun hxy 1
+  apply polynomial_inverse_of_geometric_injective (L := L) (fun i => pderiv i P)
+  intro x y hxy
+  apply hQ
+  funext i
+  change eval x (pderiv i Q) = eval y (pderiv i Q)
+  simpa only [Q,pderiv_map] using congrFun hxy i
+
+end
+end HC4.StatementAudit
+
+#print axioms HC4.StatementAudit.splitRow_standard_cross_unit
+#print axioms HC4.StatementAudit.gradient_injective_of_splitRow_standard_of_fibres
+#print axioms HC4.StatementAudit.referenceJC2_splitRow_standard_inverse
+
+run_cmd do
+  let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  for decl in [``HC4.StatementAudit.splitRow_standard_cross_unit,
+      ``HC4.StatementAudit.gradient_injective_of_splitRow_standard_of_fibres,
+      ``HC4.StatementAudit.referenceJC2_splitRow_standard_inverse] do
     for dep in (← Lean.collectAxioms decl) do
       unless allowed.contains dep do
         throwError "Unexpected logical dependency {dep} in {decl}"
