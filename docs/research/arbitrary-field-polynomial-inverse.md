@@ -1,7 +1,7 @@
 # Experimental removal of algebraic closure
 
 Status: research branch only. The existing registered theorem and its proof
-are unchanged. The new Lean reverse implication is a candidate pending CI;
+are unchanged. The new Lean reverse implication passed CI (run 52839875298), including its transitive axiom audit. The new coefficient-descent lemmas are pending CI;
 the forward implication is not yet formalized here.
 
 ## Reverse implication
@@ -61,3 +61,9 @@ retain all existing registered results. Do not merge this research branch
 as an arbitrary-field equivalence until the forward implication has been
 proved and its own axiom audit has passed. A green build of the reverse
 implication alone is not a verification of the proposed full theorem.
+
+## Scalar descent and possible simplification of the split-row terminal
+
+The additional Lean candidate `polynomial_inverse_descends` projects extension-field inverse coefficients through a K-linear retraction of the coefficient embedding, obtains a polynomial left inverse by evaluation on K-points, and proves the right identity using the original extension inverse. `polynomial_inverse_of_geometric_injective` combines this with the existing algebraically closed inverse theorem. Neither candidate assumes that JC2 over K holds over its algebraic closure.
+
+The split-row planar slices are gradients of a two-variable polynomial, not arbitrary Keller maps. The unconditional low-dimensional Hessian theorem (Dillen for dimension two; de Bondt, *Polynomials with constant Hessian determinants in dimension three*, arXiv:1203.6605, JPAA 219 (2015)) gives a second route: prove geometric injectivity of every split-row gradient by applying HC2 to each slice over an algebraic closure, then descend its polynomial inverse. This avoids the general parametric inverse-degree lemma if HC2 is independently formalized. It does not resolve the two-zero doubling case, which still genuinely uses planar JC2. No external theorem has been introduced as an axiom.

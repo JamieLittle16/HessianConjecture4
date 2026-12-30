@@ -7,7 +7,7 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1573**.
+Distinct declaration spellings indexed: **1578**.
 
 ## Repeated declaration spellings
 
@@ -295,10 +295,12 @@ Distinct declaration spellings indexed: **1573**.
 - `eval_eq_of_pderiv_eq_zero` — `theorem` in `HC4.Newton.TerminalOneZeroAmbientDecoupling`
 - `eval_eq_of_strictlyLowerWeightSupport` — `theorem` in `HC4.Newton.PositiveWeightTriangularEvaluation`
 - `eval_fourVariableLinearPart` — `theorem` in `HC4.Newton.PositiveWeightTriangularEvaluation`
+- `eval_map_groundField` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `eval_monomial_eq_of_eq_on_exponent_support` — `theorem` in `HC4.Newton.PositiveWeightTriangularEvaluation`
 - `eval_oneZeroFibreSpecialise` — `theorem` in `HC4.Newton.TerminalOneZeroEndpoint`
 - `eval_pderiv_standardTwoZeroA_eq_planar` — `theorem` in `HC4.Newton.TerminalTwoZeroGradientConjugacy`
 - `eval_pderiv_standardTwoZeroC_eq_planar` — `theorem` in `HC4.Newton.TerminalTwoZeroGradientConjugacy`
+- `eval_projectInverseCoefficients` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `eval_rename_standardZeroPair` — `theorem` in `HC4.Newton.TerminalTwoZeroPlanarisation`
 - `eval_rename_standardZeroPair_at` — `theorem` in `HC4.Newton.TerminalTwoZeroGradientConjugacy`
 - `eval_sub_eq_nonnegativeWeightBlock_deriv` — `theorem` in `HC4.Polynomial.NonnegativeWeightZeroClock`
@@ -717,6 +719,8 @@ Distinct declaration spellings indexed: **1573**.
 - `poleMinimal_survivingSmithFace_zero_or_target_extremes` — `theorem` in `HC4.Newton.SmithFiniteBalanceClosure`
 - `polynomialDualJet` — `def` in `HC4.Polynomial.RankThreeCubicCharacteristics`
 - `polynomial_factor_eq_one` — `theorem` in `HC4.Polynomial.RankThreeCubicFibrePencils`
+- `polynomial_inverse_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `polynomial_inverse_of_geometric_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `polynomial_inverse_of_injective_eval` — `theorem` in `HC4.RationalInverseAudit`
 - `polynomial_inverse_of_reduced_coordinates` — `theorem` in `HC4.PolynomialInverseAudit`
 - `polynomial_sourceConstants_map_fraction` — `theorem` in `HC4.Polynomial.RankThreeCubicThirdDerivativeBasePolynomialTime`
@@ -757,6 +761,7 @@ Distinct declaration spellings indexed: **1573**.
 - `principalCofactor_kernel_zero_of_coordinate_zero` — `theorem` in `HC4.Polynomial.RankThreeCubicDetOnePrincipalCofactorKernelLine`
 - `prod_sub_prod_isWeightLT` — `theorem` in `HC4.Polynomial.TopProduct`
 - `project` — `def` in `HC4.Polynomial.RationalLinearProjection`
+- `projectInverseCoefficients` — `def` in `HC4.ArbitraryFieldInverse`
 - `project_iff` — `theorem` in `HC4.Polynomial.RationalLinearProjection`
 - `pureLeftAxis_of_axisDirectionalDeriv_eq_zero` — `theorem` in `HC4.Newton.AxisHomogeneousNormalForm`
 - `pureLeftAxis_of_leftPivot_b_eq_zero` — `theorem` in `HC4.Newton.RankTwoHomogeneousPacketClassification`
