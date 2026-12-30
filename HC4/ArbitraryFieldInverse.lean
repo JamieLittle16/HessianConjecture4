@@ -1394,7 +1394,7 @@ theorem parameter_family_geometric_injective
     (hJ : IsUnit (Matrix.of (fun i j : Fin n => pderiv (some j) (F i))).det)
     (t : L) :
     Function.Injective (fun x : Fin n → L => fun i =>
-      aeval (Option.elim t x) (F i)) := by
+      aeval (fun i => i.elim t x) (F i)) := by
   classical
   intro u v huv
   by_contra hne
@@ -1423,14 +1423,14 @@ theorem parameter_family_geometric_injective
     | some (some (.inr i)) => v i
   let E : R →ₐ[K] L := aeval e
   have hEX (i : V) : E (X i) = e i := MvPolynomial.aeval_X e i
-  have hEU : E.comp (aeval U) = aeval (Option.elim t u) := by
+  have hEU : E.comp (aeval U) = aeval (fun i => i.elim t u) := by
     apply MvPolynomial.algHom_ext
     intro i
     rw [AlgHom.comp_apply, aeval_X, aeval_X]
     cases i with
     | none => exact hEX none
     | some i => exact hEX (uv i)
-  have hEW : E.comp (aeval W) = aeval (Option.elim t v) := by
+  have hEW : E.comp (aeval W) = aeval (fun i => i.elim t v) := by
     apply MvPolynomial.algHom_ext
     intro i
     rw [AlgHom.comp_apply, aeval_X, aeval_X]
@@ -1805,34 +1805,34 @@ theorem gradient_geometric_injective_of_splitRow_standard
     change pderiv 0 (pderiv 3 (map e P)) = _
     rw [pderiv_map,pderiv_map,← hessian_apply,hA,map_C]
   have heval (c : L) (x : Fin 2 → L) (f : MvPolynomial (Fin 4) K) :
-      aeval (Option.elim c x) (E f) =
+      aeval (fun i => i.elim c x) (E f) =
         eval x (splitRowSlice c (map e f)) := by
     rw [splitRowSlice_eval, eval_map]
     let l : MvPolynomial (Option (Fin 2)) K →ₐ[K] L :=
-      aeval (Option.elim c x)
+      aeval (fun i => i.elim c x)
     have he : l.comp E = aeval (![c,x 0,x 1,0] : Fin 4 → L) := by
       apply MvPolynomial.algHom_ext
       intro i
       fin_cases i <;> simp [l, E]
     exact AlgHom.congr_fun he f
   have hevalF (c : L) (x : Fin 2 → L) :
-      (fun i => aeval (Option.elim c x) (F i)) =
+      (fun i => aeval (fun i => i.elim c x) (F i)) =
         HC4.planarPolynomialMapEval
           (![splitRowSlice c (pderiv 1 Q), splitRowSlice c (pderiv 2 Q)] :
             HC4.PlanarPolynomialMap (L)) x := by
     funext i
     fin_cases i
-    · change aeval (Option.elim c x) (E (pderiv 1 P)) =
+    · change aeval (fun i => i.elim c x) (E (pderiv 1 P)) =
         eval x (splitRowSlice c (pderiv 1 Q))
       simpa only [Q, pderiv_map] using heval c x (pderiv 1 P)
-    · change aeval (Option.elim c x) (E (pderiv 2 P)) =
+    · change aeval (fun i => i.elim c x) (E (pderiv 2 P)) =
         eval x (splitRowSlice c (pderiv 2 Q))
       simpa only [Q, pderiv_map] using heval c x (pderiv 2 P)
   have hQ : Function.Injective (mvGradientMap Q) := by
     apply gradient_injective_of_splitRow_standard_of_fibres Q (e a) haL hrowL hAL
     intro c x y hxy
     have hfam : Function.Injective (fun z : Fin 2 → L => fun i =>
-        aeval (Option.elim c z) (F i)) := by
+        aeval (fun i => i.elim c z) (F i)) := by
       exact @parameter_family_geometric_injective K L ‹Field K› ‹CharZero K›
         ‹Field L› ‹Algebra K L› 2 hJC F hJ c
     exact hfam ((hevalF c x).trans (hxy.trans (hevalF c y).symm))
