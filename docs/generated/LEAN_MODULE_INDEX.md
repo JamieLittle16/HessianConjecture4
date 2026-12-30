@@ -40,9 +40,9 @@ Lean itself remains authoritative for elaborated names and dependencies.
 - Purpose: Experimental arbitrary-field polynomial-inverse bridge
 - A-labels: none detected
 - Local imports: `HC4.FinalEquivalence`
-- External imports: `Mathlib.LinearAlgebra.Basis.VectorSpace`, `Lean.Util.CollectAxioms`
+- External imports: `Mathlib.LinearAlgebra.Basis.VectorSpace`, `Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure`, `Lean.Util.CollectAxioms`
 - Imported by local modules: `HC4`
-- Declarations: `theorem eval_aeval_cross`, `theorem referenceJC2_of_referenceHC4_infinite`, `def projectInverseCoefficients`, `theorem eval_projectInverseCoefficients`, `theorem eval_map_groundField`, `theorem polynomial_inverse_descends`, `theorem polynomial_inverse_of_geometric_injective`
+- Declarations: `theorem eval_aeval_cross`, `theorem referenceJC2_of_referenceHC4_infinite`, `def projectInverseCoefficients`, `theorem eval_projectInverseCoefficients`, `theorem eval_map_groundField`, `theorem polynomial_inverse_descends`, `theorem polynomial_inverse_of_geometric_injective`, `theorem referenceJacobian_det_map`, `theorem referenceJC_descends`, `theorem referenceHC4_descends`, `theorem referenceHC4_of_extension_referenceJC2`, `theorem referenceHC4_of_algebraicClosure_referenceJC2`, `theorem universally_referenceJC2_iff_referenceHC4`
 
 ### `HC4.Audit`
 

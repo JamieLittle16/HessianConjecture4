@@ -7,7 +7,7 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1578**.
+Distinct declaration spellings indexed: **1584**.
 
 ## Repeated declaration spellings
 
@@ -1251,11 +1251,16 @@ Distinct declaration spellings indexed: **1578**.
 - `rational_scalar_feasible_iff` — `theorem` in `HC4.Polynomial.RationalLinearProjection`
 - `reduced_coordinates_of_injective_eval` — `theorem` in `HC4.RationalInverseAudit`
 - `reduced_denominator_dvd_hessianDet` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleReducedDenominator`
+- `referenceHC4_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceHC4_iff_hessianFour_injective` — `theorem` in `HC4.FinalEquivalence`
+- `referenceHC4_of_algebraicClosure_referenceJC2` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceHC4_of_extension_referenceJC2` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_iff_planarJC2` — `theorem` in `HC4.FinalEquivalence`
 - `referenceJC2_iff_referenceHC4` — `theorem` in `HC4.FinalEquivalence`
 - `referenceJC2_of_referenceHC4_infinite` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJacobian` — `def` in `HC4.StatementAudit`
+- `referenceJacobian_det_map` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceSlice` — `def` in `HC4.Polynomial.RankThreeCubicLinearTransport`
 - `referenceSlice_fractionEvaluation` — `theorem` in `HC4.Polynomial.RankThreeCubicSourceFractionKernel`
 - `referenceSlice_isHomogeneous_of_transverseWeight` — `theorem` in `HC4.Polynomial.RankThreeCubicSourceDegrees`
@@ -1560,6 +1565,7 @@ Distinct declaration spellings indexed: **1578**.
 - `twoZero_weight_formula` — `theorem` in `HC4.Polynomial.TwoZeroWeightFullSource`
 - `two_by_two_kernel_zero_of_det_ne_zero` — `theorem` in `HC4.Polynomial.RankThreeCubicPrincipalKernelPivot`
 - `uniqueGradientContributor_impossible` — `theorem` in `HC4.Newton.ExactCollisionFirstWall`
+- `universally_referenceJC2_iff_referenceHC4` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `vecMul_injective_of_det_ne_zero` — `theorem` in `HC4.PlanarDoublingInjectivity`
 - `wall_adjugate_annihilator_topBlock` — `theorem` in `HC4.Polynomial.WeightedWallAnnihilator`
 - `wall_det_isWeightLE` — `theorem` in `HC4.Polynomial.WeightedWallAnnihilator`

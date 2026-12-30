@@ -2,6 +2,7 @@ module
 
 public import HC4.FinalEquivalence
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 meta import Lean.Util.CollectAxioms
 
 /-!
@@ -251,6 +252,85 @@ theorem polynomial_inverse_of_geometric_injective [Infinite K]
       (fun j => map (algebraMap K L) (F j)) hi
   exact polynomial_inverse_descends F H hright hleft
 
+/-- Scalar extension commutes with the reference Jacobian determinant. -/
+theorem referenceJacobian_det_map
+    {L : Type*} [Field L] [Algebra K L] {n : ℕ}
+    (F : Fin n → MvPolynomial (Fin n) K) :
+    (referenceJacobian (fun j => map (algebraMap K L) (F j))).det =
+      map (algebraMap K L) (referenceJacobian F).det := by
+  have h : referenceJacobian (fun j => map (algebraMap K L) (F j)) =
+      (map (algebraMap K L)).mapMatrix (referenceJacobian F) := by
+    ext i j
+    change pderiv i (map (algebraMap K L) (F j)) =
+      map (algebraMap K L) (pderiv i (F j))
+    exact pderiv_map
+  rw [h]
+  exact ((map (algebraMap K L)).map_det (referenceJacobian F)).symm
+
+/-- The polynomial-inverse Jacobian conjecture descends along extensions
+of infinite fields, in every dimension. The converse is not asserted. -/
+theorem referenceJC_descends [Infinite K]
+    {L : Type*} [Field L] [Algebra K L] {n : ℕ}
+    (hJC : ReferenceJC L n) : ReferenceJC K n := by
+  intro F hu
+  have huL : IsUnit (referenceJacobian
+      (fun j => map (algebraMap K L) (F j))).det := by
+    rw [referenceJacobian_det_map]
+    exact hu.map (map (algebraMap K L))
+  obtain ⟨H, hright, hleft⟩ := hJC _ huL
+  exact polynomial_inverse_descends F H hright hleft
+
+/-- The four-variable polynomial-inverse Hessian conjecture descends along
+extensions of infinite fields. No determinant normalization is needed. -/
+theorem referenceHC4_descends [Infinite K]
+    {L : Type*} [Field L] [Algebra K L]
+    (hHC : ReferenceHC4 L) : ReferenceHC4 K := by
+  intro P hu
+  have hF : IsUnit (referenceJacobian (fun i => pderiv i P)).det := by
+    rw [← explicit_hessian_det_eq_reference]
+    exact hu
+  have hF' : IsUnit (referenceJacobian
+      (fun i => map (algebraMap K L) (pderiv i P))).det := by
+    rw [referenceJacobian_det_map]
+    exact hF.map (map (algebraMap K L))
+  have hP' : IsUnit (Matrix.of (fun i j : Fin 4 =>
+      pderiv j (pderiv i (map (algebraMap K L) P)))).det := by
+    rw [explicit_hessian_det_eq_reference]
+    simpa only [pderiv_map] using hF'
+  obtain ⟨H, hright, hleft⟩ := hHC (map (algebraMap K L) P) hP'
+  exact polynomial_inverse_descends (fun i => pderiv i P) H
+    (by simpa only [pderiv_map] using hright)
+    (by simpa only [pderiv_map] using hleft)
+
+/-- A planar JC hypothesis over an algebraically closed characteristic-zero
+extension suffices for the Hessian conjecture over the ground field. -/
+theorem referenceHC4_of_extension_referenceJC2 [Infinite K]
+    {L : Type*} [Field L] [Algebra K L] [CharZero L] [IsAlgClosed L]
+    (hJC : ReferenceJC L 2) : ReferenceHC4 K :=
+  referenceHC4_descends (referenceJC2_iff_referenceHC4.mp hJC)
+
+/-- Every characteristic-zero field inherits HC4 from planar JC2 over
+its algebraic closure. This does not require JC2 to ascend from K. -/
+theorem referenceHC4_of_algebraicClosure_referenceJC2 [CharZero K]
+    (hJC : ReferenceJC (AlgebraicClosure K) 2) : ReferenceHC4 K :=
+  referenceHC4_of_extension_referenceJC2 hJC
+
+universe u
+
+/-- Universal characteristic-zero equivalence, with the field quantifier
+outside each conjecture. This is weaker than the pointwise same-field
+equivalence for arbitrary, possibly non-algebraically closed K. -/
+theorem universally_referenceJC2_iff_referenceHC4 :
+    (∀ (k : Type u) [Field k] [CharZero k], ReferenceJC k 2) ↔
+      (∀ (k : Type u) [Field k] [CharZero k], ReferenceHC4 k) := by
+  constructor
+  · intro h k _ _
+    exact referenceHC4_of_algebraicClosure_referenceJC2
+      (h (AlgebraicClosure k))
+  · intro h k _ _
+    exact referenceJC2_of_referenceHC4_infinite (h k)
+
+
 end
 end HC4.StatementAudit
 
@@ -258,11 +338,24 @@ end HC4.StatementAudit
 #print axioms HC4.StatementAudit.polynomial_inverse_descends
 #print axioms HC4.StatementAudit.polynomial_inverse_of_geometric_injective
 
+#print axioms HC4.StatementAudit.referenceJacobian_det_map
+#print axioms HC4.StatementAudit.referenceJC_descends
+#print axioms HC4.StatementAudit.referenceHC4_descends
+#print axioms HC4.StatementAudit.referenceHC4_of_extension_referenceJC2
+#print axioms HC4.StatementAudit.referenceHC4_of_algebraicClosure_referenceJC2
+#print axioms HC4.StatementAudit.universally_referenceJC2_iff_referenceHC4
+
 run_cmd do
   let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
   for decl in [``HC4.StatementAudit.referenceJC2_of_referenceHC4_infinite,
       ``HC4.StatementAudit.polynomial_inverse_descends,
-      ``HC4.StatementAudit.polynomial_inverse_of_geometric_injective] do
+      ``HC4.StatementAudit.polynomial_inverse_of_geometric_injective,
+      ``HC4.StatementAudit.referenceJacobian_det_map,
+      ``HC4.StatementAudit.referenceJC_descends,
+      ``HC4.StatementAudit.referenceHC4_descends,
+      ``HC4.StatementAudit.referenceHC4_of_extension_referenceJC2,
+      ``HC4.StatementAudit.referenceHC4_of_algebraicClosure_referenceJC2,
+      ``HC4.StatementAudit.universally_referenceJC2_iff_referenceHC4] do
     for dep in (← Lean.collectAxioms decl) do
       unless allowed.contains dep do
         throwError "Unexpected logical dependency {dep} in {decl}"

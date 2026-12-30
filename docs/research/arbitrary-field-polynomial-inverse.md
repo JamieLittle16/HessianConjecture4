@@ -67,3 +67,13 @@ implication alone is not a verification of the proposed full theorem.
 The additional Lean candidate `polynomial_inverse_descends` projects extension-field inverse coefficients through a K-linear retraction of the coefficient embedding, obtains a polynomial left inverse by evaluation on K-points, and proves the right identity using the original extension inverse. `polynomial_inverse_of_geometric_injective` combines this with the existing algebraically closed inverse theorem. Neither candidate assumes that JC2 over K holds over its algebraic closure.
 
 The split-row planar slices are gradients of a two-variable polynomial, not arbitrary Keller maps. The unconditional low-dimensional Hessian theorem (Dillen for dimension two; de Bondt, *Polynomials with constant Hessian determinants in dimension three*, arXiv:1203.6605, JPAA 219 (2015)) gives a second route: prove geometric injectivity of every split-row gradient by applying HC2 to each slice over an algebraic closure, then descend its polynomial inverse. This avoids the general parametric inverse-degree lemma if HC2 is independently formalized. It does not resolve the two-zero doubling case, which still genuinely uses planar JC2. No external theorem has been introduced as an axiom.
+
+## Universal characteristic-zero result (new candidate)
+
+The field-extension bridge now maps reference Jacobian determinants under
+coefficient extension, descends both inverse-conjecture predicates, and proves
+`referenceHC4_of_algebraicClosure_referenceJC2`. In particular the universal
+statements (JC2 over every characteristic-zero field) and (HC4 over every
+characteristic-zero field) are equivalent. This is NOT the pointwise statement
+JC2(K) implies HC4(K) for a fixed, arbitrary field K: the added forward theorem
+uses JC2 over the algebraic closure. These candidate declarations require CI.
