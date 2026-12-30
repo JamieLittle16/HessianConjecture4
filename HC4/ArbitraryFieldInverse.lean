@@ -1761,6 +1761,7 @@ theorem gradient_injective_of_splitRow_standard_of_fibres
   fin_cases i <;> assumption
 
 
+set_option pp.all true in
 set_option maxHeartbeats 4000000 in
 /-- A standard full-source split row yields a polynomial inverse under
 JC2 over the coefficient field itself, for every nonzero constant
@@ -1834,9 +1835,16 @@ theorem referenceJC2_splitRow_standard_inverse
   have hQ : Function.Injective (mvGradientMap Q) := by
     apply gradient_injective_of_splitRow_standard_of_fibres Q (e a) haL hrowL hAL
     intro c x y hxy
-    have hfam := parameter_family_geometric_injective (K := K) (L := AlgebraicClosure K) hJC F hJ c
+    have hfam : Function.Injective (fun z : Fin 2 → AlgebraicClosure K => fun i =>
+        MvPolynomial.eval₂ e (fun | none => c | some j => z j) (F i)) := by
+      intro u v huv
+      apply @parameter_family_geometric_injective K (AlgebraicClosure K)
+        ‹Field K› ‹CharZero K› (inferInstance : Field (AlgebraicClosure K))
+        (inferInstance : Algebra K (AlgebraicClosure K)) 2 hJC F hJ c
+      simpa only [MvPolynomial.aeval_def, e] using huv
     apply hfam
-    exact (hevalF c x).trans (hxy.trans (hevalF c y).symm)
+    have hh := (hevalF c x).trans (hxy.trans (hevalF c y).symm)
+    simpa only [MvPolynomial.aeval_def, e] using hh
   apply polynomial_inverse_of_geometric_injective (L := AlgebraicClosure K) (fun i => pderiv i P)
   intro x y hxy
   apply hQ
