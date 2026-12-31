@@ -1,6 +1,7 @@
 module
 
-public import HC4.FinalEquivalence
+public import HC4.ArbitraryFieldInverse
+meta import Lean.Util.CollectAxioms
 
 /-! The two advertised statements are proved by the existing HC4 development.
 This module does not import Challenge. -/
@@ -11,12 +12,12 @@ namespace HC4.Palomar
 
 open MvPolynomial
 
-/-- Over an algebraically closed characteristic-zero field, planar
+/-- Over any characteristic-zero field, planar
 polynomial maps with unit Jacobian determinant all have polynomial inverses
 if and only if four-variable polynomial gradients with unit Hessian
 determinant all have polynomial inverses. -/
 theorem jc2_iff_hc4
-    {K : Type*} [Field K] [CharZero K] [IsAlgClosed K] :
+    {K : Type*} [Field K] [CharZero K] :
     (∀ F : Fin 2 → MvPolynomial (Fin 2) K,
       IsUnit (Matrix.of (fun i j : Fin 2 => pderiv i (F j))).det →
       ∃ G : Fin 2 → MvPolynomial (Fin 2) K,
@@ -27,7 +28,7 @@ theorem jc2_iff_hc4
       ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
         (∀ i, bind₁ G (pderiv i P) = X i) ∧
         (∀ i, bind₁ (fun j => pderiv j P) (G i) = X i)) := by
-  exact HC4.StatementAudit.jc2_iff_hc4_explicit (K := K)
+  exact HC4.StatementAudit.jc2_iff_hc4_explicit_arbitrary_field (K := K)
 
 /-- Over any characteristic-zero field, injectivity of all planar Keller
 maps is equivalent to injectivity of all determinant-one four-variable
@@ -49,3 +50,14 @@ theorem jc2_iff_hc4_injective
   exact HC4.StatementAudit.planarJC2_iff_hessianFour_injective (K := K)
 
 end HC4.Palomar
+
+
+#print axioms HC4.Palomar.jc2_iff_hc4
+#print axioms HC4.Palomar.jc2_iff_hc4_injective
+
+run_cmd do
+  let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  for decl in [``HC4.Palomar.jc2_iff_hc4, ``HC4.Palomar.jc2_iff_hc4_injective] do
+    for dep in (← Lean.collectAxioms decl) do
+      unless allowed.contains dep do
+        throwError "Unexpected logical dependency {dep} in {decl}"

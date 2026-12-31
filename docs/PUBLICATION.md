@@ -9,6 +9,10 @@
 - The Challenge imports only Mathlib. Solution imports the existing proof development, not Challenge. The intentional Challenge holes are not proof assumptions.
 - Permitted axioms: `propext`, `Quot.sound`, `Classical.choice`.
 
+## Strengthened same-field result (31 December 2026)
+
+The full polynomial-inverse equivalence over arbitrary characteristic-zero fields passed Lean CI and transitive axiom audit in [run 53006326407](https://github.com/JamieLittle16/HessianConjecture4/actions/runs/53006326407). The new Challenge and Solution use the same theorem names as version 1 but remove the algebraic-closure assumption from the first statement. The old registration and its local Comparator results are unchanged. Submit the new pinned commit under the existing Palomar ID only after verifying the revised endpoints. Do not claim version 2 registration until Palomar confirms it.
+
 ## Preserved history
 
 - Full exploratory research: [archive/research-2026](https://github.com/JamieLittle16/HessianConjecture4/tree/archive/research-2026), commit `fe55e3fbb6da0b034f8dd2cc434d262047533ed7`.
@@ -26,6 +30,6 @@ lake env lean HC4/Audit.lean
 bash scripts/verify-comparator.sh
 ```
 
-The registry entry covers the two explicit equivalences. The standalone rational affine-plane theorem is retained as a separate, Lean-audited library result. External mathematical review, detailed priority analysis and manuscript peer review remain outstanding. Neither conjecture is proved unconditionally.
+The version 1 registry entry covers the earlier two explicit equivalences. The standalone rational affine-plane theorem is retained as a separate, Lean-audited library result. External mathematical review, detailed priority analysis and manuscript peer review remain outstanding. Neither conjecture is proved unconditionally.
 
 Preserve the historical attribution, including Tang, Mathlib and the substantial AI assistance disclosed in the manuscript and metadata. The registered snapshot is immutable; later documentation changes do not update the registry record.

@@ -40,12 +40,13 @@ jobs:
           git diff --exit-code -- lean-toolchain lake-manifest.json
           test ! -d .lake/build/lib/lean/HC4
 
-      - name: Rebuild both proof endpoints from source and audit all five declarations
+      - name: Rebuild both proof endpoints from source and audit both published scopes
         run: |
           set -o pipefail
           lake build HC4 Challenge Solution |& tee reproduction-build.log
           lake env lean HC4/Audit.lean |& tee axioms.log
           lake env lean HC4/FinalEquivalence.lean |& tee final-equivalence.log
+          lake env lean Solution.lean |& tee palomar-solution.log
           git diff --exit-code -- lean-toolchain lake-manifest.json
 
       - name: Check negative control against the same imported proof

@@ -7,14 +7,16 @@ This is the mechanically derived proof-DAG adjacency list used alongside the
 human architecture guide.
 
 - `HC4`
+  - `HC4.ArbitraryFieldInverse`
   - `HC4.FinalEquivalence`
   - `HC4.Polynomial.RationalMapAffinePlane`
+- `HC4.ArbitraryFieldInverse`
+  - `HC4.FinalEquivalence`
+  - `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `HC4.Audit`
   - `HC4`
-- `HC4.Backport.RatFuncIntermediateField`
+- `HC4.Compat.MvPolynomial`
   - _(no local imports)_
-- `HC4.Backport.RatFuncLuroth`
-  - `HC4.Backport.RatFuncIntermediateField`
 - `HC4.FinalEquivalence`
   - `HC4.RationalInverseAudit`
 - `HC4.MongeAmpere.PolynomialInitial`
@@ -176,6 +178,7 @@ human architecture guide.
 - `HC4.Newton.TransverseSliceClassification`
   - `HC4.Newton.LinearPowerRecurrenceClassification`
 - `HC4.Newton.TransverseSupportRigidity`
+  - `HC4.Compat.MvPolynomial`
   - `HC4.Newton.FixedKernelHessian`
 - `HC4.Newton.TwoZeroBlockDeterminant`
   - _(no local imports)_
@@ -191,6 +194,8 @@ human architecture guide.
   - _(no local imports)_
 - `HC4.PlanarJacobianEvaluation`
   - `HC4.PlanarJC2Interface`
+- `HC4.Polynomial.ArbitraryDeterminantStructure`
+  - `HC4.Polynomial.RankThreeOneVariableKernel`
 - `HC4.Polynomial.DerivativeBounds`
   - `HC4.Polynomial.DerivativeWeight`
   - `HC4.Polynomial.WeightBounds`
@@ -411,7 +416,6 @@ human architecture guide.
 - `HC4.Polynomial.RationalCharacteristicRankOneChartObstruction`
   - `HC4.Polynomial.RationalCharacteristicRankOneTraceLift`
 - `HC4.Polynomial.RationalCharacteristicRankOneClosure`
-  - `HC4.Backport.RatFuncLuroth`
   - `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`
 - `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`
   - `HC4.Polynomial.RationalCharacteristicRankOneAffineClosure`
@@ -523,7 +527,7 @@ human architecture guide.
   - `HC4.Polynomial.RationalLinearProjection`
   - `HC4.Polynomial.WeightedLinearOrbit`
 - `HC4.Polynomial.WeightedInitial`
-  - _(no local imports)_
+  - `HC4.Compat.MvPolynomial`
 - `HC4.Polynomial.WeightedLinearOrbit`
   - `HC4.Polynomial.WeightedFixedSourceDescent`
 - `HC4.Polynomial.WeightedSingularHessianAnnihilator`

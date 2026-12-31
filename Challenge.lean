@@ -8,8 +8,8 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 /-!
 # Four-variable Hessian and planar Jacobian conjectures
 
-The first theorem states their equivalence over any algebraically closed
-field of characteristic zero, using two-sided polynomial inverses.
+The first theorem states their equivalence over any field of
+characteristic zero, using two-sided polynomial inverses.
 The second states their equivalence in injectivity form over any
 characteristic-zero field, with determinant-one normalization on the
 Hessian side. No degree bound is imposed. Neither conjecture is
@@ -27,12 +27,12 @@ namespace HC4.Palomar
 
 open MvPolynomial
 
-/-- Over an algebraically closed characteristic-zero field, planar
+/-- Over any characteristic-zero field, planar
 polynomial maps with unit Jacobian determinant all have polynomial inverses
 if and only if four-variable polynomial gradients with unit Hessian
 determinant all have polynomial inverses. -/
 theorem jc2_iff_hc4
-    {K : Type*} [Field K] [CharZero K] [IsAlgClosed K] :
+    {K : Type*} [Field K] [CharZero K] :
     (∀ F : Fin 2 → MvPolynomial (Fin 2) K,
       IsUnit (Matrix.of (fun i j : Fin 2 => pderiv i (F j))).det →
       ∃ G : Fin 2 → MvPolynomial (Fin 2) K,

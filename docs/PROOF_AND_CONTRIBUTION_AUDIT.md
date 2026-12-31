@@ -1,5 +1,7 @@
 # Proof, verification and contribution audit
 
+> **31 December 2026 update:** the historical 26 November audit below concerns the earlier proof. The full polynomial-inverse equivalence now holds over every characteristic-zero field, without algebraic closure or determinant normalization. See the [same-field extension audit](research/arbitrary-field-polynomial-inverse.md) and [Lean CI run 53006326407](https://github.com/JamieLittle16/HessianConjecture4/actions/runs/53006326407). Historical dependency statistics and registry information below are retained for their stated checkpoints.
+
 **26 November 2026 — preliminary scholarly account of the completed formalisation.**
 
 This report records the result actually checked by Lean, the mathematical route used to prove it, and the evidence available about the origins of that route. It is intended as a review guide, not a priority claim or a replacement for a full mathematical manuscript.

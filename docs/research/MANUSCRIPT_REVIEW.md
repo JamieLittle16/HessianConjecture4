@@ -1,5 +1,7 @@
 # Manuscript review record — 26 November 2026
 
+**31 December 2026 update.** The historical scope checks below describe the previous proof. The stronger arbitrary-characteristic-zero-field polynomial-inverse result passed Lean CI and the final axiom audit in [run 53006326407](https://github.com/JamieLittle16/HessianConjecture4/actions/runs/53006326407). See [the new proof note](arbitrary-field-polynomial-inverse.md). The updated manuscript adds an extension outline, whose prose requires independent review. The historical registry and manuscript-compilation claims do not apply to this update.
+
 The consolidated draft is [hc4-jc2-manuscript.tex](hc4-jc2-manuscript.tex). This is a review checkpoint, not a publication certificate.
 
 ## Formal statement and major-interface comparison

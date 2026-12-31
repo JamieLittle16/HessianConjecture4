@@ -1,9 +1,10 @@
 # Publication documentation
 
-[Palomar Registry entry PALOMAR-2026-11-26-000066, version 1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000066&version=1) — formal equivalence statements and registry verification record.
+[Palomar Registry entry PALOMAR-2026-11-26-000066, version 1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000066&version=1) — earlier equivalence statements and registry verification record. The new same-field polynomial-inverse theorem is documented below and is not yet a version 2 registration.
 
 The final equivalence and standalone rational rigidity theorem are the public endpoints. The current publication library is a reduced proof library, not a continuation of the historical A18/A19 research route.
 
+- [Arbitrary-field polynomial-inverse proof note](research/arbitrary-field-polynomial-inverse.md) — new full same-field theorem and verification status.
 - [Consolidated manuscript](research/hc4-jc2-manuscript.tex) — mathematical review draft.
 - [Manuscript review record](research/MANUSCRIPT_REVIEW.md).
 - [Proof and contribution audit](PROOF_AND_CONTRIBUTION_AUDIT.md) — historical declaration dependency and provenance statistics; module counts refer to the checkpoint stated there.

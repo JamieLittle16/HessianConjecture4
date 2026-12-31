@@ -6,11 +6,10 @@ project:
   description: >-
     A Lean formalization and algebraic adaptation of the equivalence between
     the planar Jacobian conjecture and the four-variable Hessian conjecture.
-    Over every algebraically closed field of characteristic zero, the two
-    polynomial-inverse conjectures are equivalent. Over arbitrary
-    characteristic-zero fields, the corresponding same-field injectivity
-    statements are equivalent with determinant-one normalization on the
-    Hessian side. Neither conjecture is proved unconditionally.
+    Over every field of characteristic zero, the two polynomial-inverse
+    conjectures are equivalent, with no algebraic-closure or determinant-one
+    hypothesis. The separate same-field injectivity statements are equivalent
+    with determinant-one normalization on the Hessian side. Neither conjecture is proved unconditionally.
   authors:
     - "Jamie Little"
   license: "Apache-2.0"
@@ -39,12 +38,12 @@ sources:
     id: "https://github.com/google-deepmind/formal-conjectures/blob/a88aee564684360292318c61b9b8e27febef2ae0/FormalConjectures/Wikipedia/JacobianConjecture.lean"
     type: "formalization"
     relationship: "background"
-    note: "Reference for polynomial map and inverse conventions; no conjecture axiom is imported."
+    note: "Reference for polynomial map and inverse conventions; both function-equality identities checked against ReferenceJC by a Lean theorem; no conjecture axiom is imported."
 
 status:
   scope: >-
     The compared results are the explicit polynomial-inverse equivalence
-    over algebraically closed characteristic-zero fields and the same-field
+    over arbitrary characteristic-zero fields and the same-field
     injectivity equivalence over characteristic-zero fields. There is no
     degree bound. Neither conjecture is solved individually. The library
     also contains a rational affine-plane rigidity theorem, not advertised
@@ -72,13 +71,14 @@ automation:
     The formalizer directed the investigation, ran local builds, reviewed
     statements and assumptions, and checked AI-assisted revisions.
     The earlier full equivalence was independently reproduced by GitHub
-    Actions. This is not a claim that all proof steps have been independently
+    Actions. The same-field extension passed the CI build and transitive axiom
+    audit on 31 December 2026 (run 53006326407). This is not a claim that all proof steps have been independently
     reviewed by a mathematician.
 
 fidelity:
   divergences: >-
     Tang states the equivalence over the complex numbers. The formalization
-    extends the inverse formulation to algebraically closed fields of
+    extends the inverse formulation to arbitrary fields of
     characteristic zero, and separately proves the determinant-one injectivity
     equivalence over arbitrary characteristic-zero fields. The mathematical
     route is adapted rather than a line-by-line transcription.
@@ -100,7 +100,7 @@ alignment:
       lean: "HC4.Palomar.jc2_iff_hc4"
       module: "Solution"
       status: "proved"
-      note: "Explicit two-sided polynomial inverses; generalized base field."
+      note: "Explicit two-sided polynomial inverses over arbitrary characteristic-zero fields; no determinant normalization."
     - source: "Tang, Theorem 1.1 (injectivity adaptation)"
       lean: "HC4.Palomar.jc2_iff_hc4_injective"
       module: "Solution"

@@ -20,6 +20,8 @@ lake build HC4.FinalEquivalence
 lake env lean HC4/PolynomialInverseAudit.lean | tee polynomial-inverse-audit.log
 lake env lean HC4/RationalInverseAudit.lean | tee rational-inverse-audit.log
 lake env lean HC4/FinalEquivalence.lean | tee final-equivalence.log
+lake build Challenge Solution
+lake env lean Solution.lean | tee palomar-solution.log
 
 printf '%s\n' 'Checking the deliberately false negative control...'
 negative_control="$(mktemp --suffix=.lean)"

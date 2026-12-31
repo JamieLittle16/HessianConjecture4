@@ -7,26 +7,23 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1594**.
+Distinct declaration spellings indexed: **1654**.
 
 ## Repeated declaration spellings
 
-- `B` — `abbrev` in `HC4.Polynomial.RankThreeCubicPoleFreeLinear`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrPole`, `abbrev` in `HC4.Polynomial.RankThreeOneVariableKernel`, `abbrev` in `HC4.Polynomial.RankTwoAffineFibres`, `abbrev` in `HC4.Polynomial.RankTwoKernelGraph`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAdjugate`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineCoordinates`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineFraction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineOperator`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicParameterLift`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneBivariateChart`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneChartDescent`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCoordinateLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneFieldEmbedding`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneInvariantField`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneJetPropagation`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedNilpotent`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneParameterAssembly`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOnePencil`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneRadial`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneSourceChart`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneSpecialization`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneTraceLift`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoConstantNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrame`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormalParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicSelfAdjoint`, `abbrev` in `HC4.Polynomial.RationalCharacteristicTransport`, `abbrev` in `HC4.Polynomial.RationalMapAffinePlane`
-- `B3` — `abbrev` in `HC4.Polynomial.RankThreeCubicCancelledCramerResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicCommonDenominatorResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicCramerQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicNormalizedPoleQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleFinalTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleJacobiBridge`, `abbrev` in `HC4.Polynomial.RankThreeCubicPolePrincipalCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleReducedDenominator`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleSquarefreeResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicRepeatedFactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicRepeatedPoleLinearCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicSimplePoleNumerator`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceExactPoleDegree`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceGenuinePoleResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrRepeated`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleLocalJacobi`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleRankSplit`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceRepeatedGenuinePole`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNonzeroResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNormalForm`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularCoefficientResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSquarefreeSingularResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreeCramerNonzero`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleDerivativeObstruction`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleFinal`, `abbrev` in `HC4.Polynomial.RankThreeCubicUniqueGenuinePole`
+- `B` — `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrPole`, `abbrev` in `HC4.Polynomial.RankThreeOneVariableKernel`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAdjugate`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineFraction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineOperator`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicParameterLift`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneBivariateChart`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneChartDescent`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCoordinateLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneFieldEmbedding`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneInvariantField`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedNilpotent`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneParameterAssembly`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOnePencil`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneRadial`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneSpecialization`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneTraceLift`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoConstantNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrame`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormalParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicSelfAdjoint`, `abbrev` in `HC4.Polynomial.RationalCharacteristicTransport`, `abbrev` in `HC4.Polynomial.RationalMapAffinePlane`
+- `B3` — `abbrev` in `HC4.Polynomial.RankThreeCubicCancelledCramerResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicCommonDenominatorResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicCramerQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicNormalizedPoleQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleJacobiBridge`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleReducedDenominator`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleSquarefreeResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicRepeatedPoleLinearCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicSimplePoleNumerator`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceExactPoleDegree`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceGenuinePoleResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrRepeated`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleLocalJacobi`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleRankSplit`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceRepeatedGenuinePole`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNonzeroResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNormalForm`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularCoefficientResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSquarefreeSingularResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreeCramerNonzero`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleDerivativeObstruction`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleFinal`, `abbrev` in `HC4.Polynomial.RankThreeCubicUniqueGenuinePole`
 - `CubicB` — `abbrev` in `HC4.Polynomial.RankThreeCubicSourceDegrees`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceFractionKernel`
 - `E` — `abbrev` in `HC4.Polynomial.RankOneHessianRatioRigidity`, `abbrev` in `HC4.Polynomial.RankThreeOneVariableKernel`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAdjugate`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineFraction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineOperator`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicParameterLift`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneChartDescent`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCoordinateLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneFieldEmbedding`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneInvariantField`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedNilpotent`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneParameterAssembly`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneRadial`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneSpecialization`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneTraceLift`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoConstantNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrame`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormalParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicSelfAdjoint`, `abbrev` in `HC4.Polynomial.RationalCharacteristicTransport`, `abbrev` in `HC4.Polynomial.RationalMapAffinePlane`
 - `F3` — `abbrev` in `HC4.Polynomial.RankThreeCubicCancelledCramerResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicCommonDenominatorResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicCramerQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicNormalizedPoleQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleJacobiBridge`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleReducedDenominator`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleSquarefreeResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicRepeatedPoleLinearCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicSimplePoleNumerator`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceExactPoleDegree`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceGenuinePoleResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrRepeated`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleLocalJacobi`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceRepeatedGenuinePole`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNonzeroResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNormalForm`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularCoefficientResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSquarefreeSingularResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreeCramerNonzero`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleDerivativeObstruction`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleFinal`, `abbrev` in `HC4.Polynomial.RankThreeCubicUniqueGenuinePole`
-- `I` — `abbrev` in `HC4.Polynomial.RankThreeExtremalReduction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAdjugate`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCoordinateLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneFieldEmbedding`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneInvariantField`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneSpecialization`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoConstantNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrame`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormalParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalMapAffinePlane`, `abbrev` in `HC4.Polynomial.SingularHessianConstantAnnihilator`, `abbrev` in `HC4.Polynomial.TransverseLeadingRationalRigidity`, `abbrev` in `HC4.Polynomial.WeightedComplementaryHessian`, `abbrev` in `HC4.Polynomial.WeightedComplementaryInitialForm`, `abbrev` in `HC4.Polynomial.WeightedComplementaryKernel`, `abbrev` in `HC4.Polynomial.WeightedSingularHessianAnnihilator`
-- `Mat` — `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineFraction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineOperator`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrame`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`
+- `I` — `abbrev` in `HC4.Polynomial.RankThreeExtremalReduction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCoordinateLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneFieldEmbedding`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneInvariantField`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneSpecialization`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoConstantNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrame`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormalParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalMapAffinePlane`, `abbrev` in `HC4.Polynomial.SingularHessianConstantAnnihilator`, `abbrev` in `HC4.Polynomial.TransverseLeadingRationalRigidity`, `abbrev` in `HC4.Polynomial.WeightedComplementaryHessian`, `abbrev` in `HC4.Polynomial.WeightedComplementaryInitialForm`, `abbrev` in `HC4.Polynomial.WeightedSingularHessianAnnihilator`
+- `Mat` — `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineFraction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineClosure`
 - `P` — `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCoordinateLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormalParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`
 - `PB` — `abbrev` in `HC4.Polynomial.RankThreeCubicPoleQuadraticTransport`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleTransportTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativeBasePolynomialTime`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativePolynomialTime`
 - `PF` — `abbrev` in `HC4.Polynomial.RankThreeCubicPoleQuadraticTransport`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleTransportTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativeBasePolynomialTime`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativePolynomialTime`
-- `R` — `abbrev` in `HC4.Polynomial.RankOneHessianRatioRigidity`, `abbrev` in `HC4.Polynomial.RankTwoGlobalClosure`
-- `S` — `abbrev` in `HC4.Polynomial.RankOneHessianClosure`, `abbrev` in `HC4.Polynomial.RankThreeExtremalReduction`, `abbrev` in `HC4.Polynomial.RankTwoAffineClosure`, `abbrev` in `HC4.Polynomial.RankTwoAffineLevelCurvature`, `abbrev` in `HC4.Polynomial.RankTwoImageDirectionClosure`, `abbrev` in `HC4.Polynomial.RankTwoMinorTransport`, `abbrev` in `HC4.Polynomial.RankTwoPrincipalPivot`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAdjugate`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicSelfAdjoint`, `abbrev` in `HC4.Polynomial.RationalCharacteristicTransport`, `abbrev` in `HC4.Polynomial.SingularHessianConstantAnnihilator`, `abbrev` in `HC4.Polynomial.TransverseLeadingRationalRigidity`, `abbrev` in `HC4.Polynomial.WeightedComplementaryHessian`, `abbrev` in `HC4.Polynomial.WeightedComplementaryInitialForm`, `abbrev` in `HC4.Polynomial.WeightedComplementaryKernel`, `abbrev` in `HC4.Polynomial.WeightedExtremalIsotropicPlane`, `abbrev` in `HC4.Polynomial.WeightedSingularHessianAnnihilator`
-- `SB` — `abbrev` in `HC4.Polynomial.RankThreeCubicCancelledCramerResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicNormalizedPoleQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleJacobiBridge`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleQuadraticTransport`, `abbrev` in `HC4.Polynomial.RankThreeCubicRepeatedPoleLinearCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceExactPoleDegree`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceGenuinePoleResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrRepeated`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleLocalJacobi`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleRankSplit`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceQuadraticEuler`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceRepeatedGenuinePole`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNonzeroResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNormalForm`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularCoefficientResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSquarefreeSingularResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleDerivativeObstruction`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleFinal`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativeBasePolynomialTime`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativeLongitudinal`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativePolynomialTime`, `abbrev` in `HC4.Polynomial.RankThreeCubicUniqueGenuinePole`
+- `S` — `abbrev` in `HC4.Polynomial.RankThreeExtremalReduction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAdjugate`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicSelfAdjoint`, `abbrev` in `HC4.Polynomial.RationalCharacteristicTransport`, `abbrev` in `HC4.Polynomial.SingularHessianConstantAnnihilator`, `abbrev` in `HC4.Polynomial.TransverseLeadingRationalRigidity`, `abbrev` in `HC4.Polynomial.WeightedComplementaryHessian`, `abbrev` in `HC4.Polynomial.WeightedComplementaryInitialForm`, `abbrev` in `HC4.Polynomial.WeightedSingularHessianAnnihilator`
+- `SB` — `abbrev` in `HC4.Polynomial.RankThreeCubicCancelledCramerResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicNormalizedPoleQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleJacobiBridge`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleQuadraticTransport`, `abbrev` in `HC4.Polynomial.RankThreeCubicRepeatedPoleLinearCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceExactPoleDegree`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceGenuinePoleResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrRepeated`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleLocalJacobi`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleRankSplit`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceRepeatedGenuinePole`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNonzeroResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNormalForm`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularCoefficientResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSquarefreeSingularResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleDerivativeObstruction`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleFinal`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativeBasePolynomialTime`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativePolynomialTime`, `abbrev` in `HC4.Polynomial.RankThreeCubicUniqueGenuinePole`
 - `T` — `abbrev` in `HC4.Polynomial.RationalCharacteristicParameterLift`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneChartDescent`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOnePencil`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneTraceLift`
-- `irreducible_minpolyX` — `theorem` in `HC4.Backport.RatFuncIntermediateField`, `theorem` in `HC4.Backport.RatFuncIntermediateField`
-- `isAlgebraic_adjoin_simple_X` — `theorem` in `HC4.Backport.RatFuncIntermediateField`, `theorem` in `HC4.Backport.RatFuncIntermediateField`
 
 ## All declaration spellings
 
@@ -36,8 +33,8 @@ Distinct declaration spellings indexed: **1594**.
 - `AllThreeMinorsZero.map` — `theorem` in `HC4.Polynomial.RankTwoMinorTransport`
 - `AllThreeMinorsZero.right_mul` — `theorem` in `HC4.Polynomial.RankTwoMinorTransport`
 - `AllThreeMinorsZero.transpose` — `theorem` in `HC4.Polynomial.RankTwoMinorTransport`
-- `B` — `abbrev` in `HC4.Polynomial.RankThreeCubicPoleFreeLinear`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrPole`, `abbrev` in `HC4.Polynomial.RankThreeOneVariableKernel`, `abbrev` in `HC4.Polynomial.RankTwoAffineFibres`, `abbrev` in `HC4.Polynomial.RankTwoKernelGraph`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAdjugate`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineCoordinates`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineFraction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineOperator`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicParameterLift`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneBivariateChart`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneChartDescent`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCoordinateLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneFieldEmbedding`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneInvariantField`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneJetPropagation`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedNilpotent`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneParameterAssembly`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOnePencil`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneRadial`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneSourceChart`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneSpecialization`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneTraceLift`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoConstantNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrame`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormalParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicSelfAdjoint`, `abbrev` in `HC4.Polynomial.RationalCharacteristicTransport`, `abbrev` in `HC4.Polynomial.RationalMapAffinePlane`
-- `B3` — `abbrev` in `HC4.Polynomial.RankThreeCubicCancelledCramerResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicCommonDenominatorResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicCramerQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicNormalizedPoleQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleFinalTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleJacobiBridge`, `abbrev` in `HC4.Polynomial.RankThreeCubicPolePrincipalCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleReducedDenominator`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleSquarefreeResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicRepeatedFactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicRepeatedPoleLinearCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicSimplePoleNumerator`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceExactPoleDegree`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceGenuinePoleResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrRepeated`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleLocalJacobi`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleRankSplit`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceRepeatedGenuinePole`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNonzeroResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNormalForm`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularCoefficientResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSquarefreeSingularResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreeCramerNonzero`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleDerivativeObstruction`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleFinal`, `abbrev` in `HC4.Polynomial.RankThreeCubicUniqueGenuinePole`
+- `B` — `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrPole`, `abbrev` in `HC4.Polynomial.RankThreeOneVariableKernel`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAdjugate`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineFraction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineOperator`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicParameterLift`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneBivariateChart`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneChartDescent`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCoordinateLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneFieldEmbedding`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneInvariantField`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedNilpotent`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneParameterAssembly`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOnePencil`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneRadial`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneSpecialization`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneTraceLift`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoConstantNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrame`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormalParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicSelfAdjoint`, `abbrev` in `HC4.Polynomial.RationalCharacteristicTransport`, `abbrev` in `HC4.Polynomial.RationalMapAffinePlane`
+- `B3` — `abbrev` in `HC4.Polynomial.RankThreeCubicCancelledCramerResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicCommonDenominatorResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicCramerQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicNormalizedPoleQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleJacobiBridge`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleReducedDenominator`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleSquarefreeResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicRepeatedPoleLinearCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicSimplePoleNumerator`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceExactPoleDegree`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceGenuinePoleResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrRepeated`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleLocalJacobi`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleRankSplit`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceRepeatedGenuinePole`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNonzeroResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNormalForm`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularCoefficientResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSquarefreeSingularResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreeCramerNonzero`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleDerivativeObstruction`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleFinal`, `abbrev` in `HC4.Polynomial.RankThreeCubicUniqueGenuinePole`
 - `BinarySchurBlock` — `structure` in `HC4.Newton.BinarySchurPivot`
 - `BinarySchurBlock.LeftPivot` — `def` in `HC4.Newton.BinarySchurPivot`
 - `BinarySchurBlock.Nonzero` — `def` in `HC4.Newton.BinarySchurPivot`
@@ -49,7 +46,6 @@ Distinct declaration spellings indexed: **1594**.
 - `BinarySchurBlock.nonzeroDiagonal` — `theorem` in `HC4.Newton.BinarySchurPivot`
 - `BinarySchurBlock.offDiagonal_eq_zero_of_left_eq_zero` — `theorem` in `HC4.Newton.BinarySchurPivot`
 - `BinarySchurBlock.pivot_of_detCore_eq_zero` — `theorem` in `HC4.Newton.BinarySchurPivot`
-- `C_minpolyX` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
 - `CubicB` — `abbrev` in `HC4.Polynomial.RankThreeCubicSourceDegrees`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceFractionKernel`
 - `CubicF` — `abbrev` in `HC4.Polynomial.RankThreeCubicSourceFractionKernel`
 - `CubicS` — `abbrev` in `HC4.Polynomial.RankThreeCubicSourceDegrees`
@@ -98,10 +94,7 @@ Distinct declaration spellings indexed: **1594**.
 - `HasTerminalOppositeCenteredPermutation` — `def` in `HC4.Newton.TerminalWeightPermutation`
 - `HasTerminalZeroWeight` — `def` in `HC4.Newton.TerminalNonnegativeWeights`
 - `HasTrivialKernel` — `def` in `HC4.Newton.RankOnePacketReentry`
-- `I` — `abbrev` in `HC4.Polynomial.RankThreeExtremalReduction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAdjugate`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCoordinateLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneFieldEmbedding`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneInvariantField`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneSpecialization`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoConstantNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrame`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormalParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalMapAffinePlane`, `abbrev` in `HC4.Polynomial.SingularHessianConstantAnnihilator`, `abbrev` in `HC4.Polynomial.TransverseLeadingRationalRigidity`, `abbrev` in `HC4.Polynomial.WeightedComplementaryHessian`, `abbrev` in `HC4.Polynomial.WeightedComplementaryInitialForm`, `abbrev` in `HC4.Polynomial.WeightedComplementaryKernel`, `abbrev` in `HC4.Polynomial.WeightedSingularHessianAnnihilator`
-- `IntermediateField.adjoinXEquiv` — `def` in `HC4.Backport.RatFuncIntermediateField`
-- `IntermediateField.adjoin_X` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
-- `IntermediateField.isAlgebraic_X` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
+- `I` — `abbrev` in `HC4.Polynomial.RankThreeExtremalReduction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCoordinateLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneFieldEmbedding`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneInvariantField`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneSpecialization`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoConstantNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrame`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormal`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormalParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalMapAffinePlane`, `abbrev` in `HC4.Polynomial.SingularHessianConstantAnnihilator`, `abbrev` in `HC4.Polynomial.TransverseLeadingRationalRigidity`, `abbrev` in `HC4.Polynomial.WeightedComplementaryHessian`, `abbrev` in `HC4.Polynomial.WeightedComplementaryInitialForm`, `abbrev` in `HC4.Polynomial.WeightedSingularHessianAnnihilator`
 - `IsGlobalWeightOptimum` — `def` in `HC4.Polynomial.WeightedExtremalObstruction`
 - `IsGlobalWeightOptimum.substitution` — `theorem` in `HC4.Polynomial.WeightedExtremalObstruction`
 - `IsIntegralWeightedHomogeneous` — `def` in `HC4.Newton.TerminalConformalWeight`
@@ -135,7 +128,7 @@ Distinct declaration spellings indexed: **1594**.
 - `IsWeightLT.neg` — `theorem` in `HC4.Polynomial.WeightBounds`
 - `IsWeightLT.pderiv` — `theorem` in `HC4.Polynomial.DerivativeBounds`
 - `IsWeightLT.sub` — `theorem` in `HC4.Polynomial.WeightBounds`
-- `Mat` — `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineFraction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineOperator`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrame`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`
+- `Mat` — `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineFraction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineClosure`
 - `P` — `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCoordinateLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoNormalParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`
 - `P3` — `abbrev` in `HC4.Polynomial.RankThreeCubicPoleDeterminant`
 - `PB` — `abbrev` in `HC4.Polynomial.RankThreeCubicPoleQuadraticTransport`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleTransportTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativeBasePolynomialTime`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativePolynomialTime`
@@ -143,9 +136,31 @@ Distinct declaration spellings indexed: **1594**.
 - `PlanarJC2Injectivity` — `def` in `HC4.PlanarJC2Interface`
 - `PlanarPolynomialMap` — `abbrev` in `HC4.PlanarJC2Interface`
 - `Point2` — `abbrev` in `HC4.PlanarJC2Interface`
-- `R` — `abbrev` in `HC4.Polynomial.RankOneHessianRatioRigidity`, `abbrev` in `HC4.Polynomial.RankTwoGlobalClosure`
+- `R` — `abbrev` in `HC4.Polynomial.RankOneHessianRatioRigidity`
+- `RankOneHessianClosure.S` — `abbrev` in `HC4.Polynomial.RankOneHessianClosure`
 - `RankOnePacketQuadraticNonzero` — `def` in `HC4.Newton.RankOnePacketQuadratic`
+- `RankThreeCubicPoleFinalTrichotomy.B3` — `abbrev` in `HC4.Polynomial.RankThreeCubicPoleFinalTrichotomy`
+- `RankThreeCubicPoleFreeLinear.B` — `abbrev` in `HC4.Polynomial.RankThreeCubicPoleFreeLinear`
+- `RankThreeCubicPolePrincipalCofactor.B3` — `abbrev` in `HC4.Polynomial.RankThreeCubicPolePrincipalCofactor`
+- `RankThreeCubicRepeatedFactor.B3` — `abbrev` in `HC4.Polynomial.RankThreeCubicRepeatedFactor`
+- `RankThreeCubicSourceQuadraticEuler.SB` — `abbrev` in `HC4.Polynomial.RankThreeCubicSourceQuadraticEuler`
+- `RankThreeCubicThirdDerivativeLongitudinal.SB` — `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativeLongitudinal`
+- `RankTwoAffineClosure.S` — `abbrev` in `HC4.Polynomial.RankTwoAffineClosure`
+- `RankTwoAffineFibres.B` — `abbrev` in `HC4.Polynomial.RankTwoAffineFibres`
+- `RankTwoAffineLevelCurvature.S` — `abbrev` in `HC4.Polynomial.RankTwoAffineLevelCurvature`
+- `RankTwoGlobalClosure.R` — `abbrev` in `HC4.Polynomial.RankTwoGlobalClosure`
 - `RankTwoGraphCoordinates` — `def` in `HC4.Polynomial.RankTwoKernelGraph`
+- `RankTwoImageDirectionClosure.S` — `abbrev` in `HC4.Polynomial.RankTwoImageDirectionClosure`
+- `RankTwoKernelGraph.B` — `abbrev` in `HC4.Polynomial.RankTwoKernelGraph`
+- `RankTwoMinorTransport.S` — `abbrev` in `HC4.Polynomial.RankTwoMinorTransport`
+- `RankTwoPrincipalPivot.S` — `abbrev` in `HC4.Polynomial.RankTwoPrincipalPivot`
+- `RationalCharacteristicAdjugate.I` — `abbrev` in `HC4.Polynomial.RationalCharacteristicAdjugate`
+- `RationalCharacteristicAffineCoordinates.B` — `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineCoordinates`
+- `RationalCharacteristicAffineOperator.Mat` — `abbrev` in `HC4.Polynomial.RationalCharacteristicAffineOperator`
+- `RationalCharacteristicRankOneJetPropagation.B` — `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneJetPropagation`
+- `RationalCharacteristicRankOneSourceChart.B` — `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneSourceChart`
+- `RationalCharacteristicRankTwoFrame.Mat` — `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoFrame`
+- `RationalCharacteristicRankTwoTensorTransport.Mat` — `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`
 - `RationalProjectionRow` — `structure` in `HC4.Polynomial.RationalLinearProjection`
 - `ReferenceHC4` — `def` in `HC4.FinalEquivalence`
 - `ReferenceJC` — `def` in `HC4.StatementAudit`
@@ -158,15 +173,16 @@ Distinct declaration spellings indexed: **1594**.
 - `RepairState.rankDefect` — `def` in `HC4.Newton.FiniteRepairTermination`
 - `RepairState.rankDefect_le_two` — `theorem` in `HC4.Newton.FiniteRepairTermination`
 - `RepairState.rankDefect_lt_of_rank_lt` — `theorem` in `HC4.Newton.FiniteRepairTermination`
-- `S` — `abbrev` in `HC4.Polynomial.RankOneHessianClosure`, `abbrev` in `HC4.Polynomial.RankThreeExtremalReduction`, `abbrev` in `HC4.Polynomial.RankTwoAffineClosure`, `abbrev` in `HC4.Polynomial.RankTwoAffineLevelCurvature`, `abbrev` in `HC4.Polynomial.RankTwoImageDirectionClosure`, `abbrev` in `HC4.Polynomial.RankTwoMinorTransport`, `abbrev` in `HC4.Polynomial.RankTwoPrincipalPivot`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAdjugate`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicSelfAdjoint`, `abbrev` in `HC4.Polynomial.RationalCharacteristicTransport`, `abbrev` in `HC4.Polynomial.SingularHessianConstantAnnihilator`, `abbrev` in `HC4.Polynomial.TransverseLeadingRationalRigidity`, `abbrev` in `HC4.Polynomial.WeightedComplementaryHessian`, `abbrev` in `HC4.Polynomial.WeightedComplementaryInitialForm`, `abbrev` in `HC4.Polynomial.WeightedComplementaryKernel`, `abbrev` in `HC4.Polynomial.WeightedExtremalIsotropicPlane`, `abbrev` in `HC4.Polynomial.WeightedSingularHessianAnnihilator`
-- `SB` — `abbrev` in `HC4.Polynomial.RankThreeCubicCancelledCramerResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicNormalizedPoleQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleJacobiBridge`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleQuadraticTransport`, `abbrev` in `HC4.Polynomial.RankThreeCubicRepeatedPoleLinearCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceExactPoleDegree`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceGenuinePoleResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrRepeated`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleLocalJacobi`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleRankSplit`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceQuadraticEuler`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceRepeatedGenuinePole`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNonzeroResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNormalForm`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularCoefficientResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSquarefreeSingularResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleDerivativeObstruction`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleFinal`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativeBasePolynomialTime`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativeLongitudinal`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativePolynomialTime`, `abbrev` in `HC4.Polynomial.RankThreeCubicUniqueGenuinePole`
+- `S` — `abbrev` in `HC4.Polynomial.RankThreeExtremalReduction`, `abbrev` in `HC4.Polynomial.RationalCharacteristicAdjugate`, `abbrev` in `HC4.Polynomial.RationalCharacteristicConstants`, `abbrev` in `HC4.Polynomial.RationalCharacteristicPullback`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneAffineFrontier`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneCommonParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneLurothBridge`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineGradient`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoAffineParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDirectionParameter`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoDualLine`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoStraightFibre`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoTensorTransport`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankTwoVariableClosure`, `abbrev` in `HC4.Polynomial.RationalCharacteristicSelfAdjoint`, `abbrev` in `HC4.Polynomial.RationalCharacteristicTransport`, `abbrev` in `HC4.Polynomial.SingularHessianConstantAnnihilator`, `abbrev` in `HC4.Polynomial.TransverseLeadingRationalRigidity`, `abbrev` in `HC4.Polynomial.WeightedComplementaryHessian`, `abbrev` in `HC4.Polynomial.WeightedComplementaryInitialForm`, `abbrev` in `HC4.Polynomial.WeightedSingularHessianAnnihilator`
+- `SB` — `abbrev` in `HC4.Polynomial.RankThreeCubicCancelledCramerResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicNormalizedPoleQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleJacobiBridge`, `abbrev` in `HC4.Polynomial.RankThreeCubicPoleQuadraticTransport`, `abbrev` in `HC4.Polynomial.RankThreeCubicRepeatedPoleLinearCofactor`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceExactPoleDegree`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceGenuinePoleResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceLinearOrRepeated`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleLocalJacobi`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourcePoleRankSplit`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceQuadraticResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceRepeatedGenuinePole`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNonzeroResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSinglePoleNormalForm`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularCoefficientResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSingularTrichotomy`, `abbrev` in `HC4.Polynomial.RankThreeCubicSourceSquarefreeSingularResidue`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleDerivativeObstruction`, `abbrev` in `HC4.Polynomial.RankThreeCubicSquarefreePoleFinal`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativeBasePolynomialTime`, `abbrev` in `HC4.Polynomial.RankThreeCubicThirdDerivativePolynomialTime`, `abbrev` in `HC4.Polynomial.RankThreeCubicUniqueGenuinePole`
 - `SatisfiesDirectionalRecurrence` — `def` in `HC4.Newton.FiniteDirectionalRecurrence`
 - `SmithSupportExponent` — `structure` in `HC4.Newton.SmithValuationTiltAdapter`
 - `SmithSupportExponent.grade` — `def` in `HC4.Newton.SmithValuationTiltAdapter`
 - `SmithTwoExtremeBalance` — `def` in `HC4.Newton.SmithExtremeBalance`
 - `T` — `abbrev` in `HC4.Polynomial.RationalCharacteristicParameterLift`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneChartDescent`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOnePencil`, `abbrev` in `HC4.Polynomial.RationalCharacteristicRankOneTraceLift`
-- `adjoin_X` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
-- `adjoin_generator_le` — `lemma` in `HC4.Backport.RatFuncLuroth`
+- `WeightedComplementaryKernel.I` — `abbrev` in `HC4.Polynomial.WeightedComplementaryKernel`
+- `WeightedComplementaryKernel.S` — `abbrev` in `HC4.Polynomial.WeightedComplementaryKernel`
+- `WeightedExtremalIsotropicPlane.S` — `abbrev` in `HC4.Polynomial.WeightedExtremalIsotropicPlane`
 - `adjugate_congruence_zero_column` — `theorem` in `HC4.Polynomial.WeightedComplementaryHessian`
 - `adjugate_entry_zero_of_nonzero_kernel_coordinate_zero` — `theorem` in `HC4.Polynomial.RankThreeCubicDetOneFullAdjugateKernelRankTwo`
 - `adjugate_rankOne_cross_products` — `theorem` in `HC4.Polynomial.RankThreeCubicAdjugateRankOneMinors`
@@ -179,11 +195,6 @@ Distinct declaration spellings indexed: **1594**.
 - `annihilatorShear_det` — `theorem` in `HC4.Polynomial.WeightedComplementaryHessian`
 - `annihilatorShear_respects_weight` — `theorem` in `HC4.Polynomial.WeightedComplementaryHessian`
 - `annihilatorShear_transpose_mulVec` — `theorem` in `HC4.Polynomial.WeightedComplementaryHessian`
-- `b` — `def` in `HC4.Backport.RatFuncLuroth`
-- `b_ne_zero` — `lemma` in `HC4.Backport.RatFuncLuroth`
-- `backportPolynomialEquiv` — `def` in `HC4.Backport.RatFuncIntermediateField`
-- `backport_eq_C_iff` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
-- `backport_irreducible_linear` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
 - `binaryDirectionalDeriv` — `def` in `HC4.Newton.FixedKernelHessian`
 - `binaryDirectionalDeriv_eq_zero_of_exactPositiveDegree_of_independent` — `theorem` in `HC4.Newton.TransverseSupportRigidity`
 - `binaryDirectionalDeriv_eq_zero_of_hessianKernel_of_exactPositiveDegree` — `theorem` in `HC4.Newton.CharZeroHessianKernelRigidity`
@@ -195,21 +206,18 @@ Distinct declaration spellings indexed: **1594**.
 - `binaryDirectionalHessianDet` — `def` in `HC4.Newton.PreterminalFirstDeparture`
 - `binaryDirectionalHessianDet_eq_neg_sq_of_second_zero` — `theorem` in `HC4.Newton.PreterminalFirstDeparture`
 - `bind_injective_of_point_surjective` — `theorem` in `HC4.PolynomialInverseAudit`
-- `c` — `abbrev` in `HC4.Backport.RatFuncLuroth`
-- `c_denom` — `lemma` in `HC4.Backport.RatFuncLuroth`
-- `c_ne_zero` — `lemma` in `HC4.Backport.RatFuncLuroth`
 - `cancelPair` — `def` in `HC4.Polynomial.RationalLinearProjection`
 - `canonical_rankLadder_exhaustion` — `theorem` in `HC4.Newton.RankOneRepairProgress`
 - `centeredTerminalWeight` — `def` in `HC4.Newton.TerminalCenteredWeights`
 - `chartExponent_shift_x` — `theorem` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedClosure`
 - `chartExponent_shift_y` — `theorem` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedClosure`
 - `chartExponent_shift_z` — `theorem` in `HC4.Polynomial.RationalCharacteristicRankOneNormalizedClosure`
+- `coeff` — `abbrev` in `HC4.Compat.MvPolynomial`
 - `coeffDeriv` — `def` in `HC4.Polynomial.RankThreeCubicCharacteristics`
 - `coeffDeriv_C` — `theorem` in `HC4.Polynomial.RankThreeCubicLinearTransport`
 - `coeffDeriv_X` — `theorem` in `HC4.Polynomial.RankThreeCubicLinearTransport`
 - `coeff_binaryDirectionalDeriv` — `theorem` in `HC4.Newton.DirectionalCoefficientRecurrence`
 - `coeff_coeffDeriv` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
-- `coeff_degree_le_swap` — `theorem` in `HC4.Backport.RatFuncLuroth`
 - `coeff_eq_zero_outside_rankOnePacket` — `theorem` in `HC4.Newton.RankOnePersistentPacket`
 - `coeff_fourVariableLinearPart_eq_zero_of_not_single` — `theorem` in `HC4.Newton.PositiveWeightTriangularEvaluation`
 - `coeff_fourVariableLinearPart_single` — `theorem` in `HC4.Newton.PositiveWeightTriangularEvaluation`
@@ -250,6 +258,7 @@ Distinct declaration spellings indexed: **1594**.
 - `dependsOnlyOnStandardZeroPair_exists_planarisation` — `theorem` in `HC4.Newton.TerminalTwoZeroPlanarisation`
 - `dependsOnlyOnStandardZeroPair_vars_subset_range` — `theorem` in `HC4.Newton.TerminalTwoZeroPlanarisation`
 - `derivation_aeval` — `theorem` in `HC4.Polynomial.RankThreeCubicLinearTransport`
+- `derivation_mem_span_of_generators` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `derivative_eq_zero_of_reciprocalSecondIdentity` — `theorem` in `HC4.Polynomial.RankTwoCubicFibrePencils`
 - `det_affineFibrePencil` — `theorem` in `HC4.Polynomial.RankTwoCubicFibrePencils`
 - `det_linearCharacteristic_eq_one` — `theorem` in `HC4.Polynomial.RankThreeCubicLinearTransport`
@@ -276,8 +285,6 @@ Distinct declaration spellings indexed: **1594**.
 - `doublingGradientMap_injective_of_det_ne_zero` — `theorem` in `HC4.PlanarDoublingInjectivity`
 - `eliminate` — `def` in `HC4.Polynomial.RationalLinearProjection`
 - `eliminate_iff` — `theorem` in `HC4.Polynomial.RationalLinearProjection`
-- `eq_C_of_minpolyX_coeff_eq_zero` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
-- `eq_adjoin_generator` — `theorem` in `HC4.Backport.RatFuncLuroth`
 - `eq_rankOnePacketYY` — `theorem` in `HC4.Newton.RankOnePersistentPacket`
 - `eq_rankOnePacketYZ` — `theorem` in `HC4.Newton.RankOnePersistentPacket`
 - `eq_rankOnePacketZZ` — `theorem` in `HC4.Newton.RankOnePersistentPacket`
@@ -285,13 +292,16 @@ Distinct declaration spellings indexed: **1594**.
 - `eq_zero_of_nonnegativeWeight_negative_cap` — `theorem` in `HC4.Polynomial.NonnegativeWeightZeroClock`
 - `eq_zero_of_positiveTransverseSupport_of_independent` — `theorem` in `HC4.Newton.TransverseSupportRigidity`
 - `eq_zero_of_transverseKernel` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
+- `eval_aeval_cross` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `eval_eq_of_pderiv_eq_zero` — `theorem` in `HC4.Newton.TerminalOneZeroAmbientDecoupling`
 - `eval_eq_of_strictlyLowerWeightSupport` — `theorem` in `HC4.Newton.PositiveWeightTriangularEvaluation`
 - `eval_fourVariableLinearPart` — `theorem` in `HC4.Newton.PositiveWeightTriangularEvaluation`
+- `eval_map_groundField` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `eval_monomial_eq_of_eq_on_exponent_support` — `theorem` in `HC4.Newton.PositiveWeightTriangularEvaluation`
 - `eval_oneZeroFibreSpecialise` — `theorem` in `HC4.Newton.TerminalOneZeroEndpoint`
 - `eval_pderiv_standardTwoZeroA_eq_planar` — `theorem` in `HC4.Newton.TerminalTwoZeroGradientConjugacy`
 - `eval_pderiv_standardTwoZeroC_eq_planar` — `theorem` in `HC4.Newton.TerminalTwoZeroGradientConjugacy`
+- `eval_projectInverseCoefficients` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `eval_rename_standardZeroPair` — `theorem` in `HC4.Newton.TerminalTwoZeroPlanarisation`
 - `eval_rename_standardZeroPair_at` — `theorem` in `HC4.Newton.TerminalTwoZeroGradientConjugacy`
 - `eval_sub_eq_nonnegativeWeightBlock_deriv` — `theorem` in `HC4.Polynomial.NonnegativeWeightZeroClock`
@@ -314,6 +324,7 @@ Distinct declaration spellings indexed: **1594**.
 - `exists_genuinePolePrime_of_nonPolynomial_fractionKernel` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleReducedDenominator`
 - `exists_global_integralWeightOptimum` — `theorem` in `HC4.Polynomial.WeightedGlobalOptimum`
 - `exists_global_normalizedWeight` — `theorem` in `HC4.Polynomial.WeightedGlobalOptimum`
+- `exists_ground_parameter_prime_of_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `exists_integral_normalizedWeight` — `theorem` in `HC4.Polynomial.WeightedGlobalOptimum`
 - `exists_irreducible_reduced_denominator_factor` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleReducedDenominator`
 - `exists_lineEval_gradient_eq` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
@@ -331,6 +342,7 @@ Distinct declaration spellings indexed: **1594**.
 - `exists_normalizedKernel` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
 - `exists_pderiv_not_dvd_of_irreducible` — `theorem` in `HC4.Polynomial.RankThreeCubicSquarefreePoleFinal`
 - `exists_principal_cofactor_not_dvd` — `theorem` in `HC4.Polynomial.RankThreeCubicPolePrincipalCofactor`
+- `exists_quotient_derivation_of_span_stable` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `exists_regular_transverseGenericPoint` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
 - `exists_residueKernel_and_cofactor_of_squarefree_fractionKernel` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleCofactor`
 - `exists_scalar_directionalRecurrence_eq_linearPowerProfile` — `theorem` in `HC4.Newton.LinearPowerRecurrenceClassification`
@@ -370,6 +382,8 @@ Distinct declaration spellings indexed: **1594**.
 - `exists_transverseCubic_characteristic` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
 - `exists_transverseCubic_characteristic_at` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
 - `exists_weighted_firstWall_or_zeroClock` — `theorem` in `HC4.Polynomial.WeightedFirstWall`
+- `exists_zeroClock_or_splitRow_chart` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `exists_zeroClock_or_splitRow_chart_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `explicit_hessian_det_eq_reference` — `theorem` in `HC4.FinalEquivalence`
 - `exponent_eq_one_of_positiveWeightedTerm_eq_weight` — `theorem` in `HC4.Newton.PositiveWeightTriangularSupport`
 - `exponent_eq_zero_of_pderiv_eq_zero` — `theorem` in `HC4.Newton.CharZeroHessianKernelRigidity`
@@ -401,7 +415,6 @@ Distinct declaration spellings indexed: **1594**.
 - `extremal_exponent_le_one_of_second_zero` — `theorem` in `HC4.Polynomial.WeightedExtremalAffinePlane`
 - `extremal_jointlyAffine_support_of_hessian_zero` — `theorem` in `HC4.Polynomial.WeightedExtremalAffinePlane`
 - `extremal_pderiv_coeff_nonzero` — `theorem` in `HC4.Polynomial.WeightedExtremalAffinePlane`
-- `f` — `abbrev` in `HC4.Backport.RatFuncLuroth`
 - `finFour_eq_C_of_all_pderiv_eq_zero` — `theorem` in `HC4.Newton.TerminalOneZeroAffineRecovery`
 - `finiteIntegralRescaledTilt` — `def` in `HC4.Newton.SmithPoleMinimality`
 - `finiteIntegralRescaledTilt_cast` — `theorem` in `HC4.Newton.SmithPoleMinimality`
@@ -416,7 +429,6 @@ Distinct declaration spellings indexed: **1594**.
 - `finiteTiltEpsilon_pos` — `theorem` in `HC4.Newton.FiniteValuationTilt`
 - `finiteTiltedValue` — `def` in `HC4.Newton.FiniteValuationTilt`
 - `finiteTiltedValue_gt_minimum` — `theorem` in `HC4.Newton.FiniteValuationTilt`
-- `finrank_eq_max_natDegree` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
 - `firstWall_weight_nonneg` — `theorem` in `HC4.Polynomial.WeightedFirstWall`
 - `firstWall_weight_scaled_add` — `theorem` in `HC4.Polynomial.WeightedFirstWall`
 - `flatLevel_gradient_ratio_constant_of_purePivot` — `theorem` in `HC4.Polynomial.RankOneHessianRatioRigidity`
@@ -424,20 +436,12 @@ Distinct declaration spellings indexed: **1594**.
 - `flatLevel_tangent_pivot_deriv_zero` — `theorem` in `HC4.Polynomial.RankOneHessianRatioRigidity`
 - `fourVariableLinearPart` — `def` in `HC4.Newton.PositiveWeightTriangularEvaluation`
 - `fractionKernel_adjugate_numerator_identity` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleDeterminant`
-- `g` — `abbrev` in `HC4.Backport.RatFuncLuroth`
-- `generator` — `def` in `HC4.Backport.RatFuncLuroth`
-- `generatorIndex` — `def` in `HC4.Backport.RatFuncLuroth`
-- `generator_denom_dvd_c_num` — `lemma` in `HC4.Backport.RatFuncLuroth`
-- `generator_eq_coeff` — `lemma` in `HC4.Backport.RatFuncLuroth`
-- `generator_eq_zero` — `lemma` in `HC4.Backport.RatFuncLuroth`
-- `generator_mem` — `lemma` in `HC4.Backport.RatFuncLuroth`
-- `generator_ne_C` — `lemma` in `HC4.Backport.RatFuncLuroth`
-- `generator_ne_zero` — `lemma` in `HC4.Backport.RatFuncLuroth`
-- `generator_spec` — `lemma` in `HC4.Backport.RatFuncLuroth`
 - `globalWeightOptimum_atMostOne_highWeight` — `theorem` in `HC4.Polynomial.WeightedExtremalPartner`
 - `globalWeightOptimum_no_constantHessianKernel` — `theorem` in `HC4.Polynomial.WeightedExtremalKernel`
+- `globalWeightOptimum_no_constantHessianKernel_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_no_constant_isotropicPlane` — `theorem` in `HC4.Polynomial.WeightedExtremalIsotropicPlane`
 - `globalWeightOptimum_no_constant_partial` — `theorem` in `HC4.Polynomial.WeightedExtremalKernel`
+- `globalWeightOptimum_no_constant_partial_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_no_improvingSlope` — `theorem` in `HC4.Polynomial.WeightedExtremalObstruction`
 - `globalWeightOptimum_no_jointlyAffine_support` — `theorem` in `HC4.Polynomial.WeightedExtremalAffinePlane`
 - `globalWeightOptimum_no_missing_coordinate` — `theorem` in `HC4.Polynomial.WeightedExtremalObstruction`
@@ -445,39 +449,66 @@ Distinct declaration spellings indexed: **1594**.
 - `globalWeightOptimum_no_zero_principalPlane` — `theorem` in `HC4.Polynomial.WeightedExtremalAffinePlane`
 - `globalWeightOptimum_not_rankAtMostOne` — `theorem` in `HC4.Polynomial.RankOneHessianClosure`
 - `globalWeightOptimum_not_rankAtMostTwo` — `theorem` in `HC4.Polynomial.RankTwoGlobalClosure`
+- `globalWeightOptimum_not_rankAtMostTwo_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree` — `theorem` in `HC4.Polynomial.RankThreeExtremalReduction`
 - `globalWeightOptimum_rankThree_complementJacobian_ne_zero` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_complementJacobian_ne_zero_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
+- `globalWeightOptimum_rankThree_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_affineKernelLine` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_affineKernelLine_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_one_zero` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_one_zero_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_one_zero_distinct_weights` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_one_zero_distinct_weights_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_rankTwoVelocity_positiveWeight` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_rankTwoVelocity_positiveWeight_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_repeated_nonzero_weights` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_repeated_nonzero_weights_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_restrictedRankOne_positiveWeight` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_restrictedRankOne_positiveWeight_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_unique_active_max` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_unique_active_max_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_rankOne_regularActive_oriented` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_rankOne_regularActive_oriented_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_relativeWronskian` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_relativeWronskian_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_restricted_atMostOne_zero` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `globalWeightOptimum_rankThree_restricted_no_gain` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_restricted_no_gain_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_zeroRow_weight_gap` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_zeroRow_weight_gap_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_zeroWeight_impossible` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_zeroWeight_impossible_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
+- `globalWeightOptimum_rankThree_zeroWeight_zeroRow_splitRow` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `globalWeightOptimum_rankThree_zeroWeight_zeroRow_splitRow_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_zeroWeight_zeroRow_terminal` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `globalWeightOptimum_rankTwo_exists_principalPivot` — `theorem` in `HC4.Polynomial.RankTwoPrincipalPivot`
+- `globalWeightOptimum_rankTwo_exists_principalPivot_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_no_affineChart` — `theorem` in `HC4.Polynomial.RankTwoAffineClosure`
+- `globalWeightOptimum_rankTwo_no_affineChart_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_no_affineCoordinate` — `theorem` in `HC4.Polynomial.RankTwoAffineClosure`
+- `globalWeightOptimum_rankTwo_no_affineCoordinate_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_no_affineDirection` — `theorem` in `HC4.Polynomial.RankTwoAffineClosure`
+- `globalWeightOptimum_rankTwo_no_affineDirection_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_no_constantImage` — `theorem` in `HC4.Polynomial.RankTwoImageDirectionClosure`
+- `globalWeightOptimum_rankTwo_no_constantImage_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_no_constantPivotSolution` — `theorem` in `HC4.Polynomial.RankTwoPrincipalPivot`
+- `globalWeightOptimum_rankTwo_no_constantPivotSolution_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_no_coordinateImage_chart` — `theorem` in `HC4.Polynomial.RankTwoImageDirectionClosure`
+- `globalWeightOptimum_rankTwo_no_coordinateImage_chart_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_weight_le_half` — `theorem` in `HC4.Polynomial.RankTwoAffineClosure`
 - `gradientMonomialContributionAt` — `def` in `HC4.Newton.ExactCollisionFirstWall`
 - `gradientMonomialContributionAt_eq` — `theorem` in `HC4.Newton.ExactCollisionFirstWall`
 - `gradient_eq_imp_eq_of_nonnegativeWeight_zeroClock` — `theorem` in `HC4.Polynomial.NonnegativeWeightZeroClock`
+- `gradient_geometric_injective_of_splitRow_standard` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `gradient_injective_of_doubling_with_remainder` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `gradient_injective_of_nonnegativeWeight_zeroClock_of_JC2` — `theorem` in `HC4.Polynomial.NonnegativeTerminalAssembly`
 - `gradient_injective_of_oneZeroWeight_zeroClock` — `theorem` in `HC4.Polynomial.OneZeroWeightTerminal`
 - `gradient_injective_of_oneZero_capCoordinate_standard` — `theorem` in `HC4.Polynomial.WeightedExtremalSplitRow`
 - `gradient_injective_of_positiveWeight_zeroClock` — `theorem` in `HC4.Polynomial.PositiveWeightZeroClock`
 - `gradient_injective_of_splitRow` — `theorem` in `HC4.Polynomial.WeightedExtremalPartner`
 - `gradient_injective_of_splitRow_standard` — `theorem` in `HC4.Polynomial.WeightedExtremalSplitRow`
+- `gradient_injective_of_splitRow_standard_of_fibres` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `gradient_injective_of_twoZeroWeight_cap` — `theorem` in `HC4.Polynomial.TwoZeroWeightFullSource`
 - `gradient_linearCoeff_eq_hessian_origin` — `theorem` in `HC4.Polynomial.PositiveWeightZeroClock`
 - `graphNormal` — `def` in `HC4.Polynomial.RankTwoGraphDichotomy`
@@ -567,8 +598,6 @@ Distinct declaration spellings indexed: **1594**.
 - `integralWeightedDegree_standardOneZero` — `theorem` in `HC4.Newton.TerminalOneZeroSupport`
 - `integralWeightedDegree_standardTwoZero` — `theorem` in `HC4.Newton.TerminalTwoZeroSupport`
 - `integralWeightedHomogeneous_to_mathlib` — `theorem` in `HC4.Newton.TerminalPermutedGradient`
-- `irreducible_minpolyX` — `theorem` in `HC4.Backport.RatFuncIntermediateField`, `theorem` in `HC4.Backport.RatFuncIntermediateField`
-- `isAlgebraic_adjoin_simple_X` — `theorem` in `HC4.Backport.RatFuncIntermediateField`, `theorem` in `HC4.Backport.RatFuncIntermediateField`
 - `isHomogeneous_of_transverseEuler_eq_nsmul` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleFreeLinear`
 - `isHomogeneous_one_of_cubic_quartic_division` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleFreeLinear`
 - `isHomogeneous_one_of_transverseEuler_eq_self` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleFreeLinear`
@@ -580,6 +609,7 @@ Distinct declaration spellings indexed: **1594**.
 - `isWeightLT_prod_of_exists` — `theorem` in `HC4.Polynomial.TopProduct`
 - `isWeightLT_zero` — `theorem` in `HC4.Polynomial.WeightBounds`
 - `jc2_iff_hc4_explicit` — `theorem` in `HC4.FinalEquivalence`
+- `jc2_iff_hc4_explicit_arbitrary_field` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `jordanLineEval` — `def` in `HC4.Polynomial.RankThreeCubicJordanSquare`
 - `jordanLineEval_injective` — `theorem` in `HC4.Polynomial.RankThreeCubicJordanSquare`
 - `jordanVelocity` — `def` in `HC4.Polynomial.RankThreeCubicJordanSquare`
@@ -608,7 +638,7 @@ Distinct declaration spellings indexed: **1594**.
 - `longitudinalBorder_det` — `theorem` in `HC4.Polynomial.RankTwoCubicFibrePencils`
 - `longitudinalPolynomial_eval_map` — `theorem` in `HC4.Polynomial.RankThreeCubicLongitudinalPolynomialMap`
 - `longitudinal_principalCofactor_eq_transverseDet` — `theorem` in `HC4.Polynomial.RationalCharacteristicAdjugate`
-- `m` — `abbrev` in `HC4.Backport.RatFuncLuroth`
+- `map_weightedLinearSubstitution_ground` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `mathlibWeightedHomogeneous_to_integral` — `theorem` in `HC4.Newton.TerminalPermutedGradient`
 - `matrix4_det_ne_zero_exists_entry_ne_zero` — `theorem` in `HC4.Newton.TerminalQuadraticHessian`
 - `matrix4_det_ne_zero_exists_permutation_entries_ne_zero` — `theorem` in `HC4.Newton.TerminalWeightPermutation`
@@ -616,10 +646,6 @@ Distinct declaration spellings indexed: **1594**.
 - `matrix_pow_card_eq_zero_of_det_linear_eq_one` — `theorem` in `HC4.Polynomial.RankThreeCubicLinearTransport`
 - `mem_support_initialForm_iff` — `theorem` in `HC4.Polynomial.WeightedFixedSourceDescent`
 - `minimumPositiveWeight_support_is_linear` — `theorem` in `HC4.Newton.PositiveWeightTriangularSupport`
-- `minpolyX` — `abbrev` in `HC4.Backport.RatFuncIntermediateField`
-- `minpolyX_aeval_X` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
-- `minpolyX_eq_zero_iff` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
-- `minpolyX_map` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
 - `mvGradientAt` — `def` in `HC4.Newton.ExactCollisionFirstWall`
 - `mvGradientComponentAt` — `def` in `HC4.Newton.ExactCollisionFirstWall`
 - `mvGradientComponentAt_eq_sum_support` — `theorem` in `HC4.Newton.ExactCollisionFirstWall`
@@ -634,9 +660,6 @@ Distinct declaration spellings indexed: **1594**.
 - `mvHessianComponentAt` — `def` in `HC4.Newton.TerminalActualHessian`
 - `mvHessianComponentAt_eq_sum_support` — `theorem` in `HC4.Newton.TerminalActualHessian`
 - `mvHessianComponentAt_origin_ne_zero_quadraticCoeff` — `theorem` in `HC4.Newton.TerminalActualHessian`
-- `natDegree_denom_le_natDegree_minpolyX` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
-- `natDegree_minpolyX` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
-- `natDegree_num_le_natDegree_minpolyX` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
 - `nat_pair_sum_two_cases` — `theorem` in `HC4.Newton.RankOnePersistentPacket`
 - `nilpotent_shear_inverse_matrix` — `theorem` in `HC4.Polynomial.RankThreeCubicLinearSourcePullback`
 - `nilpotent_shear_inverse_mulVec` — `theorem` in `HC4.Polynomial.RankThreeCubicLinearSourcePullback`
@@ -691,6 +714,9 @@ Distinct declaration spellings indexed: **1594**.
 - `oneZero_support` — `theorem` in `HC4.Polynomial.OneZeroWeightTerminal`
 - `oneZero_weight_nonneg` — `theorem` in `HC4.Polynomial.OneZeroWeightTerminal`
 - `outerProduct_of_square_zero` — `theorem` in `HC4.Polynomial.RankThreeCubicNilpotentSquare`
+- `parameterFamilyEval` — `def` in `HC4.ArbitraryFieldInverse`
+- `parameter_family_geometric_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `parameter_slice_jacobian_isUnit` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `partialLegendrePencil` — `def` in `HC4.Polynomial.RankTwoCubicFibrePencils`
 - `partialLegendre_secondDifference` — `theorem` in `HC4.Polynomial.RankTwoCubicFibrePencils`
 - `pderiv_binaryDirectionalDeriv_first` — `theorem` in `HC4.Newton.CharZeroHessianKernelRigidity`
@@ -731,7 +757,11 @@ Distinct declaration spellings indexed: **1594**.
 - `poleMinimal_survivingSmithFace_zero_or_product_le_one` — `theorem` in `HC4.Newton.SmithFiniteBalanceClosure`
 - `poleMinimal_survivingSmithFace_zero_or_target_extremes` — `theorem` in `HC4.Newton.SmithFiniteBalanceClosure`
 - `polynomialDualJet` — `def` in `HC4.Polynomial.RankThreeCubicCharacteristics`
+- `polynomial_aeval_injective_of_derivation_one` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `polynomial_factor_eq_one` — `theorem` in `HC4.Polynomial.RankThreeCubicFibrePencils`
+- `polynomial_gradient_inverse_of_detOne_chart` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `polynomial_inverse_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `polynomial_inverse_of_geometric_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `polynomial_inverse_of_injective_eval` — `theorem` in `HC4.RationalInverseAudit`
 - `polynomial_inverse_of_reduced_coordinates` — `theorem` in `HC4.PolynomialInverseAudit`
 - `polynomial_sourceConstants_map_fraction` — `theorem` in `HC4.Polynomial.RankThreeCubicThirdDerivativeBasePolynomialTime`
@@ -765,7 +795,6 @@ Distinct declaration spellings indexed: **1594**.
 - `preterminal_rankOne_to_rankTwo_measure_drop_exact` — `theorem` in `HC4.Newton.MixedDepartureAdapter`
 - `preterminal_rankOne_to_rankTwo_repairProgress` — `theorem` in `HC4.Newton.MixedDepartureAdapter`
 - `preterminal_secondDerivative_zero` — `theorem` in `HC4.Newton.PreterminalFirstDeparture`
-- `primitive_product_lifts` — `theorem` in `HC4.Backport.RatFuncLuroth`
 - `principalCofactor_kernelLine_of_unitCoordinate` — `theorem` in `HC4.Polynomial.RankThreeCubicDetOnePrincipalCofactorKernelLine`
 - `principalCofactor_kernelVector_adjugate_proportional` — `theorem` in `HC4.Polynomial.RankThreeCubicPrincipalAdjugateDirection`
 - `principalCofactor_kernelVector_pivot_ne_zero` — `theorem` in `HC4.Polynomial.RankThreeCubicPrincipalKernelPivot`
@@ -773,6 +802,7 @@ Distinct declaration spellings indexed: **1594**.
 - `principalCofactor_kernel_zero_of_coordinate_zero` — `theorem` in `HC4.Polynomial.RankThreeCubicDetOnePrincipalCofactorKernelLine`
 - `prod_sub_prod_isWeightLT` — `theorem` in `HC4.Polynomial.TopProduct`
 - `project` — `def` in `HC4.Polynomial.RationalLinearProjection`
+- `projectInverseCoefficients` — `def` in `HC4.ArbitraryFieldInverse`
 - `project_iff` — `theorem` in `HC4.Polynomial.RationalLinearProjection`
 - `pureLeftAxis_of_axisDirectionalDeriv_eq_zero` — `theorem` in `HC4.Newton.AxisHomogeneousNormalForm`
 - `pureLeftAxis_of_leftPivot_b_eq_zero` — `theorem` in `HC4.Newton.RankTwoHomogeneousPacketClassification`
@@ -783,8 +813,6 @@ Distinct declaration spellings indexed: **1594**.
 - `pureRightAxis_of_pderiv_first_eq_zero_of_exactDegree` — `theorem` in `HC4.Newton.AxisHomogeneousNormalForm`
 - `pureRightAxis_of_rightAxisPivotKernel` — `theorem` in `HC4.Newton.RankTwoHomogeneousPacketClassification`
 - `pureRightAxis_support_shape` — `theorem` in `HC4.Newton.AxisHomogeneousNormalForm`
-- `q` — `abbrev` in `HC4.Backport.RatFuncLuroth`
-- `q_ne_zero` — `lemma` in `HC4.Backport.RatFuncLuroth`
 - `quadratic` — `def` in `HC4.Newton.BinaryPivotGeometry`
 - `quadraticExponent` — `def` in `HC4.Newton.TerminalConformalWeight`
 - `quadraticFamilyEval` — `def` in `HC4.Polynomial.RankThreeCubicPoleResidue`
@@ -978,11 +1006,13 @@ Distinct declaration spellings indexed: **1594**.
 - `rankThree_activePivot_zero_restrictedMinors` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_affine_X_partial` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_affine_det` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `rankThree_affine_det_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `rankThree_affine_hessian` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_affine_partial` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_affine_relative` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_borderedRankOne_det_zero` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_clearedPhase_normalize_impossible` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `rankThree_clearedPhase_normalize_impossible_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `rankThree_coeff_jet` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_complement_cube_zero` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_complement_det_one` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
@@ -1036,6 +1066,7 @@ Distinct declaration spellings indexed: **1594**.
 - `rankThree_relativeJet_slope` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_relativePhase_clearDenominators` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_relativePhase_no_affineRelation` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `rankThree_relativePhase_no_affineRelation_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `rankThree_relativePolynomial_eval_congr` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_relativePolynomial_slope` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_relativePower_clear` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
@@ -1063,6 +1094,7 @@ Distinct declaration spellings indexed: **1594**.
 - `rankThree_zeroRow_rankTwo_principalCofactor_zero` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_zeroSlope_pow` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_zeroWeight_degreeTwo_impossible` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `rankThree_zeroWeight_degreeTwo_impossible_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `rankThree_zeroWeight_gradient_ratios` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_zeroWeight_relativePower_frontier` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankTwoGraphNumerator` — `def` in `HC4.Polynomial.RankTwoKernelGraph`
@@ -1264,10 +1296,27 @@ Distinct declaration spellings indexed: **1594**.
 - `rational_scalar_feasible_iff` — `theorem` in `HC4.Polynomial.RationalLinearProjection`
 - `reduced_coordinates_of_injective_eval` — `theorem` in `HC4.RationalInverseAudit`
 - `reduced_denominator_dvd_hessianDet` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleReducedDenominator`
+- `referenceHC4_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceHC4_iff_hessianFour_injective` — `theorem` in `HC4.FinalEquivalence`
+- `referenceHC4_of_algebraicClosure_referenceJC2` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceHC4_of_extension_referenceJC2` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceHC4_of_referenceJC2_arbitrary_field` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_constDet_HC4_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_detOne_HC4_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_doubling_with_remainder_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_iff_planarJC2` — `theorem` in `HC4.FinalEquivalence`
 - `referenceJC2_iff_referenceHC4` — `theorem` in `HC4.FinalEquivalence`
+- `referenceJC2_iff_referenceHC4_arbitrary_field` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_nonnegativeWeight_zeroClock_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_of_referenceHC4_infinite` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_splitRow_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_splitRow_standard_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_twoZeroWeight_cap_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC_geometric_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC_iff_deepmind_function_equalities` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJacobian` — `def` in `HC4.StatementAudit`
+- `referenceJacobian_det_map` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceSlice` — `def` in `HC4.Polynomial.RankThreeCubicLinearTransport`
 - `referenceSlice_fractionEvaluation` — `theorem` in `HC4.Polynomial.RankThreeCubicSourceFractionKernel`
 - `referenceSlice_isHomogeneous_of_transverseWeight` — `theorem` in `HC4.Polynomial.RankThreeCubicSourceDegrees`
@@ -1381,6 +1430,7 @@ Distinct declaration spellings indexed: **1594**.
 - `splitRowSlice_eval` — `theorem` in `HC4.Polynomial.WeightedExtremalSplitRow`
 - `splitRowSlice_pderiv_one` — `theorem` in `HC4.Polynomial.WeightedExtremalSplitRow`
 - `splitRowSlice_pderiv_zero` — `theorem` in `HC4.Polynomial.WeightedExtremalSplitRow`
+- `splitRow_standard_cross_unit` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `squareFibreAffinePencil` — `def` in `HC4.Polynomial.RankThreeCubicFibrePencils`
 - `squareFibreAffine_firstDifference_zeroOther` — `theorem` in `HC4.Polynomial.RankThreeCubicFibrePencils`
 - `squareFibreAffine_secondDifference` — `theorem` in `HC4.Polynomial.RankThreeCubicFibrePencils`
@@ -1479,14 +1529,19 @@ Distinct declaration spellings indexed: **1594**.
 - `straightenedFibre_firstDifference` — `theorem` in `HC4.Polynomial.RankTwoCubicFibrePencils`
 - `strictRepairChain_measure_bound` — `theorem` in `HC4.Newton.FiniteRepairTermination`
 - `strictRepairChain_step_bound` — `theorem` in `HC4.Newton.FiniteRepairTermination`
+- `structural_rankThree_no_rankTwoVelocity_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_no_rankTwoVelocity_of_noSplit_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
+- `structural_rankThree_no_rankTwoVelocity_zeroWeight_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_no_rankTwoVelocity_zeroWeight_of_noSplit_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
+- `structural_rankThree_no_regularActive_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_no_regularActive_of_noSplit_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
+- `structural_rankThree_rankOne_frontier_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_rankOne_frontier_of_noSplit_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
+- `structural_rankThree_zeroWeight_relative_frontier_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_zeroWeight_relative_frontier_of_noSplit_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `sub_initialForm_isWeightLT` — `theorem` in `HC4.Polynomial.WeightBounds`
 - `support_subset_degreeExponentEnvelope` — `theorem` in `HC4.Polynomial.WeightedLinearOrbit`
 - `survivingSmithFace_separator_positive_of_product_gt_one` — `theorem` in `HC4.Newton.SmithFiniteBalanceClosure`
-- `swap_coeff_coeff` — `theorem` in `HC4.Backport.RatFuncLuroth`
-- `swap_const` — `theorem` in `HC4.Backport.RatFuncLuroth`
-- `swap_const_const` — `theorem` in `HC4.Backport.RatFuncLuroth`
-- `swap_map_const` — `theorem` in `HC4.Backport.RatFuncLuroth`
-- `swap_twice` — `theorem` in `HC4.Backport.RatFuncLuroth`
 - `symmetricFour_fullAdjugate_zero_of_transverseKernel_pivot` — `theorem` in `HC4.Polynomial.RankThreeCubicDetOneFullAdjugateKernelRankTwo`
 - `symmetric_affinePencil_eq_zero_of_coefficientRecurrence` — `theorem` in `HC4.Polynomial.RationalCharacteristicSymmetricPencil`
 - `symmetric_affinePencil_eq_zero_of_independent_polynomialKernel` — `theorem` in `HC4.Polynomial.RationalCharacteristicSymmetricPencil`
@@ -1534,8 +1589,6 @@ Distinct declaration spellings indexed: **1594**.
 - `totalDegree_pderiv_lt_of_totalDegree_pos` — `theorem` in `HC4.Polynomial.RankThreeCubicSquarefreePoleFinal`
 - `trace_degree_sum_lt` — `theorem` in `HC4.Polynomial.RationalCharacteristicRankOneTraceLift`
 - `trace_pderiv_mul_C_degree_lt` — `theorem` in `HC4.Polynomial.RationalCharacteristicRankOneTraceLift`
-- `transcendental_generator` — `lemma` in `HC4.Backport.RatFuncLuroth`
-- `transcendental_of_ne_C` — `theorem` in `HC4.Backport.RatFuncIntermediateField`
 - `transverseCubicNatWeight` — `def` in `HC4.Polynomial.RankThreeCubicSourceDegrees`
 - `transverseCubicNatWeight_cast` — `theorem` in `HC4.Polynomial.RankThreeCubicSourceDegrees`
 - `transverseCubicWeight` — `def` in `HC4.Polynomial.RankThreeCubicCharacteristics`
@@ -1579,6 +1632,7 @@ Distinct declaration spellings indexed: **1594**.
 - `twoZero_weight_formula` — `theorem` in `HC4.Polynomial.TwoZeroWeightFullSource`
 - `two_by_two_kernel_zero_of_det_ne_zero` — `theorem` in `HC4.Polynomial.RankThreeCubicPrincipalKernelPivot`
 - `uniqueGradientContributor_impossible` — `theorem` in `HC4.Newton.ExactCollisionFirstWall`
+- `universally_referenceJC2_iff_referenceHC4` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `vecMul_injective_of_det_ne_zero` — `theorem` in `HC4.PlanarDoublingInjectivity`
 - `wall_adjugate_annihilator_topBlock` — `theorem` in `HC4.Polynomial.WeightedWallAnnihilator`
 - `wall_det_isWeightLE` — `theorem` in `HC4.Polynomial.WeightedWallAnnihilator`
@@ -1587,7 +1641,9 @@ Distinct declaration spellings indexed: **1594**.
 - `wall_weightLE_sum` — `theorem` in `HC4.Polynomial.WeightedWallAnnihilator`
 - `weightBoundRow` — `def` in `HC4.Polynomial.WeightedGlobalOptimum`
 - `weightCap_coordinate_le` — `theorem` in `HC4.Polynomial.WeightedExtremalPartner`
+- `weightCap_coordinate_le_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `weightCap_exists_partner` — `theorem` in `HC4.Polynomial.WeightedExtremalPartner`
+- `weightCap_exists_partner_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `weightNonnegRow` — `def` in `HC4.Polynomial.WeightedGlobalOptimum`
 - `weightOptimizationRows` — `def` in `HC4.Polynomial.WeightedGlobalOptimum`
 - `weightOptimizationRows_iff` — `theorem` in `HC4.Polynomial.WeightedGlobalOptimum`
@@ -1622,5 +1678,6 @@ Distinct declaration spellings indexed: **1594**.
 - `weightedSingularHessian_exists_block_annihilator` — `theorem` in `HC4.Polynomial.WeightedSingularHessianAnnihilator`
 - `weighted_adjugate_annihilator_block` — `theorem` in `HC4.Polynomial.WeightedSingularHessianAnnihilator`
 - `zeroClock_has_complementWeightPermutation` — `theorem` in `HC4.Polynomial.NonnegativeTerminalAssembly`
+- `zeroClock_has_complementWeightPermutation_nonzero` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `zeroGradeFaceExponent_is_yz_of_not_wLinear` — `theorem` in `HC4.Newton.SmithFiniteBalanceClosure`
 - `zero_satisfiesDirectionalRecurrence` — `theorem` in `HC4.Newton.FiniteDirectionalRecurrence`
