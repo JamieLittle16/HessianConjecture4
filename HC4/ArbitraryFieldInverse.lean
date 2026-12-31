@@ -1381,6 +1381,13 @@ theorem parameter_slice_jacobian_isUnit
   rw [hm, Matrix.det_transpose, ← E.toRingHom.map_det]
   exact hJ.map E.toRingHom
 
+/-- Evaluation of a polynomial family at a specified parameter and input.
+A named map keeps the same evaluator throughout the specialization proof. -/
+def parameterFamilyEval {K L : Type*} [Field K] [Field L] [Algebra K L]
+    {n : ℕ} (F : Fin n → MvPolynomial (Option (Fin n)) K) (t : L)
+    (x : Fin n → L) : Fin n → L :=
+  fun i => aeval (fun j => j.elim t x) (F i)
+
 set_option maxHeartbeats 8000000 in
 /-- Ground-field JC implies that every fibre, including at a parameter
 in an arbitrary extension field, of a polynomial family with unit
@@ -1393,9 +1400,9 @@ theorem parameter_family_geometric_injective
     (F : Fin n → MvPolynomial (Option (Fin n)) K)
     (hJ : IsUnit (Matrix.of (fun i j : Fin n => pderiv (some j) (F i))).det)
     (t : L) :
-    Function.Injective (fun x : Fin n → L => fun i =>
-      aeval (fun i => i.elim t x) (F i)) := by
+    Function.Injective (parameterFamilyEval F t) := by
   classical
+  unfold parameterFamilyEval
   intro u v huv
   by_contra hne
   have hk : ∃ k : Fin n, u k ≠ v k := by
@@ -1816,10 +1823,11 @@ theorem gradient_geometric_injective_of_splitRow_standard
       fin_cases i <;> simp [l, E]
     exact AlgHom.congr_fun he f
   have hevalF (c : L) (x : Fin 2 → L) :
-      (fun i => aeval (fun i => i.elim c x) (F i)) =
+      parameterFamilyEval F c x =
         HC4.planarPolynomialMapEval
           (![splitRowSlice c (pderiv 1 Q), splitRowSlice c (pderiv 2 Q)] :
             HC4.PlanarPolynomialMap (L)) x := by
+    unfold parameterFamilyEval
     funext i
     fin_cases i
     · change aeval (fun i => i.elim c x) (E (pderiv 1 P)) =
@@ -1831,10 +1839,8 @@ theorem gradient_geometric_injective_of_splitRow_standard
   have hQ : Function.Injective (mvGradientMap Q) := by
     apply gradient_injective_of_splitRow_standard_of_fibres Q (e a) haL hrowL hAL
     intro c x y hxy
-    have hfam : Function.Injective (fun z : Fin 2 → L => fun i =>
-        aeval (fun i => i.elim c z) (F i)) := by
-      exact @parameter_family_geometric_injective K L ‹Field K› ‹CharZero K›
-        ‹Field L› ‹Algebra K L› 2 hJC F hJ c
+    have hfam : Function.Injective (parameterFamilyEval F c) :=
+      parameter_family_geometric_injective (K := K) (L := L) hJC F hJ c
     exact hfam ((hevalF c x).trans (hxy.trans (hevalF c y).symm))
   exact hQ
 
