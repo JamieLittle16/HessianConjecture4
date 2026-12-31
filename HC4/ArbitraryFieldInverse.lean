@@ -9,12 +9,12 @@ public import Mathlib.Algebra.MvPolynomial.Derivation
 meta import Lean.Util.CollectAxioms
 
 /-!
-# Experimental arbitrary-field polynomial-inverse bridge
+# Arbitrary-field polynomial-inverse equivalence
 
-First step: the reverse implication does not need algebraic closure.
-Recover a planar polynomial inverse by restricting the inverse of the
-doubling gradient to the zero-output fibre. This is separate from the
-existing verified endpoints.
+The reverse implication uses planar doubling. The forward implication
+uses the generalized nonzero-constant structural classification, ground-field
+planar inverses, geometric injectivity, and coefficient descent. The final
+public statement assumes JC2 only over the same characteristic-zero field.
 -/
 
 @[expose] public section
@@ -2116,18 +2116,60 @@ theorem referenceJC2_iff_referenceHC4_arbitrary_field
     {K : Type*} [Field K] [CharZero K] : ReferenceJC K 2 ↔ ReferenceHC4 K :=
   ⟨referenceHC4_of_referenceJC2_arbitrary_field, referenceJC2_of_referenceHC4_infinite⟩
 
+
+/-- The pinned DeepMind RegularFunction.comp convention is bind₁ applied
+coordinatewise. This independently expands its function equalities,
+rather than importing an open conjecture declaration. -/
+theorem referenceJC_iff_deepmind_function_equalities
+    {K : Type*} [Field K] (n : ℕ) :
+    ReferenceJC K n ↔
+      (∀ F : Fin n → MvPolynomial (Fin n) K,
+        IsUnit (Matrix.of (fun i j : Fin n => pderiv i (F j))).det →
+        ∃ G : Fin n → MvPolynomial (Fin n) K,
+          (fun i => bind₁ G (F i)) = X ∧
+          (fun i => bind₁ F (G i)) = X) := by
+  constructor
+  · intro h F hu
+    obtain ⟨G, hGF, hFG⟩ := h F hu
+    exact ⟨G, funext hGF, funext hFG⟩
+  · intro h F hu
+    obtain ⟨G, hGF, hFG⟩ := h F hu
+    exact ⟨G, congrFun hGF, congrFun hFG⟩
+
+/-- Fully expanded public theorem over the same characteristic-zero field.
+Both sides quantify arbitrary polynomials, unit determinants and two
+polynomial substitution identities; no algebraic closure is assumed. -/
+theorem jc2_iff_hc4_explicit_arbitrary_field
+    {K : Type*} [Field K] [CharZero K] :
+    (∀ F : Fin 2 → MvPolynomial (Fin 2) K,
+      IsUnit (Matrix.of (fun i j : Fin 2 => pderiv i (F j))).det →
+      ∃ G : Fin 2 → MvPolynomial (Fin 2) K,
+        (∀ i, bind₁ G (F i) = X i) ∧
+        (∀ i, bind₁ F (G i) = X i)) ↔
+    (∀ P : MvPolynomial (Fin 4) K,
+      IsUnit (Matrix.of (fun i j : Fin 4 => pderiv j (pderiv i P))).det →
+      ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
+        (∀ i, bind₁ G (pderiv i P) = X i) ∧
+        (∀ i, bind₁ (fun j => pderiv j P) (G i) = X i)) :=
+  referenceJC2_iff_referenceHC4_arbitrary_field
+
+
 end
 end HC4.StatementAudit
 
 #print axioms HC4.StatementAudit.referenceJC2_constDet_HC4_inverse
 #print axioms HC4.StatementAudit.referenceHC4_of_referenceJC2_arbitrary_field
 #print axioms HC4.StatementAudit.referenceJC2_iff_referenceHC4_arbitrary_field
+#print axioms HC4.StatementAudit.referenceJC_iff_deepmind_function_equalities
+#print axioms HC4.StatementAudit.jc2_iff_hc4_explicit_arbitrary_field
 
 run_cmd do
   let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
   for decl in [``HC4.StatementAudit.referenceJC2_constDet_HC4_inverse,
       ``HC4.StatementAudit.referenceHC4_of_referenceJC2_arbitrary_field,
-      ``HC4.StatementAudit.referenceJC2_iff_referenceHC4_arbitrary_field] do
+      ``HC4.StatementAudit.referenceJC2_iff_referenceHC4_arbitrary_field,
+      ``HC4.StatementAudit.referenceJC_iff_deepmind_function_equalities,
+      ``HC4.StatementAudit.jc2_iff_hc4_explicit_arbitrary_field] do
     for dep in (← Lean.collectAxioms decl) do
       unless allowed.contains dep do
         throwError "Unexpected logical dependency {dep} in {decl}"

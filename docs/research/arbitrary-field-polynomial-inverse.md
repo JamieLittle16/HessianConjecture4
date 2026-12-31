@@ -200,3 +200,36 @@ The verified endpoints are `referenceJC2_constDet_HC4_inverse`,
 `referenceJC2_iff_referenceHC4_arbitrary_field`. Only the last is the desired
 pointwise equivalence of the full polynomial-inverse predicates. All
 new declarations have explicit transitive axiom allowlists. Lean CI run 53005644003 built the module successfully and audited all 37 structural lemmas and the three final endpoints. The final equivalence depends only on propext, Classical.choice and Quot.sound. The result is conditional equivalence, not an unconditional proof of either conjecture.
+
+
+## Release statement audit (31 December 2026)
+
+* The reference JC predicate is exactly the pinned DeepMind
+  `JacobianConjectureProp K (Fin 2)` after expanding
+  `RegularFunction`, `Jacobian`, `comp` and `id`.
+  The two function equalities are equivalent to the two coordinatewise
+  substitution equations by function extensionality. The new theorem
+  `referenceJC_iff_deepmind_function_equalities` checks this independent
+  spelling without importing the upstream open conjecture.
+  The same dimension-two statement is present on upstream main as checked
+  today.
+* `ReferenceHC4 K` quantifies every four-variable formal polynomial
+  with unit Hessian determinant; the Hessian is the transpose of the
+  reference Jacobian of the gradient. Its determinant is unchanged.
+  `MvPolynomial.isUnit_iff_eq_C_of_isReduced` makes the unit condition
+  equivalent to a nonzero constant over every field.
+* The full inverse statements quantify both compositions over K. No
+  degree, support-pattern, determinant-one, or closure hypothesis appears
+  in the public theorem. Characteristic zero implies the infinitude
+  needed by the reverse and specialization arguments. The separate
+  determinant-one point-injectivity theorem is unchanged.
+* Both Challenge and Solution expose the strengthened theorem under the
+  original Comparator declaration name. Challenge imports only Mathlib
+  and contains intentional proof holes; Solution does not import it and
+  audits the transitive axiom dependencies of both advertised theorems.
+* The old Palomar version remains immutable. The new statement is a
+  candidate version 2 until independently verified and registered.
+
+This is a formal statement and dependency audit, not external mathematical
+peer review or a claim of unconditional JC2/HC4. The December manuscript
+extension is an uncompiled review draft.

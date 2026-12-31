@@ -7,7 +7,7 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1652**.
+Distinct declaration spellings indexed: **1654**.
 
 ## Repeated declaration spellings
 
@@ -609,6 +609,7 @@ Distinct declaration spellings indexed: **1652**.
 - `isWeightLT_prod_of_exists` — `theorem` in `HC4.Polynomial.TopProduct`
 - `isWeightLT_zero` — `theorem` in `HC4.Polynomial.WeightBounds`
 - `jc2_iff_hc4_explicit` — `theorem` in `HC4.FinalEquivalence`
+- `jc2_iff_hc4_explicit_arbitrary_field` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `jordanLineEval` — `def` in `HC4.Polynomial.RankThreeCubicJordanSquare`
 - `jordanLineEval_injective` — `theorem` in `HC4.Polynomial.RankThreeCubicJordanSquare`
 - `jordanVelocity` — `def` in `HC4.Polynomial.RankThreeCubicJordanSquare`
@@ -1313,6 +1314,7 @@ Distinct declaration spellings indexed: **1652**.
 - `referenceJC2_twoZeroWeight_cap_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC_descends` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC_geometric_injective` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC_iff_deepmind_function_equalities` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJacobian` — `def` in `HC4.StatementAudit`
 - `referenceJacobian_det_map` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceSlice` — `def` in `HC4.Polynomial.RankThreeCubicLinearTransport`

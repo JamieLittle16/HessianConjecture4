@@ -42,6 +42,11 @@ jobs:
       - name: Audit the full polynomial-inverse equivalence
         run: lake env lean HC4/FinalEquivalence.lean
 
+      - name: Audit the same-field equivalence and Palomar solution
+        run: |
+          lake build Challenge Solution
+          lake env lean Solution.lean
+
       - name: Check that the negative control is rejected
         run: |
           printf '%s\n' 'import HC4' 'example : (0 : Nat) = 1 := by rfl' > ReproductionNegativeControl.lean

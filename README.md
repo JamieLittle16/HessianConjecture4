@@ -8,23 +8,23 @@ A Lean 4 formalisation of the equivalence of the planar Jacobian conjecture and 
 
 **[PALOMAR-2026-11-26-000066, version 1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000066&version=1)** — registered 26 November 2026.
 
-The two explicit equivalence statements in [Challenge.lean](Challenge.lean) and [Solution.lean](Solution.lean) passed local Palomar Comparator verification on Lean 4.35.0. Lean's default kernel, NanoDa and con-ron all accepted the solution; con-ron reported verification of 40,457 declarations. The [submission-preparation snapshot](https://github.com/JamieLittle16/HessianConjecture4/tree/6b9526a446b4f2998307fb8d211436ccfbf723e3) preserves the exact source used for that reported local check. Consult the registry entry for the authoritative registered revision and verification record.
+The version 1 statements in [the preserved submission snapshot](https://github.com/JamieLittle16/HessianConjecture4/tree/6b9526a446b4f2998307fb8d211436ccfbf723e3) passed local Palomar Comparator verification on Lean 4.35.0. Version 1 records the earlier algebraically closed polynomial-inverse statement; the stronger same-field statement below is a new result intended for a versioned submission, not yet a registered Comparator result. Lean's default kernel, NanoDa and con-ron all accepted the solution; con-ron reported verification of 40,457 declarations. The [submission-preparation snapshot](https://github.com/JamieLittle16/HessianConjecture4/tree/6b9526a446b4f2998307fb8d211436ccfbf723e3) preserves the exact source used for that reported local check. Consult the registry entry for the authoritative registered revision and verification record.
 
 Registration records machine-checked mathematical statements; it is not journal peer review or a claim that either conjecture is solved unconditionally.
 
 ## Verified polynomial-inverse equivalence
 
-For every algebraically closed field K of characteristic zero, JC2(K) is equivalent to HC4(K): both conjectures assert that the relevant polynomial maps with nonzero constant Jacobian determinant possess a two-sided polynomial inverse. On the Hessian side the maps are formal gradients of arbitrary four-variable polynomials.
+For every field K of characteristic zero, JC2(K) is equivalent to HC4(K): both conjectures assert that the relevant polynomial maps with nonzero constant Jacobian determinant possess a two-sided polynomial inverse. On the Hessian side the maps are formal gradients of arbitrary four-variable polynomials.
 
 ```lean
-theorem HC4.StatementAudit.referenceJC2_iff_referenceHC4
-    {K : Type*} [Field K] [CharZero K] [IsAlgClosed K] :
+theorem HC4.StatementAudit.referenceJC2_iff_referenceHC4_arbitrary_field
+    {K : Type*} [Field K] [CharZero K] :
     HC4.StatementAudit.ReferenceJC K 2 ↔ HC4.StatementAudit.ReferenceHC4 K
 ```
 
-See [FinalEquivalence.lean](HC4/FinalEquivalence.lean) for `HC4.StatementAudit.jc2_iff_hc4_explicit`, which expands both predicates directly using partial derivatives, matrix determinants, and polynomial substitution. The maintainer reported successful local verification on 26 November 2026 of this module (introduced in [`7fdbfcea`](https://github.com/JamieLittle16/HessianConjecture4/commit/7fdbfceae27addbf28928668678c62e18fc0fce8)), with all five printed declarations depending only on `[propext, Classical.choice, Quot.sound]`. Independent fresh-checkout reproduction of the final equivalence [passed](https://github.com/JamieLittle16/HessianConjecture4/actions/runs/45855370863) on 26 November 2026 (8358 jobs, 55m 4s, commit `1377de42`), including the final axiom audit and rejection of a false equality. No existing Lean proof source changed between that checkpoint and the manuscript checkpoint. The later standalone rigidity extraction was verified locally, not by this run.
+See [ArbitraryFieldInverse.lean](HC4/ArbitraryFieldInverse.lean) for `HC4.StatementAudit.jc2_iff_hc4_explicit_arbitrary_field`, which expands both predicates directly using partial derivatives, matrix determinants, and polynomial substitution. The strengthened proof passed [Lean CI and transitive axiom audit](https://github.com/JamieLittle16/HessianConjecture4/actions/runs/53006326407) on 31 December 2026. The earlier algebraically closed result remains available in [FinalEquivalence.lean](HC4/FinalEquivalence.lean). The maintainer reported successful local verification on 26 November 2026 of this module (introduced in [`7fdbfcea`](https://github.com/JamieLittle16/HessianConjecture4/commit/7fdbfceae27addbf28928668678c62e18fc0fce8)), with all five printed declarations depending only on `[propext, Classical.choice, Quot.sound]`. Independent fresh-checkout reproduction of the final equivalence [passed](https://github.com/JamieLittle16/HessianConjecture4/actions/runs/45855370863) on 26 November 2026 (8358 jobs, 55m 4s, commit `1377de42`), including the final axiom audit and rejection of a false equality. No existing Lean proof source changed between that checkpoint and the manuscript checkpoint. The later standalone rigidity extraction was verified locally, not by this run.
 
-The planar statement follows the polynomial inverse conventions of Google DeepMind's [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/a88aee564684360292318c61b9b8e27febef2ae0/FormalConjectures/Wikipedia/JacobianConjecture.lean), with its composition equations expanded in [StatementAudit.lean](HC4/StatementAudit.lean). No open conjecture declaration from that project is imported. [PolynomialInverseAudit.lean](HC4/PolynomialInverseAudit.lean) and [RationalInverseAudit.lean](HC4/RationalInverseAudit.lean) prove the generic polynomial-inverse bridge using Mathlib's Nullstellensatz, Ax–Grothendieck and separable degree.
+The planar statement follows the polynomial inverse conventions of Google DeepMind's [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/a88aee564684360292318c61b9b8e27febef2ae0/FormalConjectures/Wikipedia/JacobianConjecture.lean), with its composition equations expanded in [StatementAudit.lean](HC4/StatementAudit.lean). The new `referenceJC_iff_deepmind_function_equalities` proves equivalence with the pinned upstream function-equality formulation by function extensionality; the same dimension-two statement is present on upstream main as checked on 31 December 2026. No open conjecture declaration from that project is imported. [PolynomialInverseAudit.lean](HC4/PolynomialInverseAudit.lean) and [RationalInverseAudit.lean](HC4/RationalInverseAudit.lean) prove the generic polynomial-inverse bridge using Mathlib's Nullstellensatz, Ax–Grothendieck and separable degree.
 
 Neither JC2 nor HC4 is proved unconditionally.
 
@@ -45,7 +45,7 @@ The declaration lives in [RankThreeOneVariableKernel.lean](HC4/Polynomial/RankTh
 
 Maintainer verification, 26 November 2026, at [`38e58bf4`](https://github.com/JamieLittle16/HessianConjecture4/commit/38e58bf49cbd91ce9ae2d4e18b7d64e33fe02c8c): full `lake build` completed (9051 jobs); `lake env lean HC4/Audit.lean` passed with final transitive axioms `[propext, Classical.choice, Quot.sound]`. No `sorryAx` or additional axioms in the final theorem.
 
-**Scope:** this stronger same-field injectivity implication needs no algebraic-closure hypothesis. The polynomial-inverse equivalence above is stated over algebraically closed characteristic-zero fields. See the attribution below and the preliminary proof and contribution audit; detailed mathematical priority analysis remains outstanding.
+**Scope:** the determinant-one injectivity equivalence is a separate historical result; the full polynomial-inverse equivalence now also needs no algebraic-closure hypothesis, and works for any nonzero constant Hessian determinant. It does not claim that injectivity on rational points alone yields polynomial inversion over every field. See the attribution below and the preliminary proof and contribution audit; detailed mathematical priority analysis remains outstanding.
 
 ## Standalone rational rigidity theorem
 
@@ -54,6 +54,8 @@ The project also proves a source-independent algebraic version of Tang's Theorem
 The declaration [`rationalMap_affinePlane`](HC4/Polynomial/RationalMapAffinePlane.lean) passed the maintainer's targeted build (8317 jobs, 26 November 2026, [9e548ccb](https://github.com/JamieLittle16/HessianConjecture4/commit/9e548ccbd91920cb7f49ba40c2bf93e11e996b14)); its transitive axioms are exactly `[propext, Classical.choice, Quot.sound]`. The [mathematical exposition (LaTeX)](docs/research/rational-affine-plane-rigidity.tex) explains all ranks, including the polynomial transport argument replacing the rank-two geometric classification. The new endpoint is separate from the original equivalence proof.
 
 ## Consolidated manuscript (review draft)
+
+The December extension is described in the [same-field proof note](docs/research/arbitrary-field-polynomial-inverse.md). The older sections of the manuscript describe the original algebraically closed theorem; the new extension is distinguished from that route.
 
 The [unified LaTeX manuscript](docs/research/hc4-jc2-manuscript.tex) consolidates the mathematical notes, including the anchored characteristic construction, rank exclusions, signed-wall contradiction, reverse doubling implication and polynomial-inverse bridge. See its [review record](docs/research/MANUSCRIPT_REVIEW.md) for formal interface checks and outstanding validation. The author-identified manuscript compiled successfully in two passes on 26 November 2026 (19 pages); external mathematical review remains pending.
 
@@ -65,11 +67,11 @@ The [companion LaTeX note](docs/research/global-extremal-weight.tex) explains at
 
 The final weighted proof was substantially informed by Qiyue Tang, *[Equivalence of the Four-Variable Hessian and Planar Jacobian Conjectures](https://hexagonmath.org/2611.00156v2)*, Hexagon preprint 2611.00156v2 (2026), CC BY 4.0. Tang's preprint presents the equivalence over the complex numbers (Theorem 1.1). In particular, we adapted the Wronskian/Taylor coordinate normalization and signed first-wall obstruction in Lemma 3.3 (pp. 17–18), as well as drawing on the broader weighted leading-form strategy.
 
-The project predates this preprint, but its earlier investigations and the completed proof should not be conflated with an independent discovery of the final implication. The contribution documented here is a Lean 4 formalisation and algebraic adaptation, including the precise same-field injectivity statement over arbitrary characteristic-zero fields. The final Lean proof does not assume Tang's theorem as an axiom. The [proof and contribution audit](docs/PROOF_AND_CONTRIBUTION_AUDIT.md) records the mathematical route, actual declaration dependency graph statistics, dated source provenance, and a preliminary comparison with Tang. A full literature and lemma-level novelty review remains outstanding.
+The project predates this preprint, but its earlier investigations and the completed proof should not be conflated with an independent discovery of the final implication. The contribution documented here is a Lean 4 formalisation and algebraic adaptation, including the precise same-field injectivity statement and the stronger same-field polynomial-inverse equivalence over arbitrary characteristic-zero fields. The final Lean proof does not assume Tang's theorem as an axiom. The [proof and contribution audit](docs/PROOF_AND_CONTRIBUTION_AUDIT.md) records the mathematical route, actual declaration dependency graph statistics, dated source provenance, and a preliminary comparison with Tang. A full literature and lemma-level novelty review remains outstanding.
 
 ## Repository history
 
-The research snapshot is preserved at [archive/research-2026](https://github.com/JamieLittle16/HessianConjecture4/tree/archive/research-2026) (commit `fe55e3fb`). The publication library was pruned to 229 HC4 modules before the Lean 4.35 migration; the migration replaced the two vendored Lüroth files with upstream Mathlib and added a small coefficient compatibility module. The maintainer reported successful incremental builds and all five endpoint axiom audits after pruning. Two elementary lemmas were relocated verbatim; obsolete transitive imports were removed. The theorem statements are unchanged. The pre-migration pruning checkpoint is preserved in the Git history.
+The research snapshot is preserved at [archive/research-2026](https://github.com/JamieLittle16/HessianConjecture4/tree/archive/research-2026) (commit `fe55e3fb`). The publication library was pruned to 229 HC4 modules before the Lean 4.35 migration; the migration replaced the two vendored Lüroth files with upstream Mathlib and added a small coefficient compatibility module. The maintainer reported successful incremental builds and all five endpoint axiom audits after pruning. Two elementary lemmas were relocated verbatim; obsolete transitive imports were removed. The theorem statements at that historical checkpoint were unchanged. The pre-migration pruning checkpoint is preserved in the Git history.
 
 The independent reproduction cited above applies to the earlier verified equivalence, not to the later pruning or migration. The publication migration now pins Lean and Mathlib 4.35.0. The maintainer reported a successful 9,274-job build and clean five-endpoint axiom audit after migration (commit `7842bc5`); the subsequent module-system conversion is at `0a69d9a`. The maintainer subsequently reported a successful 9,273-job build and local Comparator acceptance of both advertised statements. The registry entry is linked above.
 
@@ -87,7 +89,7 @@ lake env lean HC4/Audit.lean
 bash scripts/verify-comparator.sh
 ```
 
-The Comparator script uses the pinned toolchain's bundled independent kernels and requires bubblewrap. The maintainer reported successful local execution before registration.
+The Comparator script uses the pinned toolchain's bundled independent kernels and requires bubblewrap. The maintainer reported successful local execution for version 1 before registration. The revised source changes the first Challenge and Solution statements to arbitrary characteristic-zero fields; independent Comparator verification of this new version remains to be recorded.
 
 ## Reproduce the proof
 
@@ -97,7 +99,7 @@ lake build HC4
 lake env lean HC4/Audit.lean
 ```
 
-The audit enforces the foundational axiom whitelist for five public endpoints, including the standalone rational rigidity theorem. For the full verification procedure including a deliberately false negative control, run `bash verify.sh`. For source indexes run `python3 tools/generate_proof_inventory.py`; for a read-only source closure report run `python3 tools/publication_footprint.py`.
+The audit enforces the foundational axiom whitelist for the historical endpoints, strengthened same-field endpoints, explicit DeepMind statement bridge and standalone rational rigidity theorem. The Solution module also audits both advertised declarations. For the full verification procedure including a deliberately false negative control, run `bash verify.sh`. For source indexes run `python3 tools/generate_proof_inventory.py`; for a read-only source closure report run `python3 tools/publication_footprint.py`.
 
 ## Reading guide
 

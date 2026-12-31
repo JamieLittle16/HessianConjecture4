@@ -17,14 +17,14 @@
 \author{Jamie Little\\
 \small Computer Science undergraduate, University of Cambridge\\
 \small Independent project --- draft for mathematical review}
-\date{26 November 2026}
+\date{31 December 2026 (extended review draft)}
 \begin{document}
 \maketitle
 \begin{abstract}
-We present a Lean 4 formalisation of the equivalence of the planar Jacobian conjecture and the four-variable Hessian conjecture over algebraically closed fields of characteristic zero. The complex case was established by Qiyue Tang. The forward implication is proved in its same-field injectivity formulation over arbitrary characteristic-zero fields. Two features of the formalised argument are an algebraic proof of rational affine-plane rigidity avoiding the classification of projective line congruences, and an attained global weight optimum over realized support patterns in determinant-one linear charts. We explain the rank reductions and the signed first-wall obstruction adapted from Tang. The formal endpoints have been checked with only the standard Lean foundational axioms; the final equivalence has also been reproduced on a fresh GitHub Actions runner, while external mathematical review remains pending. Neither conjecture is settled unconditionally.
+We present a Lean 4 formalisation of the equivalence of the planar Jacobian conjecture and the four-variable Hessian conjecture over arbitrary fields of characteristic zero. The complex case was established by Qiyue Tang. The December extension uses polynomial inversion over the same ground field, with no determinant normalization. The forward implication is proved in its same-field injectivity formulation over arbitrary characteristic-zero fields. Two features of the formalised argument are an algebraic proof of rational affine-plane rigidity avoiding the classification of projective line congruences, and an attained global weight optimum over realized support patterns in determinant-one linear charts. We explain the rank reductions and the signed first-wall obstruction adapted from Tang. The formal endpoints have been checked with only the standard Lean foundational axioms; the final equivalence has also been reproduced on a fresh GitHub Actions runner, while external mathematical review remains pending. Neither conjecture is settled unconditionally.
 \end{abstract}
 
-\noindent\textbf{Formal proof registry.} The two equivalence statements are recorded in Palomar, \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000066\&version=1}{PALOMAR-2026-11-26-000066, version 1}. Local Comparator verification accepted both statements under Lean 4.35.0 using Lean, NanoDa and con-ron. Registry registration is not mathematical peer review.
+\noindent\textbf{Formal proof registry.} The earlier algebraically closed polynomial-inverse equivalence and determinant-one injectivity equivalence are recorded in Palomar, \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000066\&version=1}{PALOMAR-2026-11-26-000066, version 1}. Local Comparator verification accepted both statements under Lean 4.35.0 using Lean, NanoDa and con-ron. Registry registration is not mathematical peer review. The stronger December result is a new versioned submission target; version 1 does not certify it.
 
 \section{Introduction and statements}\label{sec:intro}
 Let $K$ be a field of characteristic zero. For a polynomial map $F=(F_1,\ldots,F_d)$ in $d$ variables over $K$, write $DF=(\partial_jF_i)_{ij}$. A polynomial inverse means a polynomial map $G$ with both $F\circ G=\mathrm{id}$ and $G\circ F=\mathrm{id}$ as polynomial identities. Define $\mathrm{JC}_2^{\rm inj}(K)$ to be the assertion that every polynomial map $K^2\to K^2$ with $\det DF\in K^\times$ is injective on $K$-points. Define $\mathrm{HC}_4^{1,\rm inj}(K)$ to be the assertion that for every $P\in K[X_1,\ldots,X_4]$ satisfying $\det\Hess P=1$, its gradient is injective on $K$-points. The superscript $1$ indicates literal determinant one, not merely a nonzero determinant polynomial.
@@ -37,10 +37,10 @@ For every characteristic-zero field $K$,
 \]
 \end{theorem}
 
-For algebraically closed $K$ of characteristic zero, let $\mathrm{JC}_2(K)$ assert the existence of a two-sided polynomial inverse for every planar polynomial map with nonzero constant Jacobian determinant. Let $\mathrm{HC}_4(K)$ assert the same for every gradient of a four-variable polynomial whose Hessian determinant is a nonzero constant.
+For any field $K$ of characteristic zero, let $\mathrm{JC}_2(K)$ assert the existence of a two-sided polynomial inverse for every planar polynomial map with nonzero constant Jacobian determinant. Let $\mathrm{HC}_4(K)$ assert the same for every gradient of a four-variable polynomial whose Hessian determinant is a nonzero constant.
 
 \begin{theorem}[Polynomial-inverse equivalence]\label{thm:equiv}
-For every algebraically closed field $K$ of characteristic zero,
+For every field $K$ of characteristic zero,
 \[
  \mathrm{JC}_2(K)\ \Longleftrightarrow\ \mathrm{HC}_4(K).
 \]
@@ -498,7 +498,7 @@ Then
 \]
 The determinant of this block matrix is $(\det D\widetilde F)^2=1$, by interchanging the two block columns (an even permutation). If $\widetilde F(X)=\widetilde F(X')$, the gradient values at $(X,0)$ and $(X',0)$ agree. The Hessian injectivity assumption implies $X=X'$, proving planar injectivity and completing Theorem~\ref{thm:inj}. This is the checked doubling construction in \path{PlanarJC2HessianEmbedding.lean}.
 
-For Theorem~\ref{thm:equiv}, assume $K$ algebraically closed of characteristic zero. Nonzero constant Hessian determinant $\delta$ can be normalized by replacing $P$ by $aP$ with $a^4\delta=1$. Gradient injectivity is unchanged, since $a\ne0$. Polynomial invertibility implies injectivity on points. For the converse we recall and explain the generic bridge actually used by the formalisation.
+For the original algebraically closed special case of Theorem~\ref{thm:equiv}, assume $K$ algebraically closed of characteristic zero. Nonzero constant Hessian determinant $\delta$ can be normalized by replacing $P$ by $aP$ with $a^4\delta=1$. Gradient injectivity is unchanged, since $a\ne0$. Polynomial invertibility implies injectivity on points. For the converse we recall and explain the generic bridge actually used by the formalisation.
 
 \begin{proposition}[Injective polynomial maps have polynomial inverses]\label{prop:inverse}
 Let $K$ be algebraically closed of characteristic zero and $F$ a polynomial self-map of $K^d$ that is injective on points. Then $F$ has a two-sided polynomial inverse.
@@ -520,7 +520,102 @@ For each coordinate $i$, write $X_i=A_i(F)/B_i(F)$ for relatively prime polynomi
 \]
 as a polynomial identity. Surjectivity implies $A_i$ vanishes on the zero locus of $B_i$; the strong Nullstellensatz implies $B_i\mid A_i^N$ for some positive integer $N$. Relative primality in the UFD $R$ forces $B_i$ to be a unit. The rational coordinates $G_i=A_i/B_i$ are consequently polynomials, with $G\circ F=\mathrm{id}$. Surjectivity then yields $F\circ G=\mathrm{id}$ on points, hence as a polynomial identity over the infinite field $K$.
 \end{proof}
-The formal proof of Proposition~\ref{prop:inverse} uses Mathlib's Ax--Grothendieck and Nullstellensatz results and the separable-degree criterion; the finite-extension explanation above is the equivalent usual algebraic argument. In combination with the determinant normalization and Theorem~\ref{thm:inj}, it proves both directions of Theorem~\ref{thm:equiv}.
+The formal proof of Proposition~\ref{prop:inverse} uses Mathlib's Ax--Grothendieck and Nullstellensatz results and the separable-degree criterion; the finite-extension explanation above is the equivalent usual algebraic argument. In combination with the determinant normalization and Theorem~\ref{thm:inj}, it proves both directions of the algebraically closed special case of Theorem~\ref{thm:equiv}. The extension to arbitrary fields requires the separate argument below.
+
+
+\section{Extension to arbitrary characteristic-zero fields}\label{sec:arbitrary-field}
+The strengthened theorem is not an inference from injectivity on $K$-points
+alone. We retain both the ground field and the full polynomial inverse
+hypothesis throughout. The following is a source-linked outline of the
+December extension, rather than a line-by-line replacement for the formal
+proof.
+
+\paragraph{Reverse implication.}
+For a planar Keller map $F$, put $P(X,Y)=Y^TF(X)$ without normalizing its
+determinant. Then $\det\Hess P=(\det DF)^2\in K^\times$. If $H$ is a
+two-sided polynomial inverse to $\nabla P$, define $G(V)$ to be the
+$X$-component of $H(0,V)$. Since $\nabla P(X,0)=(0,F(X))$ and the
+$Y$-component of $\nabla P(X,Y)$ is always $F(X)$, we have
+$G(F(X))=X$ and $F(G(V))=V$ as polynomial identities. This is checked
+by \path{referenceJC2_of_referenceHC4_infinite}.
+
+\paragraph{Descent of inverses.}
+Let $L/K$ be a field extension, with $K$ infinite, and suppose a fixed
+ground-field polynomial map $F$ has a polynomial inverse $H$ over $L$.
+Choose a $K$-linear retraction $r:L\to K$ of the coefficient embedding,
+and apply $r$ coefficientwise to $H$ to obtain $G$. Because substitution
+of the components of $F$ is $K$-linear, $G\circ F=\mathrm{id}$. The
+pullback by $F$ is injective (it becomes invertible over $L$), hence the
+other identity follows as well. Thus geometric injectivity over an
+algebraic closure suffices by Proposition~\ref{prop:inverse}, without
+assuming the planar conjecture over that closure. These are
+\path{polynomial_inverse_descends} and
+\path{polynomial_inverse_of_geometric_injective}.
+
+\paragraph{Structural classification.}
+The determinant-one extremal proof is replayed in
+\path{ArbitraryDeterminantStructure.lean} with
+$\det\Hess P=\delta\in K^\times$. A determinant-one linear chart
+preserves $\delta$; an invertible affine jet chart multiplies it by the
+square of its determinant, preserving nonzeroness. Thirty-seven
+structural lemmas are generalized. The resulting theorem
+\path{exists_zeroClock_or_splitRow_chart_constDet}, independently of JC2,
+produces a ground-field determinant-one chart in which either the
+nonnegative cap has zero determinant weight, or one Hessian row is
+supported on a single distinct column. The positive and one-zero
+weight cases are geometrically injective without JC2; the latter may
+normalize the determinant only after extension to an algebraic closure.
+The two-zero case gives $R(X)+Y^TF(X)$ over $K$ with
+$(\det DF)^2=\delta$. The planar hypothesis over $K$ gives a polynomial
+inverse of $F$, which extends to every extension field; the remaining
+coordinates follow by the invertible evaluated planar Jacobian.
+
+\paragraph{The parameter specialization.}
+In a split row chart the potential is of the form
+$a xw+bw+R(x,y,z)$, with $a\ne0$. The two remaining slice-gradient
+components form a polynomial family $F_t$ in one parameter with unit
+relative Jacobian determinant. Each specialization at $t=c\in K$
+is a planar Keller map over $K$ and therefore has an inverse under
+JC2$(K)$. To exclude even a collision over an extension field,
+form the finite-presentation $K[t]$-algebra
+\[
+ B=K[t,u,v,s]/(F_t(u)-F_t(v),\,s(u_k-v_k)-1)
+\]
+for a coordinate $k$ in which the supposed collision differs.
+It is nonzero if the collision exists. The inverse of the relative
+Jacobian gives a polynomial velocity
+$D v=(D_v F_t(v))^{-1}(\partial_tF_t(u)-\partial_tF_t(v))$.
+Set $Dt=1$, $Du=0$, and $Ds=s^2(Dv)_k$.
+These prescriptions define a derivation preserving the relation
+ideal, so $Dt=1$ in $B$. In characteristic zero, successively
+differentiating a nonzero polynomial relation in $t$ would give
+a nonzero constant equal to zero. Thus $K[t]\to B$ is injective.
+
+By Chevalley's theorem, the image of $\operatorname{Spec} B$ in
+$\operatorname{Spec} K[t]$ is constructible and dense; it contains a
+nonempty open subset. Since $K$ is infinite, it contains a prime
+$(t-c)$ for some $c\in K$. Passing to the residue field at a prime
+above $(t-c)$ gives a distinct collision of $F_c$ there, contrary to
+its polynomial inverse over $K$, which extends to that residue field.
+This proves geometric injectivity of every slice without any
+extension-field JC2 assumption. The split-off coordinates are then
+recovered from the gradient components using $a\ne0$.
+The checked declarations are \path{parameter_family_geometric_injective}
+and \path{referenceJC2_splitRow_standard_inverse}.
+
+Combining the two structural alternatives, chart transport and inverse
+descent gives \path{referenceJC2_constDet_HC4_inverse}.
+Every unit Hessian determinant is a nonzero scalar, so the two
+implications assemble to
+\path{referenceJC2_iff_referenceHC4_arbitrary_field} and its fully
+expanded statement \path{jc2_iff_hc4_explicit_arbitrary_field}.
+The same-field result passed the Lean build and transitive axiom
+audit on 31 December 2026 in
+\href{https://github.com/JamieLittle16/HessianConjecture4/actions/runs/53006326407}{CI run 53006326407}.
+The proof uses neither conjecture as a global axiom. The revised
+Palomar statement is intended for a new version; independent
+Comparator verification and review of the extension's prose remain
+separate tasks.
 
 \section{Formal verification, attribution and review status}\label{sec:verification}
 The source is publicly available on \href{https://github.com/JamieLittle16/HessianConjecture4}{GitHub (JamieLittle16/HessianConjecture4)}. The formal endpoint for the forward implication is
@@ -529,9 +624,9 @@ The source is publicly available on \href{https://github.com/JamieLittle16/Hessi
 \end{quote}
 in \path{HC4/Polynomial/RankThreeOneVariableKernel.lean}. Its explicit hypotheses are a field of characteristic zero, the same-field planar injectivity predicate, an arbitrary four-variable polynomial, and its literal Hessian determinant one. The conclusion is injectivity of the formally evaluated gradient. The reverse is checked by \path{planarJC2_of_hessianFour_gradient_injective}.
 
-The polynomial-inverse equivalence is checked in \path{HC4/FinalEquivalence.lean}. In particular
+The original algebraically closed polynomial-inverse equivalence is checked in \path{HC4/FinalEquivalence.lean}. The strengthened equivalence is in \path{HC4/ArbitraryFieldInverse.lean}. In particular
 \begin{quote}
-\path{HC4.StatementAudit.jc2_iff_hc4_explicit}
+\path{HC4.StatementAudit.jc2_iff_hc4_explicit_arbitrary_field}
 \end{quote}
 expands both conjectures into partial derivatives, matrix determinants, the unit condition in the multivariate polynomial ring, and two substitution identities. In this ring a unit is exactly a nonzero constant. The planar formulation follows Google DeepMind's Formal Conjectures snapshot \path{a88aee564684360292318c61b9b8e27febef2ae0} \cite{fc}; no open conjecture declaration or proof placeholder from that repository is imported. The input-row convention in its Jacobian is the transpose of the output-row convention here; determinants agree. The additional standalone theorem
 \begin{quote}
@@ -569,14 +664,15 @@ The following is a source-reading guide, not a claim that every sentence of the 
 \end{itemize}
 
 \paragraph{Reproduction.}
-The repository pins Lean \path{v4.24.0} and the Mathlib revision\par
+The historical November checkpoint pinned Lean \path{v4.24.0} and the Mathlib revision\par
 \noindent\path{f897ebcf72cd16f89ab4577d0c826cd14afaafc7}.\par
-At the maintainer's verified checkpoint, the full build completed 9051 jobs and the final core axiom audit passed (commit \path{38e58bf4}, 26 November 2026). The polynomial-inverse equivalence was subsequently verified locally; the standalone rational theorem passed a targeted build of 8317 jobs (commit \path{9e548ccb}, same date). The transitive axiom reports for these endpoints contain exactly \path{propext}, \path{Classical.choice}, and \path{Quot.sound}; in particular they do not contain \path{sorryAx} or a conjecture axiom. These local results are supplemented by a successful fresh-host reproduction of the final equivalence on 26 November 2026 at commit \path{1377de42} (8358 jobs, 55 minutes and 4 seconds), with the pinned dependencies and no project build cache. The final axiom reports agreed, and a deliberately false equality was rejected. See the \href{https://github.com/JamieLittle16/HessianConjecture4/actions/runs/45855370863}{public workflow run} and its verification artifact. This run predates the standalone rational rigidity extraction, whose targeted build has been checked locally. A minimal targeted reproduction after checkout is:
+The current project pins Lean and Mathlib 4.35.0. At the historical maintainer-verified checkpoint, the full build completed 9051 jobs and the final core axiom audit passed (commit \path{38e58bf4}, 26 November 2026). The polynomial-inverse equivalence was subsequently verified locally; the standalone rational theorem passed a targeted build of 8317 jobs (commit \path{9e548ccb}, same date). The transitive axiom reports for these endpoints contain exactly \path{propext}, \path{Classical.choice}, and \path{Quot.sound}; in particular they do not contain \path{sorryAx} or a conjecture axiom. These local results are supplemented by a successful fresh-host reproduction of the final equivalence on 26 November 2026 at commit \path{1377de42} (8358 jobs, 55 minutes and 4 seconds), with the pinned dependencies and no project build cache. The final axiom reports agreed, and a deliberately false equality was rejected. See the \href{https://github.com/JamieLittle16/HessianConjecture4/actions/runs/45855370863}{public workflow run} and its verification artifact. This run predates the standalone rational rigidity extraction, whose targeted build has been checked locally. A minimal targeted reproduction after checkout is:
 \begin{verbatim}
 lake exe cache get
-lake build HC4.FinalEquivalence
+lake build HC4.ArbitraryFieldInverse Challenge Solution
 lake build HC4.Polynomial.RationalMapAffinePlane
-lake env lean HC4/FinalEquivalence.lean
+lake env lean HC4/Audit.lean
+lake env lean Solution.lean
 lake env lean HC4/Polynomial/RationalMapAffinePlane.lean
 \end{verbatim}
 The full project and its audit can be checked with:
