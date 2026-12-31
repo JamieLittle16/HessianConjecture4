@@ -7,7 +7,7 @@ A declaration written inside a namespace may have a different fully-qualified na
 from its textual spelling below. Repeated spellings are therefore **search prompts**
 rather than automatic proof of an environment collision.
 
-Distinct declaration spellings indexed: **1612**.
+Distinct declaration spellings indexed: **1652**.
 
 ## Repeated declaration spellings
 
@@ -383,6 +383,7 @@ Distinct declaration spellings indexed: **1612**.
 - `exists_transverseCubic_characteristic_at` — `theorem` in `HC4.Polynomial.RankThreeCubicCharacteristics`
 - `exists_weighted_firstWall_or_zeroClock` — `theorem` in `HC4.Polynomial.WeightedFirstWall`
 - `exists_zeroClock_or_splitRow_chart` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `exists_zeroClock_or_splitRow_chart_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `explicit_hessian_det_eq_reference` — `theorem` in `HC4.FinalEquivalence`
 - `exponent_eq_one_of_positiveWeightedTerm_eq_weight` — `theorem` in `HC4.Newton.PositiveWeightTriangularSupport`
 - `exponent_eq_zero_of_pderiv_eq_zero` — `theorem` in `HC4.Newton.CharZeroHessianKernelRigidity`
@@ -437,8 +438,10 @@ Distinct declaration spellings indexed: **1612**.
 - `fractionKernel_adjugate_numerator_identity` — `theorem` in `HC4.Polynomial.RankThreeCubicPoleDeterminant`
 - `globalWeightOptimum_atMostOne_highWeight` — `theorem` in `HC4.Polynomial.WeightedExtremalPartner`
 - `globalWeightOptimum_no_constantHessianKernel` — `theorem` in `HC4.Polynomial.WeightedExtremalKernel`
+- `globalWeightOptimum_no_constantHessianKernel_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_no_constant_isotropicPlane` — `theorem` in `HC4.Polynomial.WeightedExtremalIsotropicPlane`
 - `globalWeightOptimum_no_constant_partial` — `theorem` in `HC4.Polynomial.WeightedExtremalKernel`
+- `globalWeightOptimum_no_constant_partial_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_no_improvingSlope` — `theorem` in `HC4.Polynomial.WeightedExtremalObstruction`
 - `globalWeightOptimum_no_jointlyAffine_support` — `theorem` in `HC4.Polynomial.WeightedExtremalAffinePlane`
 - `globalWeightOptimum_no_missing_coordinate` — `theorem` in `HC4.Polynomial.WeightedExtremalObstruction`
@@ -446,30 +449,53 @@ Distinct declaration spellings indexed: **1612**.
 - `globalWeightOptimum_no_zero_principalPlane` — `theorem` in `HC4.Polynomial.WeightedExtremalAffinePlane`
 - `globalWeightOptimum_not_rankAtMostOne` — `theorem` in `HC4.Polynomial.RankOneHessianClosure`
 - `globalWeightOptimum_not_rankAtMostTwo` — `theorem` in `HC4.Polynomial.RankTwoGlobalClosure`
+- `globalWeightOptimum_not_rankAtMostTwo_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree` — `theorem` in `HC4.Polynomial.RankThreeExtremalReduction`
 - `globalWeightOptimum_rankThree_complementJacobian_ne_zero` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_complementJacobian_ne_zero_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
+- `globalWeightOptimum_rankThree_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_affineKernelLine` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_affineKernelLine_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_one_zero` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_one_zero_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_one_zero_distinct_weights` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_one_zero_distinct_weights_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_rankTwoVelocity_positiveWeight` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_rankTwoVelocity_positiveWeight_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_repeated_nonzero_weights` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_repeated_nonzero_weights_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_restrictedRankOne_positiveWeight` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_restrictedRankOne_positiveWeight_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_no_unique_active_max` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_no_unique_active_max_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_rankOne_regularActive_oriented` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_rankOne_regularActive_oriented_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_relativeWronskian` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_relativeWronskian_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_restricted_atMostOne_zero` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `globalWeightOptimum_rankThree_restricted_no_gain` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_restricted_no_gain_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_zeroRow_weight_gap` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_zeroRow_weight_gap_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_zeroWeight_impossible` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `globalWeightOptimum_rankThree_zeroWeight_impossible_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_zeroWeight_zeroRow_splitRow` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `globalWeightOptimum_rankThree_zeroWeight_zeroRow_splitRow_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankThree_zeroWeight_zeroRow_terminal` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `globalWeightOptimum_rankTwo_exists_principalPivot` — `theorem` in `HC4.Polynomial.RankTwoPrincipalPivot`
+- `globalWeightOptimum_rankTwo_exists_principalPivot_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_no_affineChart` — `theorem` in `HC4.Polynomial.RankTwoAffineClosure`
+- `globalWeightOptimum_rankTwo_no_affineChart_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_no_affineCoordinate` — `theorem` in `HC4.Polynomial.RankTwoAffineClosure`
+- `globalWeightOptimum_rankTwo_no_affineCoordinate_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_no_affineDirection` — `theorem` in `HC4.Polynomial.RankTwoAffineClosure`
+- `globalWeightOptimum_rankTwo_no_affineDirection_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_no_constantImage` — `theorem` in `HC4.Polynomial.RankTwoImageDirectionClosure`
+- `globalWeightOptimum_rankTwo_no_constantImage_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_no_constantPivotSolution` — `theorem` in `HC4.Polynomial.RankTwoPrincipalPivot`
+- `globalWeightOptimum_rankTwo_no_constantPivotSolution_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_no_coordinateImage_chart` — `theorem` in `HC4.Polynomial.RankTwoImageDirectionClosure`
+- `globalWeightOptimum_rankTwo_no_coordinateImage_chart_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `globalWeightOptimum_rankTwo_weight_le_half` — `theorem` in `HC4.Polynomial.RankTwoAffineClosure`
 - `gradientMonomialContributionAt` — `def` in `HC4.Newton.ExactCollisionFirstWall`
 - `gradientMonomialContributionAt_eq` — `theorem` in `HC4.Newton.ExactCollisionFirstWall`
@@ -979,11 +1005,13 @@ Distinct declaration spellings indexed: **1612**.
 - `rankThree_activePivot_zero_restrictedMinors` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_affine_X_partial` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_affine_det` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `rankThree_affine_det_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `rankThree_affine_hessian` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_affine_partial` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_affine_relative` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_borderedRankOne_det_zero` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_clearedPhase_normalize_impossible` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `rankThree_clearedPhase_normalize_impossible_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `rankThree_coeff_jet` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_complement_cube_zero` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_complement_det_one` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
@@ -1037,6 +1065,7 @@ Distinct declaration spellings indexed: **1612**.
 - `rankThree_relativeJet_slope` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_relativePhase_clearDenominators` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_relativePhase_no_affineRelation` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `rankThree_relativePhase_no_affineRelation_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `rankThree_relativePolynomial_eval_congr` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_relativePolynomial_slope` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_relativePower_clear` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
@@ -1064,6 +1093,7 @@ Distinct declaration spellings indexed: **1612**.
 - `rankThree_zeroRow_rankTwo_principalCofactor_zero` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_zeroSlope_pow` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_zeroWeight_degreeTwo_impossible` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
+- `rankThree_zeroWeight_degreeTwo_impossible_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `rankThree_zeroWeight_gradient_ratios` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankThree_zeroWeight_relativePower_frontier` — `theorem` in `HC4.Polynomial.RankThreeOneVariableKernel`
 - `rankTwoGraphNumerator` — `def` in `HC4.Polynomial.RankTwoKernelGraph`
@@ -1269,10 +1299,13 @@ Distinct declaration spellings indexed: **1612**.
 - `referenceHC4_iff_hessianFour_injective` — `theorem` in `HC4.FinalEquivalence`
 - `referenceHC4_of_algebraicClosure_referenceJC2` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceHC4_of_extension_referenceJC2` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceHC4_of_referenceJC2_arbitrary_field` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `referenceJC2_constDet_HC4_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_detOne_HC4_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_doubling_with_remainder_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_iff_planarJC2` — `theorem` in `HC4.FinalEquivalence`
 - `referenceJC2_iff_referenceHC4` — `theorem` in `HC4.FinalEquivalence`
+- `referenceJC2_iff_referenceHC4_arbitrary_field` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_nonnegativeWeight_zeroClock_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_of_referenceHC4_infinite` — `theorem` in `HC4.ArbitraryFieldInverse`
 - `referenceJC2_splitRow_inverse` — `theorem` in `HC4.ArbitraryFieldInverse`
@@ -1495,10 +1528,15 @@ Distinct declaration spellings indexed: **1612**.
 - `strictRepairChain_measure_bound` — `theorem` in `HC4.Newton.FiniteRepairTermination`
 - `strictRepairChain_step_bound` — `theorem` in `HC4.Newton.FiniteRepairTermination`
 - `structural_rankThree_no_rankTwoVelocity_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_no_rankTwoVelocity_of_noSplit_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `structural_rankThree_no_rankTwoVelocity_zeroWeight_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_no_rankTwoVelocity_zeroWeight_of_noSplit_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `structural_rankThree_no_regularActive_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_no_regularActive_of_noSplit_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `structural_rankThree_rankOne_frontier_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_rankOne_frontier_of_noSplit_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `structural_rankThree_zeroWeight_relative_frontier_of_noSplit` — `theorem` in `HC4.ArbitraryFieldInverse`
+- `structural_rankThree_zeroWeight_relative_frontier_of_noSplit_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `sub_initialForm_isWeightLT` — `theorem` in `HC4.Polynomial.WeightBounds`
 - `support_subset_degreeExponentEnvelope` — `theorem` in `HC4.Polynomial.WeightedLinearOrbit`
 - `survivingSmithFace_separator_positive_of_product_gt_one` — `theorem` in `HC4.Newton.SmithFiniteBalanceClosure`
@@ -1601,7 +1639,9 @@ Distinct declaration spellings indexed: **1612**.
 - `wall_weightLE_sum` — `theorem` in `HC4.Polynomial.WeightedWallAnnihilator`
 - `weightBoundRow` — `def` in `HC4.Polynomial.WeightedGlobalOptimum`
 - `weightCap_coordinate_le` — `theorem` in `HC4.Polynomial.WeightedExtremalPartner`
+- `weightCap_coordinate_le_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `weightCap_exists_partner` — `theorem` in `HC4.Polynomial.WeightedExtremalPartner`
+- `weightCap_exists_partner_constDet` — `theorem` in `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `weightNonnegRow` — `def` in `HC4.Polynomial.WeightedGlobalOptimum`
 - `weightOptimizationRows` — `def` in `HC4.Polynomial.WeightedGlobalOptimum`
 - `weightOptimizationRows_iff` — `theorem` in `HC4.Polynomial.WeightedGlobalOptimum`

@@ -1,6 +1,7 @@
 module
 
 public import HC4.FinalEquivalence
+public import HC4.Polynomial.ArbitraryDeterminantStructure
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.RingTheory.Spectrum.Prime.Chevalley
@@ -2062,6 +2063,71 @@ run_cmd do
       ``HC4.StatementAudit.map_weightedLinearSubstitution_ground,
       ``HC4.StatementAudit.polynomial_gradient_inverse_of_detOne_chart,
       ``HC4.StatementAudit.referenceJC2_detOne_HC4_inverse] do
+    for dep in (← Lean.collectAxioms decl) do
+      unless allowed.contains dep do
+        throwError "Unexpected logical dependency {dep} in {decl}"
+
+
+namespace HC4.StatementAudit
+
+open MvPolynomial HC4.Newton HC4.Polynomial
+open scoped Matrix BigOperators
+
+noncomputable section
+
+set_option maxHeartbeats 4000000 in
+/-- The determinant need only be a nonzero ground-field constant. -/
+theorem referenceJC2_constDet_HC4_inverse
+    {K : Type*} [Field K] [CharZero K]
+    (hJC : ReferenceJC K 2)
+    (P : MvPolynomial (Fin 4) K)
+    (δ : K) (hδ : δ ≠ 0) (hdet : hessianDeterminant P = C δ) :
+    ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
+      (∀ i, bind₁ G (pderiv i P) = X i) ∧
+      (∀ i, bind₁ (fun j => pderiv j P) (G i) = X i) := by
+  classical
+  obtain ⟨M,hM,hshape⟩ := exists_zeroClock_or_splitRow_chart_constDet hδ P hdet
+  let Q := weightedLinearSubstitution M P
+  have hdetQ : hessianDeterminant Q = C δ := by
+    change hessianDeterminant (weightedLinearSubstitution M P) = C δ
+    rw [weightedLinearSubstitution_det M hM,hdet]
+    exact (weightedLinearSubstitution M).commutes δ
+  have hI : ∃ G : Fin 4 → MvPolynomial (Fin 4) K,
+      (∀ i, bind₁ G (pderiv i Q) = X i) ∧
+      (∀ i, bind₁ (fun j => pderiv j Q) (G i) = X i) := by
+    rcases hshape with ⟨w,m,hw,hm,hcap,hclock⟩ | ⟨i,s,his,hrow⟩
+    · exact referenceJC2_nonnegativeWeight_zeroClock_inverse hJC w hw m hm Q hcap hclock δ hδ hdetQ
+    · apply referenceJC2_splitRow_inverse hJC Q _ i s his hrow
+      rw [hdetQ]
+      exact MvPolynomial.isUnit_iff_eq_C_of_isReduced.mpr ⟨δ, isUnit_iff_ne_zero.mpr hδ, rfl⟩
+  obtain ⟨G,_,hleft⟩ := hI
+  exact polynomial_gradient_inverse_of_detOne_chart M hM P G hleft
+
+/-- Forward implication assuming JC2 only over the very same field. -/
+theorem referenceHC4_of_referenceJC2_arbitrary_field
+    {K : Type*} [Field K] [CharZero K] (hJC : ReferenceJC K 2) : ReferenceHC4 K := by
+  intro P hu
+  change IsUnit (hessianDeterminant P) at hu
+  obtain ⟨δ,hδ,hdet⟩ := MvPolynomial.isUnit_iff_eq_C_of_isReduced.mp hu
+  exact referenceJC2_constDet_HC4_inverse hJC P δ hδ.ne_zero hdet
+
+/-- Pointwise same-field polynomial-inverse equivalence in characteristic zero. -/
+theorem referenceJC2_iff_referenceHC4_arbitrary_field
+    {K : Type*} [Field K] [CharZero K] : ReferenceJC K 2 ↔ ReferenceHC4 K :=
+  ⟨referenceHC4_of_referenceJC2_arbitrary_field, referenceJC2_of_referenceHC4_infinite⟩
+
+end
+end HC4.StatementAudit
+
+#print axioms HC4.StatementAudit.referenceJC2_constDet_HC4_inverse
+#print axioms HC4.StatementAudit.referenceHC4_of_referenceJC2_arbitrary_field
+#print axioms HC4.StatementAudit.referenceJC2_iff_referenceHC4_arbitrary_field
+
+run_cmd do
+  let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  for decl in [``HC4.StatementAudit.referenceJC2_constDet_HC4_inverse,
+      ``HC4.StatementAudit.referenceHC4_of_referenceJC2_arbitrary_field,
+      ``HC4.StatementAudit.referenceJC2_iff_referenceHC4_arbitrary_field] do
     for dep in (← Lean.collectAxioms decl) do
       unless allowed.contains dep do
         throwError "Unexpected logical dependency {dep} in {decl}"
