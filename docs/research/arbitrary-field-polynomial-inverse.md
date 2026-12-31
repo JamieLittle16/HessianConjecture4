@@ -2,7 +2,7 @@
 
 Status: research branch only. The existing registered theorem and its proof
 are unchanged. The new Lean reverse implication passed CI (run 52839875298), including its transitive axiom audit. The coefficient-descent lemmas passed CI (run 52843437916);
-the determinant-one forward implication has since passed CI (run 53004696548). The proposed general-constant extension below is under verification.
+the determinant-one forward implication has since passed CI (run 53004696548). The general-constant extension has now passed Lean CI and the transitive axiom audits (run 53005644003).
 
 ## Reverse implication
 
@@ -186,7 +186,7 @@ transport now pass Lean CI and transitive axiom audits. In particular,
 closure. The algebraic closure is used to test geometric injectivity of
 individual maps whose inverse has already been obtained over K.
 
-## General constant determinant (candidate)
+## General constant determinant (verified, run 53005644003)
 
 The new module `HC4.Polynomial.ArbitraryDeterminantStructure` replays the
 37 determinant-dependent structural theorems with hypotheses
@@ -195,9 +195,8 @@ preserve that constant; the general affine jet normalization multiplies
 it by the square of the chart determinant, which is nonzero. No root
 extraction or extension-field JC2 hypothesis is needed.
 
-The candidate endpoints are `referenceJC2_constDet_HC4_inverse`,
+The verified endpoints are `referenceJC2_constDet_HC4_inverse`,
 `referenceHC4_of_referenceJC2_arbitrary_field`, and
 `referenceJC2_iff_referenceHC4_arbitrary_field`. Only the last is the desired
 pointwise equivalence of the full polynomial-inverse predicates. All
-new declarations have explicit transitive axiom allowlists. The general
-constant extension is not a verified theorem until Lean CI succeeds.
+new declarations have explicit transitive axiom allowlists. Lean CI run 53005644003 built the module successfully and audited all 37 structural lemmas and the three final endpoints. The final equivalence depends only on propext, Classical.choice and Quot.sound. The result is conditional equivalence, not an unconditional proof of either conjecture.

@@ -9,10 +9,10 @@ human architecture guide.
 - `HC4`
   - `HC4.ArbitraryFieldInverse`
   - `HC4.FinalEquivalence`
-  - `HC4.Polynomial.ArbitraryDeterminantStructure`
   - `HC4.Polynomial.RationalMapAffinePlane`
 - `HC4.ArbitraryFieldInverse`
   - `HC4.FinalEquivalence`
+  - `HC4.Polynomial.ArbitraryDeterminantStructure`
 - `HC4.Audit`
   - `HC4`
 - `HC4.Compat.MvPolynomial`
