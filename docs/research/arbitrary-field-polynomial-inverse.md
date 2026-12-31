@@ -2,7 +2,7 @@
 
 Status: research branch only. The existing registered theorem and its proof
 are unchanged. The new Lean reverse implication passed CI (run 52839875298), including its transitive axiom audit. The coefficient-descent lemmas passed CI (run 52843437916);
-the forward implication is not yet formalized here.
+the determinant-one forward implication has since passed CI (run 53004696548). The proposed general-constant extension below is under verification.
 
 ## Reverse implication
 
@@ -171,8 +171,33 @@ verified descent bridge. These three declarations passed Lean CI and the axiom a
 
 For a polynomial Keller family in one parameter, form the collision algebra by imposing the equal-output equations and inverting one coordinate difference. Differentiate the parameter with velocity one, hold the first point fixed, and choose the second point's velocity by the inverse fibre Jacobian to preserve equal outputs. The inverse-difference coordinate has velocity equal to its square times the second point's selected velocity. These polynomial velocities preserve the entire relation ideal. The descended derivation proves the parameter is transcendental in any nonzero collision algebra in characteristic zero. Chevalley's theorem then supplies a prime over some ground-field parameter; the residue field may extend the ground field but the inverse of that specialized Keller map extends to it. This reduces the remaining split-row argument to elementary derivations, finite presentation and constructibility, rather than the full relative étale criterion. Initial helper lemmas are awaiting CI; the family theorem is not yet formalized.
 
-A candidate `parameter_family_geometric_injective` now builds the collision algebra explicitly for arbitrary finite dimension and uses the ground-field JC hypothesis only at the specialized parameter. It is awaiting Lean CI.
+A candidate `parameter_family_geometric_injective` now builds the collision algebra explicitly for arbitrary finite dimension and uses the ground-field JC hypothesis only at the specialized parameter. It passed Lean CI in run 53004696548.
 
-The standard split-row terminal is now expressed as a candidate theorem using arbitrary unit Hessian determinant. Its middle two-dimensional family has unit relative Jacobian, with the parameter and split-off coordinate separated before applying the geometric family theorem. This remains awaiting CI.
+The standard split-row terminal is now expressed as a candidate theorem using arbitrary unit Hessian determinant. Its middle two-dimensional family has unit relative Jacobian, with the parameter and split-off coordinate separated before applying the geometric family theorem. This passed Lean CI in run 53004696548.
 
-The candidate `referenceJC2_detOne_HC4_inverse` assembles the zero-clock and split-row cases using the conjecture-free structural classification. The permutation and linear-chart transports use geometric injectivity and coefficient descent, not ascent of JC2 to an algebraic closure. CI is required before this endpoint is verified.
+The candidate `referenceJC2_detOne_HC4_inverse` assembles the zero-clock and split-row cases using the conjecture-free structural classification. The permutation and linear-chart transports use geometric injectivity and coefficient descent, not ascent of JC2 to an algebraic closure. This endpoint passed Lean CI in run 53004696548.
+
+
+## Determinant-one pointwise forward implication (verified, run 53004696548)
+
+The parameter-family specialization, both terminal shapes, and the chart
+transport now pass Lean CI and transitive axiom audits. In particular,
+`referenceJC2_detOne_HC4_inverse` uses JC2 only over K, not over its algebraic
+closure. The algebraic closure is used to test geometric injectivity of
+individual maps whose inverse has already been obtained over K.
+
+## General constant determinant (candidate)
+
+The new module `HC4.Polynomial.ArbitraryDeterminantStructure` replays the
+37 determinant-dependent structural theorems with hypotheses
+`δ ≠ 0` and `hessianDeterminant P = C δ`. The determinant-one linear charts
+preserve that constant; the general affine jet normalization multiplies
+it by the square of the chart determinant, which is nonzero. No root
+extraction or extension-field JC2 hypothesis is needed.
+
+The candidate endpoints are `referenceJC2_constDet_HC4_inverse`,
+`referenceHC4_of_referenceJC2_arbitrary_field`, and
+`referenceJC2_iff_referenceHC4_arbitrary_field`. Only the last is the desired
+pointwise equivalence of the full polynomial-inverse predicates. All
+new declarations have explicit transitive axiom allowlists. The general
+constant extension is not a verified theorem until Lean CI succeeds.

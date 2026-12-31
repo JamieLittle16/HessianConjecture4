@@ -9,6 +9,7 @@ human architecture guide.
 - `HC4`
   - `HC4.ArbitraryFieldInverse`
   - `HC4.FinalEquivalence`
+  - `HC4.Polynomial.ArbitraryDeterminantStructure`
   - `HC4.Polynomial.RationalMapAffinePlane`
 - `HC4.ArbitraryFieldInverse`
   - `HC4.FinalEquivalence`
@@ -193,6 +194,8 @@ human architecture guide.
   - _(no local imports)_
 - `HC4.PlanarJacobianEvaluation`
   - `HC4.PlanarJC2Interface`
+- `HC4.Polynomial.ArbitraryDeterminantStructure`
+  - `HC4.Polynomial.RankThreeOneVariableKernel`
 - `HC4.Polynomial.DerivativeBounds`
   - `HC4.Polynomial.DerivativeWeight`
   - `HC4.Polynomial.WeightBounds`
